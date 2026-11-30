@@ -438,8 +438,8 @@ body:has(.mnav) .upd,body:has(.mnav) .toast{bottom:92px}
 .atabbody>.panel,.atabbody>section{margin-bottom:20px}
 @media (min-width:1000px){.atabs{flex-wrap:wrap;overflow:visible}}
 
-.sub [data-v=food]::before{content:"🥜"}
-@media (max-width:999px){.odash .sub{grid-template-columns:repeat(5,1fr)!important}.odash .sub [data-v=care]{display:none}.mnav{grid-template-columns:repeat(5,1fr)}.mnav button{font-size:11px}}
+
+@media (max-width:999px){.odash .sub [data-v=care]{display:none}}
 @media (min-width:1000px){.odash .sub [data-v=care]{display:flex}}
 
 @media print{.atabs,.ohead,.instbar,.strip,.pver,.sub,.mnav{display:none!important}}
@@ -1494,15 +1494,15 @@ function vToday0(){
 }
 function vOwner(){
   const g=gOwn();
-  const subs=[['today','आज'],['members','मेंबर'],['trainers','ट्रेनर'],['diet','डाइट'],['store','स्टोर'],['food','नैचुरल फ़ूड'],['care','क्लीनिंग'],['profile','मेरी जिम'],['backup','सेटिंग'],['more','ज़्यादा']];
+  const subs=[['today','आज'],['members','मेंबर'],['trainers','ट्रेनर'],['diet','डाइट'],['store','स्टोर'],['care','क्लीनिंग'],['profile','मेरी जिम'],['backup','सेटिंग'],['more','ज़्यादा']];
   return '<div class="ohead"><div><p class="eyebrow">जिम ओनर पैनल</p><h1>'+esc(g.name)+'</h1><p class="muted">'+esc(g.address)+' · ID '+esc(g.code)+' · <span class="pill '+svc(g).c+'">'+svc(g).t+'</span></p></div></div>'
    +'<div class="odash"><div class="sub" role="group" aria-label="पैनल के हिस्से">'+subs.map(s=>'<button type="button" data-act="sub" data-v="'+s[0]+'" aria-pressed="'+(ui.sub===s[0]||(s[0]==='more'&&['trainers','diet','backup','profile','care'].indexOf(ui.sub)>=0))+'">'+s[1]+'</button>').join('')+'</div>'
-   +'<div class="obody">'+({today:vTodayN,members:vMembersP,care:()=>backL()+vCare(),food:()=>vStore("owner","food"),trainers:()=>backL()+vTrainers(),diet:()=>backL()+vOwnerDiet(),store:()=>vStore("owner"),more:vMore,profile:()=>backL()+vGymProfile(),backup:()=>backL("backup")+vBackup()}[ui.sub]||vToday)()+'</div></div>';
+   +'<div class="obody">'+({today:vTodayN,members:vMembersP,care:()=>backL()+vCare(),trainers:()=>backL()+vTrainers(),diet:()=>backL()+vOwnerDiet(),store:()=>vStore("owner"),more:vMore,profile:()=>backL()+vGymProfile(),backup:()=>backL("backup")+vBackup()}[ui.sub]||vToday)()+'</div></div>';
 }
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v37';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v38';
 const DEV_TEST=false;
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -1696,7 +1696,7 @@ function vStore(role,sec){
   const me=role==='owner'?gOwn():(S.members.find(x=>x.id===S.me)||{});
   const kc=(isF||role==='member')?'':'<div class="chips skinds" role="group" aria-label="श्रेणी">'+SKIND.filter(k=>k[0]!=='food').map(k=>'<button type="button" data-act="stkind" data-v="'+k[0]+'" aria-pressed="'+(kind===k[0])+'"><span aria-hidden="true">'+k[1]+'</span> '+k[2]+' <span class="num">'+all.filter(p=>p.kind===k[0]).length+'</span></button>').join('')+'</div>';
   const gc=kind==='wear'?'<div class="chips" role="group" aria-label="किसके लिए">'+[['all','सभी'],['boys','लड़के'],['girls','लड़कियाँ']].map(g=>'<button type="button" data-act="stgen" data-v="'+g[0]+'" aria-pressed="'+(gen===g[0])+'">'+g[1]+'</button>').join('')+'</div>':'';
-  const fl=(isF&&role==='member')?'<p class="row" style="margin-bottom:10px"><button class="btn alt sm" type="button" data-act="mtab" data-v="diet">🥗 डाइट प्लान / इंक्वायरी भेजें</button></p>':'';
+  const fl=(isF&&role==='member')?'':'';
   return '<section class="panel storebox"><h2>'+(isF?'🥜 नैचुरल फ़ूड व ड्राई फ्रूट्स':'🛍️ जिम स्टोर')+'</h2><p class="muted sm" style="margin-bottom:10px">'+(isF?'ड्राई फ्रूट्स, मखाना, घी, शहद और नैचुरल न्यूट्रिशन। चुनें, रेट देखें और ऑर्डर करें।':role==='member'?'जिम के कपड़े, लड़कों और लड़कियों दोनों के। साइज़ चुनें, रेट देखें और ऑर्डर करें।':'जिम वेयर, इक्विपमेंट, इंटीरियर और बाकी सामान सीधे वेंडर से। फ़ोटो देखें और ऑर्डर या पूछताछ भेजें।')+'</p>'+fl
    +kc+gc
    +(s.list?(ps.length?'<div class="spg2">'+ps.map(spCard).join('')+'</div>':'<p class="muted sm" style="margin:12px 0">अभी इस हिस्से में कोई प्रोडक्ट नहीं जुड़ा है।</p>'):'<p class="muted sm" style="margin:12px 0">लोड हो रहा है…</p>')
@@ -2328,7 +2328,7 @@ function entryState(m){
   const t0=T0().getTime();
   return S.logs.some(l=>l.m===m.id&&l.t==='out'&&l.ts>=t0)?'out':'ready';
 }
-const MTABS=[['home','🏠','होम'],['work','💪','वर्कआउट'],['diet','🥗','डाइट'],['food','🥜','फ़ूड'],['store','🛍️','स्टोर']];
+const MTABS=[['home','🏠','होम'],['work','💪','वर्कआउट'],['diet','🥗','डाइट'],['store','🛍️','स्टोर']];
 function vMember(){
   const h=vMember0(),tab=MTABS.some(t=>t[0]===ui.mtab)?ui.mtab:'home';
   const grab=(a,b)=>{const i=h.indexOf(a),j=h.indexOf(b);return i<0||j<0?'':h.slice(i+a.length,j)};
@@ -2340,8 +2340,7 @@ function vMember(){
   let body;
   if(tab==='home')body=head+gymCard()+home;
   else if(tab==='work')body=m0+'<div class="stack">'+(W||'<section class="panel"><p class="muted">अभी वर्कआउट नहीं मिला।</p></section>')+'</div>';
-  else if(tab==='diet')body=m0+'<div class="stack">'+D+'<p class="row"><button class="btn alt" type="button" data-act="mtab" data-v="food">🥜 नैचुरल फ़ूड व ड्राई फ्रूट्स देखें</button></p></div>';
-  else if(tab==='food')body=m0+vStore('member','food');
+  else if(tab==='diet')body=m0+'<div class="stack">'+D+vStore('member','food')+'</div>';
   else body=m0+vStore('member');
   return nav+body;
 }
