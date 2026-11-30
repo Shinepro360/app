@@ -278,7 +278,7 @@ img.logo{width:46px;height:46px;padding:0;background:none;border-radius:50%;disp
 .sub{border-bottom:0;gap:8px;padding:2px 0 12px;margin-bottom:8px}
 .sub button{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);padding:8px 16px;min-height:44px;font-weight:700;box-shadow:0 1px 4px rgba(18,37,74,.06)}
 .sub button::before{font-size:18px;line-height:1}
-.sub [data-v=today]::before{content:"📊"}.sub [data-v=members]::before{content:"💳"}.sub [data-v=trainers]::before{content:"🏋️"}.sub [data-v=diet]::before{content:"🥗"}.sub [data-v=care]::before{content:"🧴"}.sub [data-v=backup]::before{content:"⚙️"}
+.sub [data-v=today]::before{content:"📊"}.sub [data-v=members]::before{content:"💳"}.sub [data-v=trainers]::before{content:"🏋️"}.sub [data-v=diet]::before{content:"🥗"}.sub [data-v=care]::before{content:"🧴"}.sub [data-v=door]::before{content:"🚪"}.sub [data-v=backup]::before{content:"⚙️"}
 .sub button[aria-pressed=true]{background:var(--head-bg);color:#fff;border-color:var(--gold-btn);box-shadow:0 3px 10px rgba(18,37,74,.25)}
 @media (min-width:1000px){
 .wrap{max-width:1280px}
@@ -439,10 +439,29 @@ body:has(.mnav) .upd,body:has(.mnav) .toast{bottom:92px}
 @media (min-width:1000px){.atabs{flex-wrap:wrap;overflow:visible}}
 
 .sub [data-v=food]::before{content:"🥜"}
-@media (max-width:999px){.odash .sub{grid-template-columns:repeat(5,1fr)!important}.odash .sub [data-v=care]{display:none}.mnav{grid-template-columns:repeat(5,1fr)}.mnav button{font-size:11px}}
-@media (min-width:1000px){.odash .sub [data-v=care]{display:flex}}
+@media (max-width:999px){.odash .sub{grid-template-columns:repeat(5,1fr)!important}.odash .sub [data-v=care],.odash .sub [data-v=door]{display:none}.mnav{grid-template-columns:repeat(5,1fr)}.mnav button{font-size:11px}}
+@media (min-width:1000px){.odash .sub [data-v=care],.odash .sub [data-v=door]{display:flex}}
 
 @media print{.atabs,.ohead,.instbar,.strip,.pver,.sub,.mnav{display:none!important}}
+
+.gqov,.gsov{position:fixed;inset:0;z-index:90;background:rgba(10,20,40,.88);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}
+.gqc,.gsc{background:var(--surface);color:var(--fg);border-radius:18px;padding:16px;width:100%;max-width:380px;text-align:center}
+.gqbox{background:#fff;border-radius:12px;padding:6px;margin:10px auto;width:min(78vw,300px);aspect-ratio:1}
+.gqbox svg{width:100%;height:100%;display:block}
+.gqbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:4px 0 8px}
+.gqbar i{display:block;height:100%;width:100%;background:var(--gold-btn)}
+.gqno{font-size:18px;margin:8px 0}
+.gqpin{margin:10px 0;text-align:left}.gqpin input{width:90px;text-align:center;letter-spacing:4px;font-size:20px}
+.gatecard{border-top:4px solid var(--gold-btn)}
+.mono{font-family:ui-monospace,monospace;word-break:break-all;background:var(--surface-2);padding:8px;border-radius:8px;font-size:13px}
+.mono.big,.big.mono{font-size:30px;letter-spacing:6px;text-align:center}
+.cred{border:2px solid var(--gold-btn);background:var(--warn-bg)}
+.gev{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);list-style:none}
+.gevr.ok{color:var(--ok);font-weight:700}.gevr.bad{color:var(--bad);font-weight:700}
+.gsc{max-width:560px}.gsmain{min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:30px;border-radius:14px;background:var(--surface-2);margin-bottom:12px;padding:12px}
+.gsmain.ok{background:var(--ok-bg);color:var(--ok)}.gsmain.bad{background:var(--bad-bg);color:var(--bad)}
+.gsc .gevl{text-align:left;max-height:34vh;overflow:auto;padding:0}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
 
 .mnav b{line-height:1.15;text-align:center}
 </style>
@@ -1341,7 +1360,74 @@ const EXTRA={
 "🥜 ड्राई फ्रूट्स व नैचुरल फ़ूड": "🥜 Dry fruits & natural food",
 "🥜 ड्राई फ्रूट्स व नैचुरल फ़ूड देखें": "🥜 See dry fruits & natural food",
 "मेंबर को यह डाइट पेज के पास \"ड्राई फ्रूट्स\" बटन में दिखता है। इसके ऑर्डर 📦 ऑर्डर टैब में आते हैं।": "Members see this under the \"Dry fruits\" button. Its orders come in the 📦 Orders tab.",
-"अभी कोई फ़ूड प्रोडक्ट नहीं है। 🛍️ वेंडर टैब में \"न्यूट्रिशन व नैचुरल फ़ूड\" टाइप का वेंडर बनाएँ।": "No food products yet. In the 🛍️ Vendors tab, create a vendor of type \"Nutrition & natural food\"."
+"अभी कोई फ़ूड प्रोडक्ट नहीं है। 🛍️ वेंडर टैब में \"न्यूट्रिशन व नैचुरल फ़ूड\" टाइप का वेंडर बनाएँ।": "No food products yet. In the 🛍️ Vendors tab, create a vendor of type \"Nutrition & natural food\".",
+"🚪 जिम का गेट": "🚪 Gym gate",
+"गेट पर रीडर के सामने अपना QR दिखाएँ, गेट खुल जाएगा।": "Show your QR in front of the reader at the gate and it will open.",
+"🚪 मेरा गेट QR दिखाएँ": "🚪 Show my gate QR",
+"गेट नंबर:": "Gate number:",
+"पिन अभी नहीं बना": "PIN not set yet",
+"पिन नहीं बना": "PIN not set",
+"पिन बना है": "PIN is set",
+"🚪 गेट QR": "🚪 Gate QR",
+"रीडर के सामने फ़ोन रखें। फ़ोन की चमक बढ़ा दें।": "Hold your phone in front of the reader. Turn the screen brightness up.",
+"यह QR हर 30 सेकंड में बदलता है।": "This QR changes every 30 seconds.",
+"फ़ोन भूल जाएँ तो पिन से खुले: 4 अंक का पिन बनाएँ": "Set a 4-digit PIN so the gate opens if you forget your phone",
+"पिन बदलें (4 अंक)": "Change PIN (4 digits)",
+"पिन सेव करें": "Save PIN",
+"गेट का QR कोड": "Gate QR code",
+"ऑटो गेट": "Auto gate",
+"ऑटो गेट (दरवाज़ा)": "Auto gate (door)",
+"दरवाज़े का डिब्बा, पिन, गेट खोलें, एंट्री सूची": "Door box, PINs, open the gate, entry list",
+"🚪 गेट डिवाइस": "🚪 Gate device",
+"दरवाज़े पर लगा डिब्बा: मेंबर का QR या पिन जाँचकर गेट खोलता है।": "The box on the door: checks the member's QR or PIN and opens the gate.",
+"नया गेट डिवाइस:": "New gate device:",
+"ये दो चीज़ें डिब्बे के सेटअप पेज में डालनी हैं। चाबी सिर्फ़ अभी दिखेगी, इसे सुरक्षित लिख लें।": "Enter these two items on the box's setup page. The key is shown only now, so write it down safely.",
+"डिवाइस ID:": "Device ID:",
+"डिवाइस की चाबी:": "Device key:",
+"ID कॉपी करें": "Copy ID",
+"चाबी कॉपी करें": "Copy key",
+"डिवाइस": "Device",
+"मुख्य गेट": "Main gate",
+"ऑनलाइन": "Online",
+"ऑफ़लाइन": "Offline",
+"फ़ीस बाकी हो तो गेट न खुले": "Do not open the gate if fee is due",
+"गेट कितने सेकंड खुला रहे": "How many seconds the gate stays open",
+"सेकंड": "seconds",
+"🔓 गेट खोलें": "🔓 Open gate",
+"नया डिवाइस जोड़ें (नाम)": "Add new device (name)",
+"➕ डिवाइस जोड़ें": "➕ Add device",
+"अपना स्टाफ़ QR": "Your staff QR",
+"ओनर/स्टाफ़ के लिए। इससे गेट हमेशा खुलेगा।": "For owner/staff. The gate always opens with this.",
+"🚪 मेरा स्टाफ़ QR दिखाएँ": "🚪 Show my staff QR",
+"📺 एंट्री स्क्रीन खोलें": "📺 Open entry screen",
+"पुराना फ़ोन/टैबलेट गेट के पास रखकर इसे खोल दें, तो हर एंट्री उस पर दिखेगी।": "Keep an old phone/tablet near the gate with this open and every entry will show on it.",
+"मेंबर के लिए गेट खोलें": "Open the gate for a member",
+"फ़ोन भूल गए मेंबर के लिए। एंट्री उसी के नाम से दर्ज होगी।": "For a member who forgot their phone. The entry is recorded in their name.",
+"🔓 इसके लिए खोलें": "🔓 Open for this member",
+"मेंबर के गेट नंबर और पिन": "Members' gate numbers and PINs",
+"का नया गेट पिन": "'s new gate PIN",
+"यह पिन सिर्फ़ अभी दिखेगा। मेंबर को बता दें। मेंबर चाहे तो अपने ऐप में बदल सकता है।": "This PIN is shown only now. Tell the member. They can change it in their app.",
+"🚪 स्टाफ़ QR": "🚪 Staff QR",
+"एंट्री": "entries",
+"आज की एंट्री": "Today's entries",
+"अभी कोई एंट्री नहीं।": "No entries yet.",
+"अभी कोई गेट डिवाइस नहीं जुड़ा है।": "No gate device connected yet.",
+"अभी किसी जिम में गेट डिवाइस नहीं जुड़ा है।": "No gym has a gate device connected yet.",
+"स्वागत है 🙏": "Welcome 🙏",
+"✅ खुल गया": "✅ Opened",
+"❌ फ़ीस बाकी": "❌ Fee due",
+"❌ मेंबर बंद": "❌ Member inactive",
+"❌ सेवा बंद": "❌ Service stopped",
+"❌ अमान्य कोड": "❌ Invalid code",
+"❌ QR पुराना": "❌ QR expired",
+"❌ ग़लत पिन": "❌ Wrong PIN",
+"🔒 पिन रुका": "🔒 PIN locked",
+"❌ पिन नहीं बना": "❌ PIN not set",
+"ओनर बटन": "Owner button",
+"ओनर QR": "Owner QR",
+"ओनर ने खोला": "Opened by owner",
+"नाम": "Name",
+"गेट": "Gate"
 };
 Object.assign(DICT,EXTRA);
 const DN={};Object.keys(DICT).forEach(k=>{DN[k.normalize('NFC')]=DICT[k]});
@@ -1503,15 +1589,15 @@ function vToday0(){
 }
 function vOwner(){
   const g=gOwn();
-  const subs=[['today','आज'],['members','मेंबर'],['trainers','ट्रेनर'],['diet','डाइट'],['store','स्टोर'],['food','ड्राई फ्रूट्स'],['care','क्लीनिंग'],['profile','मेरी जिम'],['backup','सेटिंग'],['more','ज़्यादा']];
+  const subs=[['today','आज'],['members','मेंबर'],['trainers','ट्रेनर'],['diet','डाइट'],['store','स्टोर'],['food','ड्राई फ्रूट्स'],['care','क्लीनिंग'],['door','ऑटो गेट'],['profile','मेरी जिम'],['backup','सेटिंग'],['more','ज़्यादा']];
   return '<div class="ohead"><div><p class="eyebrow">जिम ओनर पैनल</p><h1>'+esc(g.name)+'</h1><p class="muted">'+esc(g.address)+' · ID '+esc(g.code)+' · <span class="pill '+svc(g).c+'">'+svc(g).t+'</span></p></div></div>'
-   +'<div class="odash"><div class="sub" role="group" aria-label="पैनल के हिस्से">'+subs.map(s=>'<button type="button" data-act="sub" data-v="'+s[0]+'" aria-pressed="'+(ui.sub===s[0]||(s[0]==='more'&&['trainers','diet','backup','profile','care'].indexOf(ui.sub)>=0))+'">'+s[1]+'</button>').join('')+'</div>'
-   +'<div class="obody">'+({today:vTodayN,members:vMembersP,care:()=>backL()+vCare(),food:()=>vStore("owner","food"),trainers:()=>backL()+vTrainers(),diet:()=>backL()+vOwnerDiet(),store:()=>vStore("owner"),more:vMore,profile:()=>backL()+vGymProfile(),backup:()=>backL("backup")+vBackup()}[ui.sub]||vToday)()+'</div></div>';
+   +'<div class="odash"><div class="sub" role="group" aria-label="पैनल के हिस्से">'+subs.map(s=>'<button type="button" data-act="sub" data-v="'+s[0]+'" aria-pressed="'+(ui.sub===s[0]||(s[0]==='more'&&['trainers','diet','backup','profile','care','door'].indexOf(ui.sub)>=0))+'">'+s[1]+'</button>').join('')+'</div>'
+   +'<div class="obody">'+({today:vTodayN,members:vMembersP,door:()=>backL()+vGate(),care:()=>backL()+vCare(),food:()=>vStore("owner","food"),trainers:()=>backL()+vTrainers(),diet:()=>backL()+vOwnerDiet(),store:()=>vStore("owner"),more:vMore,profile:()=>backL()+vGymProfile(),backup:()=>backL("backup")+vBackup()}[ui.sub]||vToday)()+'</div></div>';
 }
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v38';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v39';
 const DEV_TEST=false;
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -1577,7 +1663,8 @@ async function loadAll(light){
     try{N.acare=(must(await sb.rpc('admin_care_list'))||[])}catch(e){N.acare=[]}
     try{N.vendors=must(await sb.rpc('admin_vendors_list'))||[]}catch(e){N.vendors=[]}
     try{N.gpay=must(await sb.rpc('admin_payments_list'))||[]}catch(e){N.gpay=[]}
-    try{N.showcase=must(await sb.rpc('showcase_list'))||[]}catch(e){N.showcase=[]}
+    await loadGate(N);
+  try{N.showcase=must(await sb.rpc('showcase_list'))||[]}catch(e){N.showcase=[]}
     try{N.sorders=must(await sb.rpc('store_orders_list'))||[]}catch(e){N.sorders=[]}
     try{N.reqs=(must(await sb.rpc('admin_requests'))||[]).map(q=>({id:q.id,name:q.name,address:q.address,owner:q.owner_name,phone:q.owner_phone,at:q.created_at}))}catch(e){N.reqs=[]}
     try{N.cans=(must(await sb.rpc('admin_cancellations'))||[]).map(c=>({id:c.gym_id,code:c.gym_code,name:c.gym_name,owner:c.owner_name,phone:c.owner_phone,on:c.cancel_on,why:c.cancel_reason,count:Number(c.member_count)}))}catch(e){N.cans=[]}
@@ -1621,6 +1708,7 @@ async function loadAll(light){
       if(st!==tg&&((tg<st&&cw<=tg)||(tg>st&&cw>=tg))){try{const a=must(await sb.rpc('claim_goal'));if(a){ui.award=a;N.fit=must(await sb.rpc('my_fitness'))}}catch(e){}}}
   }catch(e){N.fit=null}}
   if(N.role==='owner'){try{N.care=must(await sb.rpc('owner_care_list'))||[]}catch(e){N.care=[]}}
+  if(N.role==='owner'||N.role==='member')await loadGate(N);
   if(N.role==='owner'||N.role==='member'){try{const r=must(await sb.rpc('gym_profile_get'));N.gprof=(r&&r[0])||{photos:[],links:[],about:''}}catch(e){N.gprof={photos:[],links:[],about:''}}}
   if(N.role==='vendor'){try{N.vlinks=must(await sb.rpc('vendor_links_get'))||[]}catch(e){N.vlinks=[]}}
   try{N.showcase=must(await sb.rpc('showcase_list'))||[]}catch(e){N.showcase=[]}
@@ -1960,6 +2048,7 @@ function vMore(){
    +row('🧴','जिम क्लीनिंग प्रोडक्ट्स','सफ़ाई का सामान और सर्विस मँगवाएँ',{v:'care'})
    +row('🥗','डाइट इंक्वायरी','मेंबर की डाइट इंक्वायरी'+(nd?' ('+nd+' नई)':''),{v:'diet'})
    +row('🏠','मेरी जिम','फ़ोटो और सोशल लिंक (ऑप्शनल)',{v:'profile'})
+   +row('🚪','ऑटो गेट (दरवाज़ा)','दरवाज़े का डिब्बा, पिन, गेट खोलें, एंट्री सूची',{v:'door'})
    +row('📱','गेट QR स्क्रीन','जिम के गेट पर चलाने वाली QR स्क्रीन',{href:'#gate'})
    +row('⚙️','सेटिंग और बैकअप','फ़ीस रेट, जगह, QR का तरीका, डेटा बैकअप',{v:'backup'})
    +'</div>';
@@ -2353,7 +2442,7 @@ function vMember(){
   const nav='<nav class="mnav" aria-label="मेंबर मेन्यू">'+MTABS.map(t=>'<button type="button" data-act="mtab" data-v="'+t[0]+'" aria-pressed="'+(t[0]===tab)+'"><span aria-hidden="true">'+t[1]+'</span><b>'+t[2]+'</b></button>').join('')+'</nav>';
   const m0=head.slice(0,head.indexOf('<section class="entry'));
   let body;
-  if(tab==='home')body=head+gymCard()+home;
+  if(tab==='home')body=head+gateCard()+gymCard()+home;
   else if(tab==='work')body=m0+'<div class="stack">'+(W||'<section class="panel"><p class="muted">अभी वर्कआउट नहीं मिला।</p></section>')+'</div>';
   else if(tab==='diet')body=m0+'<div class="stack">'+D+'<p class="row"><button class="btn alt" type="button" data-act="mtab" data-v="food">🥜 ड्राई फ्रूट्स व नैचुरल फ़ूड देखें</button></p></div>';
   else if(tab==='food')body=m0+vStore('member','food');
@@ -2460,9 +2549,9 @@ function vAdmin(){
   if(!ui.atab)ui.atab='home';
   const aq=ui.admQr?'<section class="panel noprint" style="margin-bottom:16px"><h2>QR स्टैंडी: '+esc(ui.admQr.name)+'</h2><p class="muted sm">नीचे वाला QR प्रिंट करके जिम ओनर को स्टैंडी या पोस्टर के लिए दे सकते हैं। यह छपा QR है, इसलिए ओनर को अपने ऐप में जिम की लोकेशन सेट करनी होगी।</p><p class="row" style="margin-top:10px"><button class="btn" type="button" data-act="print">🖨️ QR प्रिंट करें</button><button class="btn alt" type="button" data-act="admqrx">छिपाएँ</button></p></section><div class="printarea"><div class="pwrap"><p class="eyebrow">ShinePro360</p><h1>'+esc(ui.admQr.name)+'</h1><p class="pbig">स्कैन करके एंट्री करें</p><div class="qrbox" id="aqr" data-t=""></div><p class="sm muted" style="margin-top:8px">दोबारा स्कैन करने पर बाहर निकलना दर्ज होता है। फ़ोन की लोकेशन चालू रखें।</p></div></div>':'';
   const nw=(S.sorders||[]).filter(o=>o.status==='new').length;
-  const TB=[['home','🏠 होम',0],['gyms','🏋️ जुड़े जिम',S.gyms.length],['add','➕ नया जिम',0],['ven','🛍️ वेंडर',0],['ord','📦 ऑर्डर',nw],['food','🥜 ड्राई फ्रूट्स',0],['care','🧴 क्लीनिंग ऑर्डर',0],['work','✨ हमारा काम',0],['diet','🥗 डाइट इंक्वायरी',open],['earn','💰 पेमेंट व कमाई',0]];
+  const TB=[['home','🏠 होम',0],['gyms','🏋️ जुड़े जिम',S.gyms.length],['add','➕ नया जिम',0],['ven','🛍️ वेंडर',0],['ord','📦 ऑर्डर',nw],['food','🥜 ड्राई फ्रूट्स',0],['care','🧴 क्लीनिंग ऑर्डर',0],['work','✨ हमारा काम',0],['gate','🚪 गेट डिवाइस',0],['diet','🥗 डाइट इंक्वायरी',open],['earn','💰 पेमेंट व कमाई',0]];
   const bar='<div class="atabs" role="tablist">'+TB.map(t=>'<button type="button" role="tab" class="atab'+(ui.atab===t[0]?' on':'')+'" aria-selected="'+(ui.atab===t[0])+'" data-act="atab" data-v="'+t[0]+'">'+t[1]+(t[2]?' <span class="atb'+(t[0]==='ord'||t[0]==='diet'?' hot':'')+'">'+t[2]+'</span>':'')+'</button>').join('')+'</div>';
-  const pg={home:()=>reqPanel()+rrPanel()+canPanel()+'<p class="muted sm" style="margin-top:14px">ऊपर के टैब से सेक्शन खोलें।</p>',gyms:()=>aq+'<div class="'+(ui.admQr?'noprint':'')+'">'+gymT+'</div>',add:()=>addG,ven:storeVendors,food:foodAdmin,ord:storeOrders,care:()=>carePanel()+cpPanel(),work:showAdminPanel,diet:()=>dietT,earn:()=>earn}[ui.atab]||(()=>'');
+  const pg={home:()=>reqPanel()+rrPanel()+canPanel()+'<p class="muted sm" style="margin-top:14px">ऊपर के टैब से सेक्शन खोलें।</p>',gyms:()=>aq+'<div class="'+(ui.admQr?'noprint':'')+'">'+gymT+'</div>',add:()=>addG,ven:storeVendors,food:foodAdmin,ord:storeOrders,care:()=>carePanel()+cpPanel(),work:showAdminPanel,gate:vAdminGate,diet:()=>dietT,earn:()=>earn}[ui.atab]||(()=>'');
   const hi=hd.indexOf('<div class="strip">');
   return hd.slice(0,hi)+(ui.atab==='home'?hd.slice(hi):'')+bar+'<div class="atabbody">'+pg()+'</div>';
 }
@@ -2625,7 +2714,142 @@ function vBackup2(){
 function toast(t){const e=$('#toast');e.textContent=lang==='en'?tr(t):t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{e.hidden=true},3200)}
 const ask=t=>confirm(lang==='en'?tr(t):t);
 const num=v=>Math.max(0,Math.round(Number(v)||0));
+/* ---------- gate (door box): member QR, owner page, kiosk screen ---------- */
+const GL={ok:'✅ खुल गया',fee_due:'❌ फ़ीस बाकी',inactive:'❌ मेंबर बंद',stopped:'❌ सेवा बंद',invalid:'❌ अमान्य कोड',expired:'❌ QR पुराना',pin_bad:'❌ ग़लत पिन',locked:'🔒 पिन रुका',nopin:'❌ पिन नहीं बना'};
+const GH={qr:'QR',pin:'पिन',owner:'ओनर बटन',owner_qr:'ओनर QR',for_member:'ओनर ने खोला'};
+const istDay=()=>new Date(Date.now()+19800000).toISOString().slice(0,10);
+async function hmacHex(key,msg){
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(key),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  const s=await crypto.subtle.sign('HMAC',k,new TextEncoder().encode(msg));
+  return Array.from(new Uint8Array(s)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function gkGet(force){
+  const ck='sp360-gk-'+(S.role||'x');let c=null;
+  try{c=JSON.parse(lsGet(ck)||'null')}catch(e){}
+  if(!force&&c&&c.day===istDay())return c;
+  try{const r=must(await sb.rpc('gate_key'));try{lsSet(ck,JSON.stringify(r))}catch(e){}return r}
+  catch(e){if(c)return c;throw e}
+}
+let GQ=null;
+function gqStop(){if(!GQ)return;clearInterval(GQ.t);try{if(GQ.wl)GQ.wl.release()}catch(e){}if(GQ.ov.parentNode)GQ.ov.parentNode.removeChild(GQ.ov);GQ=null}
+function gqDraw(box,text){
+  if(typeof qrcode!=='function'){box.innerHTML='<p class="muted sm">QR लाइब्रेरी लोड नहीं हो सकी। इंटरनेट जाँचें।</p>';return}
+  const q=qrcode(0,'M');q.addData(text);q.make();
+  const n=q.getModuleCount();let p='';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))p+='M'+c+' '+r+'h1v1h-1z';
+  box.innerHTML='<svg viewBox="-3 -3 '+(n+6)+' '+(n+6)+'" shape-rendering="crispEdges" role="img" aria-label="गेट का QR कोड"><path d="'+p+'" fill="#000"/></svg>';
+}
+async function gqTick(){
+  if(!GQ)return;
+  const now=Date.now()/1000,w=Math.floor(now/30),left=30-(now%30);
+  const bar=GQ.ov.querySelector('.gqbar i');if(bar)bar.style.width=(left/30*100)+'%';
+  if(w===GQ.w||GQ.busy)return;
+  GQ.busy=true;
+  try{const mac=(await hmacHex(GQ.key.key,String(w))).slice(0,12);
+    gqDraw(GQ.ov.querySelector('.gqbox'),GQ.key.kind+'|'+GQ.key.id+'|'+w+'|'+mac);GQ.w=w}catch(e){}
+  GQ.busy=false;
+}
+async function gqOpen(){
+  if(!(window.crypto&&crypto.subtle)){toast('इस फ़ोन/ब्राउज़र में यह सुविधा नहीं है। नया Chrome इस्तेमाल करें।');return}
+  let key;try{key=await gkGet(true)}catch(e){toast('गेट QR नहीं बन सका। इंटरनेट जाँचें।');return}
+  gqStop();
+  const isM=key.kind==='M',info=S.ginfo||{};
+  const ov=document.createElement('div');ov.className='gqov';
+  ov.innerHTML='<div class="gqc"><h2>'+(isM?'🚪 गेट QR':'🚪 स्टाफ़ QR')+'</h2>'
+   +'<p class="muted sm">रीडर के सामने फ़ोन रखें। फ़ोन की चमक बढ़ा दें।</p>'
+   +'<div class="gqbox" aria-live="off"></div><div class="gqbar" aria-hidden="true"><i></i></div>'
+   +'<p class="sm muted">यह QR हर 30 सेकंड में बदलता है।</p>'
+   +(isM?'<p class="gqno">गेट नंबर: <b>'+esc(info.gate_no||'—')+'</b></p>'
+      +'<div class="gqpin"><label for="gqp">'+(info.has_pin?'पिन बदलें (4 अंक)':'फ़ोन भूल जाएँ तो पिन से खुले: 4 अंक का पिन बनाएँ')+'</label>'
+      +'<div class="row"><input id="gqp" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="0000"><button class="btn" type="button" data-act="gqpin">पिन सेव करें</button></div></div>':'')
+   +'<button class="btn alt" type="button" data-act="gqclose">बंद करें</button></div>';
+  document.body.appendChild(ov);loc(ov);
+  GQ={ov:ov,key:key,w:null,busy:false,t:setInterval(gqTick,1000)};
+  try{if(navigator.wakeLock)GQ.wl=await navigator.wakeLock.request('screen')}catch(e){}
+  gqTick();
+}
+function gateCard(){
+  const i=S.ginfo;if(S.role!=='member'||!i||!i.has_device)return '';
+  return '<section class="panel gatecard"><h2>🚪 जिम का गेट</h2>'
+   +'<p class="muted sm">गेट पर रीडर के सामने अपना QR दिखाएँ, गेट खुल जाएगा।</p>'
+   +'<p class="row"><button class="btn gold" type="button" data-act="gqopen">🚪 मेरा गेट QR दिखाएँ</button></p>'
+   +'<p class="sm muted">गेट नंबर: <b>'+esc(i.gate_no)+'</b> · '+(i.has_pin?'पिन बना है':'पिन अभी नहीं बना')+'</p></section>';
+}
+function gEvLabel(e){return '<li class="gev"><span class="gevn"><b>'+esc(e.name||'—')+'</b></span><span class="muted sm">'+esc(GH[e.how]||e.how)+'</span><span class="gevr '+(e.result==='ok'?'ok':'bad')+'">'+esc(GL[e.result]||e.result)+'</span><span class="muted sm">'+esc(new Date(e.at).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true}))+'</span></li>'}
+function vGate(){
+  const D=S.gdev||[],M=S.gmem||[],E=S.gev||[];
+  const nw=ui.newGate?'<section class="panel cred" role="status"><h3>नया गेट डिवाइस: '+esc(ui.newGate.name)+'</h3>'
+    +'<p class="sm">ये दो चीज़ें डिब्बे के सेटअप पेज में डालनी हैं। चाबी सिर्फ़ अभी दिखेगी, इसे सुरक्षित लिख लें।</p>'
+    +'<p class="sm">डिवाइस ID:</p><p class="mono">'+esc(ui.newGate.id)+'</p><p class="row"><button class="btn alt sm" type="button" data-act="copy" data-t="'+esc(ui.newGate.id)+'">ID कॉपी करें</button></p>'
+    +'<p class="sm">डिवाइस की चाबी:</p><p class="mono">'+esc(ui.newGate.key)+'</p><p class="row"><button class="btn alt sm" type="button" data-act="copy" data-t="'+esc(ui.newGate.key)+'">चाबी कॉपी करें</button><button class="btn alt sm" type="button" data-act="gnewx">छिपाएँ</button></p></section>':'';
+  const np=ui.gpin?'<section class="panel cred" role="status"><h3>'+esc(ui.gpin.name)+' का नया गेट पिन</h3><p class="big mono">'+esc(ui.gpin.pin)+'</p><p class="sm">यह पिन सिर्फ़ अभी दिखेगा। मेंबर को बता दें। मेंबर चाहे तो अपने ऐप में बदल सकता है।</p><p class="row"><button class="btn alt sm" type="button" data-act="gpinx">छिपाएँ</button></p></section>':'';
+  const dl=D.length?'<ul class="feed">'+D.map(d=>'<li class="gdev" style="grid-template-columns:minmax(0,1fr)"><div class="row"><b>'+esc(d.name)+'</b> <span class="pill '+(d.online?'ok':'mute')+'">'+(d.online?'ऑनलाइन':'ऑफ़लाइन')+'</span></div>'
+    +'<form data-form="gdsave" class="frm one" data-id="'+d.id+'"><input type="hidden" name="id" value="'+d.id+'"><div><label>नाम</label><input name="name" maxlength="40" value="'+esc(d.name)+'"></div>'
+    +'<div><label class="chk"><input type="checkbox" name="req"'+(d.require_fee?' checked':'')+'> फ़ीस बाकी हो तो गेट न खुले</label></div>'
+    +'<div><label>गेट कितने सेकंड खुला रहे</label><select name="sec">'+[4,6,8,10,15].map(x=>'<option value="'+x+'"'+(d.open_seconds===x?' selected':'')+'>'+x+' सेकंड</option>').join('')+'</select></div>'
+    +'<div class="row"><button class="btn sm" type="submit">सेव करें</button><button class="btn gold sm" type="button" data-act="gdopen" data-id="'+d.id+'">🔓 गेट खोलें</button><button class="btn alt sm" type="button" data-act="gdrm" data-id="'+d.id+'">हटाएँ</button></div></form></li>').join('')+'</ul>'
+    :'<p class="muted">अभी कोई गेट डिवाइस नहीं जुड़ा है।</p>';
+  const om=D.length&&M.length?'<h3 style="margin:16px 0 6px">मेंबर के लिए गेट खोलें</h3><p class="muted sm">फ़ोन भूल गए मेंबर के लिए। एंट्री उसी के नाम से दर्ज होगी।</p>'
+    +'<form data-form="gopenm" class="frm one"><div><label for="gom">मेंबर</label><select id="gom" name="m">'+M.filter(m=>m.active).map(m=>'<option value="'+m.member_id+'">'+esc(m.name)+' ('+esc(m.gate_no)+')</option>').join('')+'</select></div>'
+    +(D.length>1?'<div><label for="god">गेट</label><select id="god" name="d">'+D.map(d=>'<option value="'+d.id+'">'+esc(d.name)+'</option>').join('')+'</select></div>':'<input type="hidden" name="d" value="'+D[0].id+'">')
+    +'<div class="row"><button class="btn" type="submit">🔓 इसके लिए खोलें</button></div></form>':'';
+  const ml=M.length?'<details class="spdet"><summary>मेंबर के गेट नंबर और पिन <span class="num">('+M.length+')</span></summary><ul class="feed">'+M.map(m=>'<li style="grid-template-columns:minmax(0,1fr)"><div class="row"><b>'+esc(m.name)+'</b><span class="pill mute">'+esc(m.gate_no)+'</span><span class="muted sm">'+(m.has_pin?'पिन बना है':'पिन नहीं बना')+'</span><button class="btn alt sm" type="button" data-act="gpinreset" data-id="'+m.member_id+'" data-n="'+esc(m.name)+'">नया पिन बनाएँ</button></div></li>').join('')+'</ul></details>':'';
+  const el=E.length?'<ul class="feed gevl">'+E.slice(0,40).map(gEvLabel).join('')+'</ul>':'<p class="muted">अभी कोई एंट्री नहीं।</p>';
+  return '<h2 style="margin-bottom:6px">🚪 गेट डिवाइस</h2><p class="muted sm" style="margin-bottom:12px">दरवाज़े पर लगा डिब्बा: मेंबर का QR या पिन जाँचकर गेट खोलता है।</p>'
+   +nw+np
+   +'<section class="panel"><h3>डिवाइस</h3>'+dl
+   +(D.length<5?'<form data-form="gdadd" class="frm one" style="margin-top:12px"><div><label for="gdn">नया डिवाइस जोड़ें (नाम)</label><input id="gdn" name="name" maxlength="40" placeholder="मुख्य गेट"></div><div class="row"><button class="btn" type="submit">➕ डिवाइस जोड़ें</button></div></form>':'')
+   +'</section>'
+   +'<section class="panel"><h3>अपना स्टाफ़ QR</h3><p class="muted sm">ओनर/स्टाफ़ के लिए। इससे गेट हमेशा खुलेगा।</p><p class="row"><button class="btn gold" type="button" data-act="gqopen">🚪 मेरा स्टाफ़ QR दिखाएँ</button></p>'
+   +(D.length?'<p class="row" style="margin-top:8px"><button class="btn alt" type="button" data-act="gscreen">📺 एंट्री स्क्रीन खोलें</button></p><p class="muted sm">पुराना फ़ोन/टैबलेट गेट के पास रखकर इसे खोल दें, तो हर एंट्री उस पर दिखेगी।</p>':'')+'</section>'
+   +'<section class="panel">'+om+ml+'</section>'
+   +'<section class="panel"><h3>आज की एंट्री</h3>'+el+'</section>';
+}
+function vAdminGate(){
+  const G=S.agate||[];
+  return '<section class="panel"><h2>🚪 गेट डिवाइस</h2>'+(G.length?'<ul class="feed">'+G.map(g=>'<li style="grid-template-columns:minmax(0,1fr)"><div class="row"><b>'+esc(g.gym)+'</b><span class="muted sm">'+esc(g.code)+' · '+esc(g.name)+'</span><span class="pill '+(g.online?'ok':'mute')+'">'+(g.online?'ऑनलाइन':'ऑफ़लाइन')+'</span><span class="muted sm">आज '+esc(g.today)+' एंट्री</span></div></li>').join('')+'</ul>':'<p class="muted">अभी किसी जिम में गेट डिवाइस नहीं जुड़ा है।</p>')+'</section>';
+}
+/* kiosk: old phone/tablet at the door shows each entry (and later a running QR) */
+let GS=null;
+function gsStop(){if(!GS)return;clearInterval(GS.t);try{if(GS.wl)GS.wl.release()}catch(e){}if(GS.ov.parentNode)GS.ov.parentNode.removeChild(GS.ov);GS=null}
+async function gsTick(){
+  if(!GS||GS.busy)return;GS.busy=true;
+  try{const E=must(await sb.rpc('gate_events_list',{p_limit:12}))||[];
+    const e=E[0],box=GS.ov.querySelector('.gsmain'),lst=GS.ov.querySelector('.gevl');
+    const fresh=e&&(Date.now()-new Date(e.at).getTime())<8000;
+    box.className='gsmain'+(fresh?(e.result==='ok'?' ok':' bad'):'');
+    box.innerHTML=fresh?'<b>'+esc(e.name||'—')+'</b><span>'+esc(GL[e.result]||e.result)+'</span>':'<span>स्वागत है 🙏</span>';
+    lst.innerHTML=E.map(gEvLabel).join('');loc(GS.ov);
+  }catch(x){}
+  GS.busy=false;
+}
+async function gsOpen(){
+  gsStop();
+  const ov=document.createElement('div');ov.className='gsov';
+  ov.innerHTML='<div class="gsc"><div class="gsmain"></div><ul class="feed gevl"></ul><button class="btn alt" type="button" data-act="gsclose">बंद करें</button></div>';
+  document.body.appendChild(ov);GS={ov:ov,busy:false,t:setInterval(gsTick,3000)};
+  try{if(navigator.wakeLock)GS.wl=await navigator.wakeLock.request('screen')}catch(e){}
+  gsTick();
+}
+async function loadGate(N){
+  if(N.role==='member'){try{N.ginfo=must(await sb.rpc('gate_my_info'))}catch(e){N.ginfo=null}}
+  if(N.role==='owner'&&ui.sub==='door'){
+    try{N.gdev=must(await sb.rpc('gate_device_list'))||[]}catch(e){N.gdev=[]}
+    try{N.gmem=must(await sb.rpc('gate_members'))||[]}catch(e){N.gmem=[]}
+    try{N.gev=must(await sb.rpc('gate_events_list',{p_limit:60}))||[]}catch(e){N.gev=[]}
+  }
+  if(N.role==='admin'){try{N.agate=must(await sb.rpc('admin_gate_overview'))||[]}catch(e){N.agate=[]}}
+}
+
 const ACT={
+  gqopen:()=>gqOpen(),gqclose:()=>gqStop(),
+  gqpin:async()=>{const p=String(($('#gqp')||{}).value||'').trim();if(!/^[0-9]{4}$/.test(p)){toast('पिन 4 अंकों का होना चाहिए।');return}
+    try{must(await sb.rpc('member_set_gate_pin',{p_pin:p}));S.ginfo=Object.assign({},S.ginfo,{has_pin:true});toast('पिन सेव हो गया');gqStop();render()}catch(e){toast(errH(e.message))}},
+  gscreen:()=>gsOpen(),gsclose:()=>gsStop(),
+  gnewx:()=>{ui.newGate=null;render()},gpinx:()=>{ui.gpin=null;render()},
+  gdopen:async b=>{try{must(await sb.rpc('gate_open',{p_device:b.dataset.id}));toast('गेट खोलने का हुक्म भेज दिया')}catch(e){toast(errH(e.message))}},
+  gdrm:async b=>{if(!confirm('इस गेट डिवाइस को हटाएँ? डिब्बा फिर काम नहीं करेगा।'))return;try{must(await sb.rpc('gate_device_remove',{p_id:b.dataset.id}));await refresh();toast('डिवाइस हट गया')}catch(e){toast(errH(e.message))}},
+  gpinreset:async b=>{if(!confirm(b.dataset.n+' का गेट पिन नया बनाएँ?'))return;try{const p=must(await sb.rpc('owner_reset_gate_pin',{p_member:b.dataset.id}));ui.gpin={name:b.dataset.n,pin:p};await refresh();window.scrollTo(0,0)}catch(e){toast(errH(e.message))}},
   admqr:async b=>{const g=gym(b.dataset.id);if(!g)return;try{const t=must(await sb.rpc('admin_static_token',{p_gym:g.id}));ui.admQr={id:g.id,name:g.name,code:g.code,tok:t};render();window.scrollTo(0,0)}catch(e){toast('QR नहीं बन सका। migration 21 चलाई है?')}},
   admqrx:()=>{ui.admQr=null;render()},
   atab:b=>{ui.atab=b.dataset.v;render();window.scrollTo(0,0)},
@@ -2646,7 +2870,7 @@ const ACT={
     await refresh();toast('जिम जुड़ गया। नीचे से ID-पासवर्ड भेजें')},
   rejectreq:async b=>{if(!confirm('इस अनुरोध को ठुकराएँ?'))return;must(await sb.rpc('admin_finish_request',{p_id:b.dataset.id,p_gym:null,p_ok:false}));await refresh();toast('अनुरोध ठुकरा दिया')},
   remsent:async b=>{lsSet('sp360-rem-'+b.dataset.id,iso(T0()));setTimeout(render,400)},
-  sub:b=>{ui.sub=b.dataset.v;render()},
+  sub:b=>{ui.sub=b.dataset.v;render();if(ui.sub==='door')refresh()},
   mtab:b=>{ui.mtab=b.dataset.v;render();try{window.scrollTo(0,0)}catch(e){}},
   filt:b=>{ui.filt=b.dataset.v;render()},
   selm:b=>{ui.sel=b.dataset.id;const t=new Date();ui.cal={y:t.getFullYear(),m:t.getMonth()};render();loadOwnerFit(ui.sel).then(render)},
@@ -2771,6 +2995,9 @@ async function doLogin(email,pw,bad,keep){
   ui.err='';ui.lv={};await enter();
 }
 const FORMS={
+  gdadd:async f=>{const d=new FormData(f);const r=must(await sb.rpc('gate_device_add',{p_name:String(d.get('name')||'').trim()}));ui.newGate={id:r.id,key:r.key,name:String(d.get('name')||'').trim()||'मुख्य गेट'};await refresh();window.scrollTo(0,0)},
+  gdsave:async f=>{const d=new FormData(f);must(await sb.rpc('gate_device_update',{p_id:String(d.get('id')),p_name:String(d.get('name')||'').trim(),p_require_fee:d.get('req')==='on',p_open_seconds:parseInt(d.get('sec'),10)||6}));await refresh();toast('सेव हो गया')},
+  gopenm:async f=>{const d=new FormData(f);const r=must(await sb.rpc('gate_open_member',{p_device:String(d.get('d')),p_member:String(d.get('m'))}));toast(r&&r.fee_state==='fee_due'?'गेट खुल गया। ध्यान दें: इसकी फ़ीस बाकी है।':'गेट खोलने का हुक्म भेज दिया');await refresh()},
   storeorder:async f=>{const d=new FormData(f),lines=cartRows().map(r=>({pid:r.p.id,v:r.v,n:r.n}));
     if(!lines.length){toast('कार्ट खाली है');return}
     const r=must(await sb.rpc('store_order',{p_lines:lines,p_name:String(d.get('name')).trim(),p_phone:String(d.get('phone')).trim(),p_address:String(d.get('addr')).trim(),p_note:String(d.get('note')||'').trim()}));
