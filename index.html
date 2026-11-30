@@ -463,6 +463,8 @@ body:has(.mnav) .upd,body:has(.mnav) .toast{bottom:92px}
 .gsc .gevl{text-align:left;max-height:34vh;overflow:auto;padding:0}
 .pill.ok{background:var(--ok-bg);color:var(--ok)}
 
+.stepl{margin:8px 0 0;padding-left:22px}.stepl li{margin:6px 0;line-height:1.45}
+
 .mnav b{line-height:1.15;text-align:center}
 </style>
 </head>
@@ -678,7 +680,7 @@ const EXTRA={
 "फिर चालू करें": "Reactivate",
 "हमेशा के लिए हटाएँ": "Delete permanently",
 "मेंबर बंद करें": "Deactivate member",
-"हटाएँ": "Delete",
+"हटाएँ": "Remove",
 "मेंबर बंद करना है? वह स्कैन नहीं कर पाएगा। बाद में फिर चालू कर सकते हैं।": "Deactivate this member? They will not be able to scan. You can reactivate later.",
 "पक्का हटाना है? उसका लॉगिन, फ़ीस और हाज़िरी हमेशा के लिए मिट जाएगी। यह वापस नहीं आएगा।": "Delete for sure? Their login, fees and attendance will be erased permanently. This cannot be undone.",
 "मेंबर बंद कर दिया": "Member deactivated",
@@ -1427,7 +1429,40 @@ const EXTRA={
 "ओनर QR": "Owner QR",
 "ओनर ने खोला": "Opened by owner",
 "नाम": "Name",
-"गेट": "Gate"
+"गेट": "Gate",
+"🚪 गेट QR स्कैनर (डिब्बे वाला)": "🚪 Gate QR scanner (box type)",
+"गेट QR स्कैनर (डिब्बे वाला)": "Gate QR scanner (box type)",
+"दरवाज़े का डिब्बा: पिन, गेट खोलें, एंट्री सूची": "Door box: PINs, open gate, entry list",
+"अटेंडेंस QR (बिना डिवाइस)": "Attendance QR (no device)",
+"पुराना तरीका: फ़ोन/प्रिंट QR से हाज़िरी": "Old way: attendance by phone/printed QR",
+"गेट स्कैनर": "Gate scanner",
+"अभी आपके जिम में गेट डिवाइस नहीं लगा है।": "No gate device is installed in your gym yet.",
+"दरवाज़े पर ऑटो गेट लगवाना हो तो ShinePro360 से संपर्क करें। हमारी टीम आकर लगा देगी। तब तक \"गेट QR स्क्रीन\" वाला पुराना तरीका (बिना डिवाइस) चलता रहेगा।": "To get an auto gate on your door, contact ShinePro360. Our team will install it. Until then the old attendance QR screen (no device) keeps working.",
+"📱 अटेंडेंस QR स्क्रीन खोलें": "📱 Open attendance QR screen",
+"🚪 गेट डिवाइस (पूल)": "🚪 Gate devices (pool)",
+"डिवाइस सिर्फ़ एडमिन बनाता और जिम को देता है। ओनर नया डिवाइस नहीं जोड़ सकता।": "Only the admin creates devices and gives them to a gym. Owners cannot add a device.",
+"डिवाइस:": "Device:",
+"📋 सेटअप के स्टेप (क्लिक करें)": "📋 Setup steps (tap to open)",
+"नीचे \"नया डिवाइस बनाएँ\" से डिवाइस बनाएँ। ID और चाबी कॉपी करके रखें।": "Create a device below with \"Create new device\". Copy and keep the ID and key.",
+"डिब्बा चालू करें और फ़ोन के WiFi में \"ShinePro-Gate-Setup\" चुनें। सेटअप पेज खुलेगा।": "Power on the box and pick \"ShinePro-Gate-Setup\" in your phone's WiFi. The setup page opens.",
+"उसमें जिम का WiFi, पासवर्ड, Supabase URL, anon key, डिवाइस ID और चाबी भरकर सेव करें।": "Fill in the gym WiFi, password, Supabase URL, anon key, device ID and key, then save.",
+"थोड़ी देर में नीचे डिवाइस के आगे \"ऑनलाइन\" दिखेगा।": "After a short while \"Online\" shows next to the device below.",
+"\"जिम चुनें\" में जिम चुनकर \"असाइन करें\" दबाएँ।": "Pick the gym in \"Choose gym\" and tap \"Assign\".",
+"\"🔓 टेस्ट\" दबाएँ। गेट खुल जाए तो ठीक है। फिर मेंबर का QR या पिन आज़माएँ।": "Tap \"🔓 Test\". If the gate opens it is fine. Then try a member's QR or PIN.",
+"सब ठीक हो तो काम पूरा। ओनर को बता दें कि उसके पेज पर \"गेट QR स्कैनर\" में सब दिखेगा।": "If all is fine you are done. Tell the owner everything shows under \"Gate QR scanner\" on their page.",
+"नया डिवाइस बनाएँ": "Create new device",
+"नाम / नंबर": "Name / number",
+"➕ पूल में जोड़ें": "➕ Add to pool",
+"खाली डिवाइस (पूल)": "Free devices (pool)",
+"पूल में कोई खाली डिवाइस नहीं।": "No free device in the pool.",
+"जिम में लगे डिवाइस": "Devices installed in gyms",
+"अभी किसी जिम में गेट डिवाइस नहीं लगा है।": "No gym has a gate device installed yet.",
+"जिम चुनें": "Choose gym",
+"किस जिम को देना है": "Which gym gets it",
+"असाइन करें": "Assign",
+"नई चाबी": "New key",
+"🔓 टेस्ट": "🔓 Test",
+"पूल में वापस": "Back to pool"
 };
 Object.assign(DICT,EXTRA);
 const DN={};Object.keys(DICT).forEach(k=>{DN[k.normalize('NFC')]=DICT[k]});
@@ -1589,15 +1624,15 @@ function vToday0(){
 }
 function vOwner(){
   const g=gOwn();
-  const subs=[['today','आज'],['members','मेंबर'],['trainers','ट्रेनर'],['diet','डाइट'],['store','स्टोर'],['food','ड्राई फ्रूट्स'],['care','क्लीनिंग'],['door','ऑटो गेट'],['profile','मेरी जिम'],['backup','सेटिंग'],['more','ज़्यादा']];
+  const subs=[['today','आज'],['members','मेंबर'],['trainers','ट्रेनर'],['diet','डाइट'],['store','स्टोर'],['food','ड्राई फ्रूट्स'],['care','क्लीनिंग'],['door','गेट स्कैनर'],['profile','मेरी जिम'],['backup','सेटिंग'],['more','ज़्यादा']];
   return '<div class="ohead"><div><p class="eyebrow">जिम ओनर पैनल</p><h1>'+esc(g.name)+'</h1><p class="muted">'+esc(g.address)+' · ID '+esc(g.code)+' · <span class="pill '+svc(g).c+'">'+svc(g).t+'</span></p></div></div>'
    +'<div class="odash"><div class="sub" role="group" aria-label="पैनल के हिस्से">'+subs.map(s=>'<button type="button" data-act="sub" data-v="'+s[0]+'" aria-pressed="'+(ui.sub===s[0]||(s[0]==='more'&&['trainers','diet','backup','profile','care','door'].indexOf(ui.sub)>=0))+'">'+s[1]+'</button>').join('')+'</div>'
-   +'<div class="obody">'+({today:vTodayN,members:vMembersP,door:()=>backL()+vGate(),care:()=>backL()+vCare(),food:()=>vStore("owner","food"),trainers:()=>backL()+vTrainers(),diet:()=>backL()+vOwnerDiet(),store:()=>vStore("owner"),more:vMore,profile:()=>backL()+vGymProfile(),backup:()=>backL("backup")+vBackup()}[ui.sub]||vToday)()+'</div></div>';
+   +'<div class="obody">'+({today:vTodayN,members:vMembersP,door:()=>backL()+vGateDoor(),care:()=>backL()+vCare(),food:()=>vStore("owner","food"),trainers:()=>backL()+vTrainers(),diet:()=>backL()+vOwnerDiet(),store:()=>vStore("owner"),more:vMore,profile:()=>backL()+vGymProfile(),backup:()=>backL("backup")+vBackup()}[ui.sub]||vToday)()+'</div></div>';
 }
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v39';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v40';
 const DEV_TEST=false;
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -2048,8 +2083,8 @@ function vMore(){
    +row('🧴','जिम क्लीनिंग प्रोडक्ट्स','सफ़ाई का सामान और सर्विस मँगवाएँ',{v:'care'})
    +row('🥗','डाइट इंक्वायरी','मेंबर की डाइट इंक्वायरी'+(nd?' ('+nd+' नई)':''),{v:'diet'})
    +row('🏠','मेरी जिम','फ़ोटो और सोशल लिंक (ऑप्शनल)',{v:'profile'})
-   +row('🚪','ऑटो गेट (दरवाज़ा)','दरवाज़े का डिब्बा, पिन, गेट खोलें, एंट्री सूची',{v:'door'})
-   +row('📱','गेट QR स्क्रीन','जिम के गेट पर चलाने वाली QR स्क्रीन',{href:'#gate'})
+   +row('🚪','गेट QR स्कैनर (डिब्बे वाला)','दरवाज़े का डिब्बा: पिन, गेट खोलें, एंट्री सूची',{v:'door'})
+   +row('📱','अटेंडेंस QR (बिना डिवाइस)','पुराना तरीका: फ़ोन/प्रिंट QR से हाज़िरी',{href:'#gate'})
    +row('⚙️','सेटिंग और बैकअप','फ़ीस रेट, जगह, QR का तरीका, डेटा बैकअप',{v:'backup'})
    +'</div>';
 }
@@ -2776,38 +2811,49 @@ function gateCard(){
    +'<p class="sm muted">गेट नंबर: <b>'+esc(i.gate_no)+'</b> · '+(i.has_pin?'पिन बना है':'पिन अभी नहीं बना')+'</p></section>';
 }
 function gEvLabel(e){return '<li class="gev"><span class="gevn"><b>'+esc(e.name||'—')+'</b></span><span class="muted sm">'+esc(GH[e.how]||e.how)+'</span><span class="gevr '+(e.result==='ok'?'ok':'bad')+'">'+esc(GL[e.result]||e.result)+'</span><span class="muted sm">'+esc(new Date(e.at).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true}))+'</span></li>'}
-function vGate(){
+function vGateDoor(){
   const D=S.gdev||[],M=S.gmem||[],E=S.gev||[];
-  const nw=ui.newGate?'<section class="panel cred" role="status"><h3>नया गेट डिवाइस: '+esc(ui.newGate.name)+'</h3>'
-    +'<p class="sm">ये दो चीज़ें डिब्बे के सेटअप पेज में डालनी हैं। चाबी सिर्फ़ अभी दिखेगी, इसे सुरक्षित लिख लें।</p>'
-    +'<p class="sm">डिवाइस ID:</p><p class="mono">'+esc(ui.newGate.id)+'</p><p class="row"><button class="btn alt sm" type="button" data-act="copy" data-t="'+esc(ui.newGate.id)+'">ID कॉपी करें</button></p>'
-    +'<p class="sm">डिवाइस की चाबी:</p><p class="mono">'+esc(ui.newGate.key)+'</p><p class="row"><button class="btn alt sm" type="button" data-act="copy" data-t="'+esc(ui.newGate.key)+'">चाबी कॉपी करें</button><button class="btn alt sm" type="button" data-act="gnewx">छिपाएँ</button></p></section>':'';
   const np=ui.gpin?'<section class="panel cred" role="status"><h3>'+esc(ui.gpin.name)+' का नया गेट पिन</h3><p class="big mono">'+esc(ui.gpin.pin)+'</p><p class="sm">यह पिन सिर्फ़ अभी दिखेगा। मेंबर को बता दें। मेंबर चाहे तो अपने ऐप में बदल सकता है।</p><p class="row"><button class="btn alt sm" type="button" data-act="gpinx">छिपाएँ</button></p></section>':'';
   const dl=D.length?'<ul class="feed">'+D.map(d=>'<li class="gdev" style="grid-template-columns:minmax(0,1fr)"><div class="row"><b>'+esc(d.name)+'</b> <span class="pill '+(d.online?'ok':'mute')+'">'+(d.online?'ऑनलाइन':'ऑफ़लाइन')+'</span></div>'
     +'<form data-form="gdsave" class="frm one" data-id="'+d.id+'"><input type="hidden" name="id" value="'+d.id+'"><div><label>नाम</label><input name="name" maxlength="40" value="'+esc(d.name)+'"></div>'
     +'<div><label class="chk"><input type="checkbox" name="req"'+(d.require_fee?' checked':'')+'> फ़ीस बाकी हो तो गेट न खुले</label></div>'
     +'<div><label>गेट कितने सेकंड खुला रहे</label><select name="sec">'+[4,6,8,10,15].map(x=>'<option value="'+x+'"'+(d.open_seconds===x?' selected':'')+'>'+x+' सेकंड</option>').join('')+'</select></div>'
-    +'<div class="row"><button class="btn sm" type="submit">सेव करें</button><button class="btn gold sm" type="button" data-act="gdopen" data-id="'+d.id+'">🔓 गेट खोलें</button><button class="btn alt sm" type="button" data-act="gdrm" data-id="'+d.id+'">हटाएँ</button></div></form></li>').join('')+'</ul>'
-    :'<p class="muted">अभी कोई गेट डिवाइस नहीं जुड़ा है।</p>';
+    +'<div class="row"><button class="btn sm" type="submit">सेव करें</button><button class="btn gold sm" type="button" data-act="gdopen" data-id="'+d.id+'">🔓 गेट खोलें</button></div></form></li>').join('')+'</ul>'
+    :'<p>अभी आपके जिम में गेट डिवाइस नहीं लगा है।</p><p class="muted sm">दरवाज़े पर ऑटो गेट लगवाना हो तो ShinePro360 से संपर्क करें। हमारी टीम आकर लगा देगी। तब तक "गेट QR स्क्रीन" वाला पुराना तरीका (बिना डिवाइस) चलता रहेगा।</p><p class="row"><a class="btn alt" href="#gate">📱 अटेंडेंस QR स्क्रीन खोलें</a></p>';
   const om=D.length&&M.length?'<h3 style="margin:16px 0 6px">मेंबर के लिए गेट खोलें</h3><p class="muted sm">फ़ोन भूल गए मेंबर के लिए। एंट्री उसी के नाम से दर्ज होगी।</p>'
     +'<form data-form="gopenm" class="frm one"><div><label for="gom">मेंबर</label><select id="gom" name="m">'+M.filter(m=>m.active).map(m=>'<option value="'+m.member_id+'">'+esc(m.name)+' ('+esc(m.gate_no)+')</option>').join('')+'</select></div>'
     +(D.length>1?'<div><label for="god">गेट</label><select id="god" name="d">'+D.map(d=>'<option value="'+d.id+'">'+esc(d.name)+'</option>').join('')+'</select></div>':'<input type="hidden" name="d" value="'+D[0].id+'">')
     +'<div class="row"><button class="btn" type="submit">🔓 इसके लिए खोलें</button></div></form>':'';
-  const ml=M.length?'<details class="spdet"><summary>मेंबर के गेट नंबर और पिन <span class="num">('+M.length+')</span></summary><ul class="feed">'+M.map(m=>'<li style="grid-template-columns:minmax(0,1fr)"><div class="row"><b>'+esc(m.name)+'</b><span class="pill mute">'+esc(m.gate_no)+'</span><span class="muted sm">'+(m.has_pin?'पिन बना है':'पिन नहीं बना')+'</span><button class="btn alt sm" type="button" data-act="gpinreset" data-id="'+m.member_id+'" data-n="'+esc(m.name)+'">नया पिन बनाएँ</button></div></li>').join('')+'</ul></details>':'';
+  const ml=D.length&&M.length?'<details class="spdet"><summary>मेंबर के गेट नंबर और पिन <span class="num">('+M.length+')</span></summary><ul class="feed">'+M.map(m=>'<li style="grid-template-columns:minmax(0,1fr)"><div class="row"><b>'+esc(m.name)+'</b><span class="pill mute">'+esc(m.gate_no)+'</span><span class="muted sm">'+(m.has_pin?'पिन बना है':'पिन नहीं बना')+'</span><button class="btn alt sm" type="button" data-act="gpinreset" data-id="'+m.member_id+'" data-n="'+esc(m.name)+'">नया पिन बनाएँ</button></div></li>').join('')+'</ul></details>':'';
   const el=E.length?'<ul class="feed gevl">'+E.slice(0,40).map(gEvLabel).join('')+'</ul>':'<p class="muted">अभी कोई एंट्री नहीं।</p>';
-  return '<h2 style="margin-bottom:6px">🚪 गेट डिवाइस</h2><p class="muted sm" style="margin-bottom:12px">दरवाज़े पर लगा डिब्बा: मेंबर का QR या पिन जाँचकर गेट खोलता है।</p>'
-   +nw+np
-   +'<section class="panel"><h3>डिवाइस</h3>'+dl
-   +(D.length<5?'<form data-form="gdadd" class="frm one" style="margin-top:12px"><div><label for="gdn">नया डिवाइस जोड़ें (नाम)</label><input id="gdn" name="name" maxlength="40" placeholder="मुख्य गेट"></div><div class="row"><button class="btn" type="submit">➕ डिवाइस जोड़ें</button></div></form>':'')
-   +'</section>'
-   +'<section class="panel"><h3>अपना स्टाफ़ QR</h3><p class="muted sm">ओनर/स्टाफ़ के लिए। इससे गेट हमेशा खुलेगा।</p><p class="row"><button class="btn gold" type="button" data-act="gqopen">🚪 मेरा स्टाफ़ QR दिखाएँ</button></p>'
-   +(D.length?'<p class="row" style="margin-top:8px"><button class="btn alt" type="button" data-act="gscreen">📺 एंट्री स्क्रीन खोलें</button></p><p class="muted sm">पुराना फ़ोन/टैबलेट गेट के पास रखकर इसे खोल दें, तो हर एंट्री उस पर दिखेगी।</p>':'')+'</section>'
-   +'<section class="panel">'+om+ml+'</section>'
-   +'<section class="panel"><h3>आज की एंट्री</h3>'+el+'</section>';
+  return '<h2 style="margin-bottom:6px">🚪 गेट QR स्कैनर (डिब्बे वाला)</h2><p class="muted sm" style="margin-bottom:12px">दरवाज़े पर लगा डिब्बा: मेंबर का QR या पिन जाँचकर गेट खोलता है।</p>'
+   +np
+   +'<section class="panel"><h3>डिवाइस</h3>'+dl+'</section>'
+   +(D.length?'<section class="panel"><h3>अपना स्टाफ़ QR</h3><p class="muted sm">ओनर/स्टाफ़ के लिए। इससे गेट हमेशा खुलेगा।</p><p class="row"><button class="btn gold" type="button" data-act="gqopen">🚪 मेरा स्टाफ़ QR दिखाएँ</button></p>'
+     +'<p class="row" style="margin-top:8px"><button class="btn alt" type="button" data-act="gscreen">📺 एंट्री स्क्रीन खोलें</button></p><p class="muted sm">पुराना फ़ोन/टैबलेट गेट के पास रखकर इसे खोल दें, तो हर एंट्री उस पर दिखेगी।</p></section>'
+     +'<section class="panel">'+om+ml+'</section>'
+     +'<section class="panel"><h3>आज की एंट्री</h3>'+el+'</section>':'');
 }
 function vAdminGate(){
-  const G=S.agate||[];
-  return '<section class="panel"><h2>🚪 गेट डिवाइस</h2>'+(G.length?'<ul class="feed">'+G.map(g=>'<li style="grid-template-columns:minmax(0,1fr)"><div class="row"><b>'+esc(g.gym)+'</b><span class="muted sm">'+esc(g.code)+' · '+esc(g.name)+'</span><span class="pill '+(g.online?'ok':'mute')+'">'+(g.online?'ऑनलाइन':'ऑफ़लाइन')+'</span><span class="muted sm">आज '+esc(g.today)+' एंट्री</span></div></li>').join('')+'</ul>':'<p class="muted">अभी किसी जिम में गेट डिवाइस नहीं जुड़ा है।</p>')+'</section>';
+  const G=S.agate||[],pool=G.filter(g=>!g.gym_id),used=G.filter(g=>g.gym_id);
+  const nw=ui.newGate?'<section class="panel cred" role="status"><h3>डिवाइस: '+esc(ui.newGate.name)+'</h3>'
+    +'<p class="sm">ये दो चीज़ें डिब्बे के सेटअप पेज में डालनी हैं। चाबी सिर्फ़ अभी दिखेगी, इसे सुरक्षित लिख लें।</p>'
+    +'<p class="sm">डिवाइस ID:</p><p class="mono">'+esc(ui.newGate.id)+'</p><p class="row"><button class="btn alt sm" type="button" data-act="copy" data-t="'+esc(ui.newGate.id)+'">ID कॉपी करें</button></p>'
+    +'<p class="sm">डिवाइस की चाबी:</p><p class="mono">'+esc(ui.newGate.key)+'</p><p class="row"><button class="btn alt sm" type="button" data-act="copy" data-t="'+esc(ui.newGate.key)+'">चाबी कॉपी करें</button><button class="btn alt sm" type="button" data-act="gnewx">छिपाएँ</button></p></section>':'';
+  const steps=['नीचे "नया डिवाइस बनाएँ" से डिवाइस बनाएँ। ID और चाबी कॉपी करके रखें।','डिब्बा चालू करें और फ़ोन के WiFi में "ShinePro-Gate-Setup" चुनें। सेटअप पेज खुलेगा।','उसमें जिम का WiFi, पासवर्ड, Supabase URL, anon key, डिवाइस ID और चाबी भरकर सेव करें।','थोड़ी देर में नीचे डिवाइस के आगे "ऑनलाइन" दिखेगा।','"जिम चुनें" में जिम चुनकर "असाइन करें" दबाएँ।','"🔓 टेस्ट" दबाएँ। गेट खुल जाए तो ठीक है। फिर मेंबर का QR या पिन आज़माएँ।','सब ठीक हो तो काम पूरा। ओनर को बता दें कि उसके पेज पर "गेट QR स्कैनर" में सब दिखेगा।'];
+  const guide='<details class="spdet"><summary>📋 सेटअप के स्टेप (क्लिक करें)</summary><ol class="stepl">'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol></details>';
+  const gopt='<option value="">जिम चुनें</option>'+(S.gyms||[]).map(g=>'<option value="'+g.id+'">'+esc(g.name)+' ('+esc(g.code)+')</option>').join('');
+  const st=g=>'<span class="pill '+(g.online?'ok':'mute')+'">'+(g.online?'ऑनलाइन':'ऑफ़लाइन')+'</span>';
+  const pl=pool.length?'<ul class="feed">'+pool.map(g=>'<li style="grid-template-columns:minmax(0,1fr)"><div class="row"><b>'+esc(g.name)+'</b>'+st(g)+'</div>'
+    +'<form data-form="gassign" class="frm one"><input type="hidden" name="id" value="'+g.id+'"><div><label>किस जिम को देना है</label><select name="gym" required>'+gopt+'</select></div>'
+    +'<div class="row"><button class="btn sm" type="submit">असाइन करें</button><button class="btn alt sm" type="button" data-act="gakey" data-id="'+g.id+'">नई चाबी</button><button class="btn alt sm" type="button" data-act="garm" data-id="'+g.id+'">हटाएँ</button></div></form></li>').join('')+'</ul>':'<p class="muted">पूल में कोई खाली डिवाइस नहीं।</p>';
+  const ul=used.length?'<ul class="feed">'+used.map(g=>'<li style="grid-template-columns:minmax(0,1fr)"><div class="row"><b>'+esc(g.gym)+'</b><span class="muted sm">'+esc(g.code)+' · '+esc(g.name)+'</span>'+st(g)+'<span class="muted sm">आज '+esc(g.today)+' एंट्री</span></div>'
+    +'<div class="row" style="margin-top:6px"><button class="btn gold sm" type="button" data-act="gatest" data-id="'+g.id+'">🔓 टेस्ट</button><button class="btn alt sm" type="button" data-act="gakey" data-id="'+g.id+'">नई चाबी</button><button class="btn alt sm" type="button" data-act="gaun" data-id="'+g.id+'">पूल में वापस</button><button class="btn alt sm" type="button" data-act="garm" data-id="'+g.id+'">हटाएँ</button></div></li>').join('')+'</ul>':'<p class="muted">अभी किसी जिम में गेट डिवाइस नहीं लगा है।</p>';
+  return '<h2 style="margin-bottom:6px">🚪 गेट डिवाइस (पूल)</h2><p class="muted sm" style="margin-bottom:12px">डिवाइस सिर्फ़ एडमिन बनाता और जिम को देता है। ओनर नया डिवाइस नहीं जोड़ सकता।</p>'
+   +nw+'<section class="panel">'+guide+'</section>'
+   +'<section class="panel"><h3>नया डिवाइस बनाएँ</h3><form data-form="gadd" class="frm one"><div><label for="gan">नाम / नंबर</label><input id="gan" name="name" maxlength="40" placeholder="GATE-001"></div><div class="row"><button class="btn" type="submit">➕ पूल में जोड़ें</button></div></form></section>'
+   +'<section class="panel"><h3>खाली डिवाइस (पूल)</h3>'+pl+'</section>'
+   +'<section class="panel"><h3>जिम में लगे डिवाइस</h3>'+ul+'</section>';
 }
 /* kiosk: old phone/tablet at the door shows each entry (and later a running QR) */
 let GS=null;
@@ -2848,7 +2894,10 @@ const ACT={
   gscreen:()=>gsOpen(),gsclose:()=>gsStop(),
   gnewx:()=>{ui.newGate=null;render()},gpinx:()=>{ui.gpin=null;render()},
   gdopen:async b=>{try{must(await sb.rpc('gate_open',{p_device:b.dataset.id}));toast('गेट खोलने का हुक्म भेज दिया')}catch(e){toast(errH(e.message))}},
-  gdrm:async b=>{if(!confirm('इस गेट डिवाइस को हटाएँ? डिब्बा फिर काम नहीं करेगा।'))return;try{must(await sb.rpc('gate_device_remove',{p_id:b.dataset.id}));await refresh();toast('डिवाइस हट गया')}catch(e){toast(errH(e.message))}},
+  gatest:async b=>{try{must(await sb.rpc('admin_gate_test',{p_id:b.dataset.id}));toast('गेट खोलने का हुक्म भेज दिया। 2-3 सेकंड में खुलना चाहिए।')}catch(e){toast(errH(e.message))}},
+  gaun:async b=>{if(!confirm('यह डिवाइस जिम से हटाकर पूल में वापस रखें?'))return;try{must(await sb.rpc('admin_gate_unassign',{p_id:b.dataset.id}));await refresh();toast('पूल में वापस आ गया')}catch(e){toast(errH(e.message))}},
+  garm:async b=>{if(!confirm('यह डिवाइस पूरी तरह हटाएँ? डिब्बा फिर काम नहीं करेगा।'))return;try{must(await sb.rpc('admin_gate_remove',{p_id:b.dataset.id}));await refresh();toast('डिवाइस हट गया')}catch(e){toast(errH(e.message))}},
+  gakey:async b=>{if(!confirm('नई चाबी बनाएँ? पुरानी चाबी वाला डिब्बा तब तक बंद रहेगा जब तक उसमें नई चाबी न डालें।'))return;try{const r=must(await sb.rpc('admin_gate_newkey',{p_id:b.dataset.id}));ui.newGate={id:r.id,key:r.key,name:r.name};await refresh();window.scrollTo(0,0)}catch(e){toast(errH(e.message))}},
   gpinreset:async b=>{if(!confirm(b.dataset.n+' का गेट पिन नया बनाएँ?'))return;try{const p=must(await sb.rpc('owner_reset_gate_pin',{p_member:b.dataset.id}));ui.gpin={name:b.dataset.n,pin:p};await refresh();window.scrollTo(0,0)}catch(e){toast(errH(e.message))}},
   admqr:async b=>{const g=gym(b.dataset.id);if(!g)return;try{const t=must(await sb.rpc('admin_static_token',{p_gym:g.id}));ui.admQr={id:g.id,name:g.name,code:g.code,tok:t};render();window.scrollTo(0,0)}catch(e){toast('QR नहीं बन सका। migration 21 चलाई है?')}},
   admqrx:()=>{ui.admQr=null;render()},
@@ -2995,7 +3044,8 @@ async function doLogin(email,pw,bad,keep){
   ui.err='';ui.lv={};await enter();
 }
 const FORMS={
-  gdadd:async f=>{const d=new FormData(f);const r=must(await sb.rpc('gate_device_add',{p_name:String(d.get('name')||'').trim()}));ui.newGate={id:r.id,key:r.key,name:String(d.get('name')||'').trim()||'मुख्य गेट'};await refresh();window.scrollTo(0,0)},
+  gadd:async f=>{const d=new FormData(f);const r=must(await sb.rpc('admin_gate_add',{p_name:String(d.get('name')||'').trim()}));ui.newGate={id:r.id,key:r.key,name:r.name};await refresh();window.scrollTo(0,0)},
+  gassign:async f=>{const d=new FormData(f);if(!d.get('gym')){toast('पहले जिम चुनें।');return}must(await sb.rpc('admin_gate_assign',{p_id:String(d.get('id')),p_gym:String(d.get('gym'))}));await refresh();toast('जिम को डिवाइस मिल गया। अब "टेस्ट" दबाकर जाँचें।')},
   gdsave:async f=>{const d=new FormData(f);must(await sb.rpc('gate_device_update',{p_id:String(d.get('id')),p_name:String(d.get('name')||'').trim(),p_require_fee:d.get('req')==='on',p_open_seconds:parseInt(d.get('sec'),10)||6}));await refresh();toast('सेव हो गया')},
   gopenm:async f=>{const d=new FormData(f);const r=must(await sb.rpc('gate_open_member',{p_device:String(d.get('d')),p_member:String(d.get('m'))}));toast(r&&r.fee_state==='fee_due'?'गेट खुल गया। ध्यान दें: इसकी फ़ीस बाकी है।':'गेट खोलने का हुक्म भेज दिया');await refresh()},
   storeorder:async f=>{const d=new FormData(f),lines=cartRows().map(r=>({pid:r.p.id,v:r.v,n:r.n}));
