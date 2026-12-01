@@ -1382,7 +1382,7 @@ const EXTRA={
 "ऑटो गेट": "Auto gate",
 "ऑटो गेट (दरवाज़ा)": "Auto gate (door)",
 "दरवाज़े का डिब्बा, पिन, गेट खोलें, एंट्री सूची": "Door box, PINs, open the gate, entry list",
-"🚪 गेट डिवाइस": "🚪 Gate device",
+"🚪 गेट डिवाइस": "🚪 Gate devices",
 "दरवाज़े पर लगा डिब्बा: मेंबर का QR या पिन जाँचकर गेट खोलता है।": "The box on the door: checks the member's QR or PIN and opens the gate.",
 "नया गेट डिवाइस:": "New gate device:",
 "ये दो चीज़ें डिब्बे के सेटअप पेज में डालनी हैं। चाबी सिर्फ़ अभी दिखेगी, इसे सुरक्षित लिख लें।": "Enter these two items on the box's setup page. The key is shown only now, so write it down safely.",
@@ -1512,7 +1512,30 @@ const EXTRA={
 "3 घंटे बाद": "After 3 hours",
 "🚪 गेट खुल रहा है।": "🚪 The gate is opening.",
 "⚠️ आपकी एंट्री दर्ज हो गई, पर गेट का डिब्बा अभी ऑफ़लाइन है। गेट नहीं खुलेगा, स्टाफ़ से कहें।": "⚠️ Your entry is recorded, but the gate box is offline right now. The gate will not open, please ask the staff.",
-"🔒 गेट नहीं खुलेगा। फ़ीस बाकी है या सदस्यता में दिक्कत है। काउंटर पर संपर्क करें।": "🔒 The gate will not open. Your fee is due or there is a problem with your membership. Please contact the counter."
+"🔒 गेट नहीं खुलेगा। फ़ीस बाकी है या सदस्यता में दिक्कत है। काउंटर पर संपर्क करें।": "🔒 The gate will not open. Your fee is due or there is a problem with your membership. Please contact the counter.",
+"गेट के पास लगे QR को ऊपर के \"स्कैन\" बटन से स्कैन करें। एंट्री दर्ज होगी और गेट खुल जाएगा।": "Scan the QR near the gate with the \"Scan\" button above. Your entry is recorded and the gate opens.",
+"या गेट के रीडर के सामने अपना QR दिखाएँ।": "Or show your QR in front of the gate reader.",
+"फ़ोन भूल जाएँ तो गेट के कीपैड पर दबाएँ:": "If you forget your phone, press on the gate keypad:",
+"अपना पिन #": "your PIN #",
+"4 अंक का पिन बनाएँ": "Set a 4-digit PIN",
+"इस डिब्बे में:": "In this box:",
+"✔ स्कैन से गेट": "✔ Scan to open",
+"✖ स्कैन से गेट": "✖ Scan to open",
+"✔ QR रीडर": "✔ QR reader",
+"✖ QR रीडर": "✖ QR reader",
+"✔ कीपैड": "✔ Keypad",
+"✖ कीपैड": "✖ Keypad",
+"ओनर/स्टाफ़ के लिए। रीडर के सामने दिखाने पर गेट हमेशा खुलेगा।": "For owner/staff. The gate always opens when shown to the reader.",
+"खाली स्टॉक": "Free stock",
+"खाली स्टॉक में कोई डिवाइस नहीं।": "No device in free stock.",
+"जिम में लगे": "Installed in gyms",
+"डिब्बे में QR रीडर लगा है": "The box has a QR reader",
+"डिब्बे में कीपैड लगा है": "The box has a keypad",
+" डिब्बे में QR रीडर लगा है": "The box has a QR reader",
+" डिब्बे में कीपैड लगा है": "The box has a keypad",
+" QR रीडर": "QR reader",
+" कीपैड": "Keypad",
+"सेव": "Save"
 };
 Object.assign(DICT,EXTRA);
 const DN={};Object.keys(DICT).forEach(k=>{DN[k.normalize('NFC')]=DICT[k]});
@@ -1682,7 +1705,7 @@ function vOwner(){
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v43';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v44';
 const DEV_TEST=false;
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -2848,8 +2871,8 @@ async function gqOpen(){
    +'<div class="gqbox" aria-live="off"></div><div class="gqbar" aria-hidden="true"><i></i></div>'
    +'<p class="sm muted">यह QR हर 30 सेकंड में बदलता है।</p>'
    +(isM?'<p class="gqno">गेट नंबर: <b>'+esc(info.gate_no||'—')+'</b></p>'
-      +'<div class="gqpin"><label for="gqp">'+(info.has_pin?'पिन बदलें (4 अंक)':'फ़ोन भूल जाएँ तो पिन से खुले: 4 अंक का पिन बनाएँ')+'</label>'
-      +'<div class="row"><input id="gqp" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="0000"><button class="btn" type="button" data-act="gqpin">पिन सेव करें</button></div></div>':'')
+      +(info.has_keypad?'<div class="gqpin"><label for="gqp">'+(info.has_pin?'पिन बदलें (4 अंक)':'फ़ोन भूल जाएँ तो पिन से खुले: 4 अंक का पिन बनाएँ')+'</label>'
+      +'<div class="row"><input id="gqp" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="0000"><button class="btn" type="button" data-act="gqpin">पिन सेव करें</button></div></div>':''):'')
    +'<button class="btn alt" type="button" data-act="gqclose">बंद करें</button></div>';
   document.body.appendChild(ov);loc(ov);
   GQ={ov:ov,key:key,w:null,busy:false,t:setInterval(gqTick,1000)};
@@ -2858,10 +2881,13 @@ async function gqOpen(){
 }
 function gateCard(){
   const i=S.ginfo;if(S.role!=='member'||!i||!i.has_device)return '';
-  return '<section class="panel gatecard"><h2>🚪 जिम का गेट</h2>'
-   +'<p class="muted sm">गेट पर रीडर के सामने अपना QR दिखाएँ, गेट खुल जाएगा।</p>'
-   +'<p class="row"><button class="btn gold" type="button" data-act="gqopen">🚪 मेरा गेट QR दिखाएँ</button></p>'
-   +'<p class="sm muted">गेट नंबर: <b>'+esc(i.gate_no)+'</b> · '+(i.has_pin?'पिन बना है':'पिन अभी नहीं बना')+'</p></section>';
+  if(!i.has_reader&&!i.has_keypad&&!i.has_scan)return '';
+  let h='<section class="panel gatecard"><h2>🚪 जिम का गेट</h2>';
+  if(i.has_scan)h+='<p class="muted sm">गेट के पास लगे QR को ऊपर के "स्कैन" बटन से स्कैन करें। एंट्री दर्ज होगी और गेट खुल जाएगा।</p>';
+  if(i.has_reader)h+='<p class="muted sm">या गेट के रीडर के सामने अपना QR दिखाएँ।</p><p class="row"><button class="btn gold" type="button" data-act="gqopen">🚪 मेरा गेट QR दिखाएँ</button></p>';
+  if(i.has_keypad)h+='<p class="sm muted">फ़ोन भूल जाएँ तो गेट के कीपैड पर दबाएँ: <b>'+esc(i.gate_no)+' * अपना पिन #</b> · '+(i.has_pin?'पिन बना है':'पिन अभी नहीं बना')+'</p>'
+    +'<div class="gqpin"><label for="gcp">'+(i.has_pin?'पिन बदलें (4 अंक)':'4 अंक का पिन बनाएँ')+'</label><div class="row"><input id="gcp" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="0000"><button class="btn" type="button" data-act="gcpin">पिन सेव करें</button></div></div>';
+  return h+'</section>';
 }
 function gEvLabel(e){return '<li class="gev"><span class="gevn"><b>'+esc(e.name||'—')+'</b></span><span class="muted sm">'+esc(GH[e.how]||e.how)+'</span><span class="gevr '+(e.result==='ok'?'ok':'bad')+'">'+esc(GL[e.result]||e.result)+'</span><span class="muted sm">'+esc(new Date(e.at).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true}))+'</span></li>'}
 function vGateDoor(){
@@ -2870,6 +2896,7 @@ function vGateDoor(){
   const dl=D.length?'<ul class="feed">'+D.map(d=>'<li class="gdev" style="grid-template-columns:minmax(0,1fr)"><div class="row"><b>'+esc(d.name)+'</b><span class="pill mute">'+esc(d.code)+'</span> <span class="pill '+(d.online?'ok':'mute')+'">'+(d.online?'🟢 ऑनलाइन':'🔴 ऑफ़लाइन')+'</span></div>'
     +'<p class="muted sm">आख़िरी बार जुड़ा: '+esc(gAgo(d.last_seen))+' · आज '+esc(d.today)+' एंट्री · लगा: '+esc(new Date(d.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}))+'</p>'
     +'<p class="muted sm">यह डिब्बा ShinePro360 की टीम ने आपके जिम में लगाया है।</p>'
+    +'<p class="muted sm">इस डिब्बे में: '+(d.open_on_scan?'✔ स्कैन से गेट ':'✖ स्कैन से गेट ')+(d.has_reader?'✔ QR रीडर ':'✖ QR रीडर ')+(d.has_keypad?'✔ कीपैड':'✖ कीपैड')+'</p>'
     +'<p class="row"><button class="btn sm gopen '+(d.online?'on':'off')+'" type="button" data-act="gdopen" data-id="'+d.id+'" data-on="'+(d.online?1:0)+'">🔓 गेट खोलें</button></p>'
     +(d.online?'':'<p class="muted sm">डिब्बा अभी ऑफ़लाइन है, ऐप से गेट नहीं खुलेगा। अंदर वाले एग्ज़िट बटन या चाबी का इस्तेमाल करें। WiFi बदला हो तो नीचे "WiFi बदलना" देखें।</p>')
     +'<form data-form="gdsave" class="frm one" data-id="'+d.id+'"><input type="hidden" name="id" value="'+d.id+'"><div><label>नाम</label><input name="name" maxlength="40" value="'+esc(d.name)+'"></div>'
@@ -2894,12 +2921,12 @@ function vGateDoor(){
     +'<form data-form="gopenm" class="frm one"><div><label for="gom">मेंबर</label><select id="gom" name="m">'+M.filter(m=>m.active).map(m=>'<option value="'+m.member_id+'">'+esc(m.name)+' ('+esc(m.gate_no)+')</option>').join('')+'</select></div>'
     +(D.length>1?'<div><label for="god">गेट</label><select id="god" name="d">'+D.map(d=>'<option value="'+d.id+'">'+esc(d.name)+'</option>').join('')+'</select></div>':'<input type="hidden" name="d" value="'+D[0].id+'">')
     +'<div class="row"><button class="btn" type="submit">🔓 इसके लिए खोलें</button></div></form>':'';
-  const ml=D.length&&M.length?'<details class="spdet"><summary>मेंबर के गेट नंबर और पिन <span class="num">('+M.length+')</span></summary><ul class="feed">'+M.map(m=>'<li style="grid-template-columns:minmax(0,1fr)"><div class="row"><b>'+esc(m.name)+'</b><span class="pill mute">'+esc(m.gate_no)+'</span><span class="muted sm">'+(m.has_pin?'पिन बना है':'पिन नहीं बना')+'</span><button class="btn alt sm" type="button" data-act="gpinreset" data-id="'+m.member_id+'" data-n="'+esc(m.name)+'">नया पिन बनाएँ</button></div></li>').join('')+'</ul></details>':'';
+  const ml=D.length&&M.length&&D.some(x=>x.has_keypad)?'<details class="spdet"><summary>मेंबर के गेट नंबर और पिन <span class="num">('+M.length+')</span></summary><ul class="feed">'+M.map(m=>'<li style="grid-template-columns:minmax(0,1fr)"><div class="row"><b>'+esc(m.name)+'</b><span class="pill mute">'+esc(m.gate_no)+'</span><span class="muted sm">'+(m.has_pin?'पिन बना है':'पिन नहीं बना')+'</span><button class="btn alt sm" type="button" data-act="gpinreset" data-id="'+m.member_id+'" data-n="'+esc(m.name)+'">नया पिन बनाएँ</button></div></li>').join('')+'</ul></details>':'';
   const el=E.length?'<ul class="feed gevl">'+E.slice(0,40).map(gEvLabel).join('')+'</ul>':'<p class="muted">अभी कोई एंट्री नहीं।</p>';
   return '<h2 style="margin-bottom:6px">🚪 गेट QR स्कैनर (डिब्बे वाला)</h2><p class="muted sm" style="margin-bottom:12px">दरवाज़े पर लगा डिब्बा: मेंबर का QR या पिन जाँचकर गेट खोलता है।</p>'
    +np+gSpan()
    +'<section class="panel"><h3>डिवाइस</h3>'+dl+'</section>'
-   +(D.length?'<section class="panel"><h3>अपना स्टाफ़ QR</h3><p class="muted sm">ओनर/स्टाफ़ के लिए। इससे गेट हमेशा खुलेगा।</p><p class="row"><button class="btn gold" type="button" data-act="gqopen">🚪 मेरा स्टाफ़ QR दिखाएँ</button></p>'
+   +(D.length?'<section class="panel">'+(D.some(x=>x.has_reader)?'<h3>अपना स्टाफ़ QR</h3><p class="muted sm">ओनर/स्टाफ़ के लिए। रीडर के सामने दिखाने पर गेट हमेशा खुलेगा।</p><p class="row"><button class="btn gold" type="button" data-act="gqopen">🚪 मेरा स्टाफ़ QR दिखाएँ</button></p>':'')
      +'<p class="row" style="margin-top:8px"><button class="btn alt" type="button" data-act="gscreen">📺 एंट्री स्क्रीन खोलें</button></p><p class="muted sm">पुराना फ़ोन/टैबलेट गेट के पास रखकर इसे खोल दें, तो हर एंट्री उस पर दिखेगी।</p></section>'
      +'<section class="panel">'+om+ml+'</section>'
      +'<section class="panel"><h3>आज की एंट्री</h3>'+el+'</section>':'');
@@ -2916,14 +2943,16 @@ function vAdminGate(){
   const st=g=>'<span class="pill '+(g.online?'ok':'mute')+'">'+(g.online?'ऑनलाइन':'ऑफ़लाइन')+'</span>';
   const pl=pool.length?'<ul class="feed">'+pool.map(g=>'<li style="grid-template-columns:minmax(0,1fr)"><div class="row"><b>'+esc(g.name)+'</b>'+st(g)+'</div>'
     +'<form data-form="gassign" class="frm one"><input type="hidden" name="id" value="'+g.id+'"><div><label>किस जिम को देना है</label><select name="gym" required>'+gopt+'</select></div>'
-    +'<div class="row"><button class="btn sm" type="submit">असाइन करें</button><button class="btn alt sm" type="button" data-act="gakey" data-id="'+g.id+'">नई चाबी</button><button class="btn alt sm" type="button" data-act="garm" data-id="'+g.id+'">हटाएँ</button></div></form></li>').join('')+'</ul>':'<p class="muted">पूल में कोई खाली डिवाइस नहीं।</p>';
+    +'<div><label class="chk"><input type="checkbox" name="rd"> डिब्बे में QR रीडर लगा है</label></div><div><label class="chk"><input type="checkbox" name="kp" checked> डिब्बे में कीपैड लगा है</label></div>'
+    +'<div class="row"><button class="btn sm" type="submit">असाइन करें</button><button class="btn alt sm" type="button" data-act="gakey" data-id="'+g.id+'">नई चाबी</button><button class="btn alt sm" type="button" data-act="garm" data-id="'+g.id+'">हटाएँ</button></div></form></li>').join('')+'</ul>':'<p class="muted">खाली स्टॉक में कोई डिवाइस नहीं।</p>';
   const ul=used.length?'<ul class="feed">'+used.map(g=>'<li style="grid-template-columns:minmax(0,1fr)"><div class="row"><b>'+esc(g.gym)+'</b><span class="muted sm">'+esc(g.code)+' · '+esc(g.name)+'</span>'+st(g)+'<span class="muted sm">आज '+esc(g.today)+' एंट्री · पिन '+esc(g.setup_pin||'—')+'</span></div>'
+    +'<form data-form="gcaps" class="frm one"><input type="hidden" name="id" value="'+g.id+'"><div class="row"><label class="chk"><input type="checkbox" name="rd"'+(g.has_reader?' checked':'')+'> QR रीडर</label><label class="chk"><input type="checkbox" name="kp"'+(g.has_keypad?' checked':'')+'> कीपैड</label><button class="btn alt sm" type="submit">सेव</button></div></form>'
     +'<div class="row" style="margin-top:6px"><button class="btn gold sm" type="button" data-act="gatest" data-id="'+g.id+'">🔓 टेस्ट</button><button class="btn alt sm" type="button" data-act="gakey" data-id="'+g.id+'">नई चाबी</button><button class="btn alt sm" type="button" data-act="gdpin" data-id="'+g.id+'" data-n="'+esc(g.name)+'">नया पिन</button><button class="btn alt sm" type="button" data-act="gaun" data-id="'+g.id+'">पूल में वापस</button><button class="btn alt sm" type="button" data-act="garm" data-id="'+g.id+'">हटाएँ</button></div></li>').join('')+'</ul>':'<p class="muted">अभी किसी जिम में गेट डिवाइस नहीं लगा है।</p>';
-  return '<h2 style="margin-bottom:6px">🚪 गेट डिवाइस (पूल)</h2><p class="muted sm" style="margin-bottom:12px">डिवाइस सिर्फ़ एडमिन बनाता और जिम को देता है। ओनर नया डिवाइस नहीं जोड़ सकता।</p>'
+  return '<h2 style="margin-bottom:6px">🚪 गेट डिवाइस</h2><p class="muted sm" style="margin-bottom:12px">डिवाइस सिर्फ़ एडमिन बनाता और जिम को देता है। ओनर नया डिवाइस नहीं जोड़ सकता।</p>'
    +nw+gSpan()+'<section class="panel">'+guide+'</section>'
    +'<section class="panel"><h3>नया डिवाइस बनाएँ</h3><form data-form="gadd" class="frm one"><div><label for="gan">नाम / नंबर</label><input id="gan" name="name" maxlength="40" placeholder="GATE-001"></div><div class="row"><button class="btn" type="submit">➕ पूल में जोड़ें</button></div></form></section>'
-   +'<section class="panel"><h3>खाली डिवाइस (पूल)</h3>'+pl+'</section>'
-   +'<section class="panel"><h3>जिम में लगे डिवाइस</h3>'+ul+'</section>';
+   +'<section class="panel"><h3>खाली स्टॉक</h3>'+pl+'</section>'
+   +'<section class="panel"><h3>जिम में लगे</h3>'+ul+'</section>';
 }
 /* kiosk: old phone/tablet at the door shows each entry (and later a running QR) */
 let GS=null;
@@ -2961,6 +2990,7 @@ const ACT={
   gqopen:()=>gqOpen(),gqclose:()=>gqStop(),
   gqpin:async()=>{const p=String(($('#gqp')||{}).value||'').trim();if(!/^[0-9]{4}$/.test(p)){toast('पिन 4 अंकों का होना चाहिए।');return}
     try{must(await sb.rpc('member_set_gate_pin',{p_pin:p}));S.ginfo=Object.assign({},S.ginfo,{has_pin:true});toast('पिन सेव हो गया');gqStop();render()}catch(e){toast(errH(e.message))}},
+  gcpin:async()=>{const p=String(($('#gcp')||{}).value||'').trim();if(!/^[0-9]{4}$/.test(p)){toast('पिन 4 अंकों का होना चाहिए।');return}try{must(await sb.rpc('member_set_gate_pin',{p_pin:p}));S.ginfo=Object.assign({},S.ginfo,{has_pin:true});toast('पिन सेव हो गया');render()}catch(e){toast(errH(e.message))}},
   gscreen:()=>gsOpen(),gsclose:()=>gsStop(),
   gdpin:async b=>{if(!confirm('नया सिक्योरिटी पिन बनाएँ? पुराना पिन बेकार हो जाएगा।'))return;try{const p=must(await sb.rpc('gate_device_newpin',{p_id:b.dataset.id}));ui.gsp={name:b.dataset.n,pin:p};await refresh();window.scrollTo(0,0)}catch(e){toast(errH(e.message))}},gspx:()=>{ui.gsp=null;render()},
   gwcancel:async b=>{try{must(await sb.rpc('gate_device_wifi_cancel',{p_id:b.dataset.id}));await refresh();toast('रद्द हो गया')}catch(e){toast(errH(e.message))}},
@@ -3118,7 +3148,8 @@ async function doLogin(email,pw,bad,keep){
 const FORMS={
   gadd:async f=>{const d=new FormData(f);const r=must(await sb.rpc('admin_gate_add',{p_name:String(d.get('name')||'').trim()}));ui.newGate={id:r.id,key:r.key,name:r.name,pin:r.pin};await refresh();window.scrollTo(0,0)},
   gwifi:async f=>{const d=new FormData(f);const ss=String(d.get('ssid')||'').trim();if(!ss){toast('WiFi का नाम डालें।');return}must(await sb.rpc('gate_device_wifi_set',{p_id:String(d.get('id')),p_ssid:ss,p_pass:String(d.get('pass')||'')}));await refresh();toast('हुक्म भेज दिया। 1-2 मिनट में डिब्बा नया WiFi आज़माएगा।')},
-  gassign:async f=>{const d=new FormData(f);if(!d.get('gym')){toast('पहले जिम चुनें।');return}must(await sb.rpc('admin_gate_assign',{p_id:String(d.get('id')),p_gym:String(d.get('gym'))}));await refresh();toast('जिम को डिवाइस मिल गया। अब "टेस्ट" दबाकर जाँचें।')},
+  gcaps:async f=>{const d=new FormData(f);must(await sb.rpc('admin_gate_caps',{p_id:String(d.get('id')),p_reader:d.get('rd')==='on',p_keypad:d.get('kp')==='on'}));await refresh();toast('सेव हो गया')},
+  gassign:async f=>{const d=new FormData(f);if(!d.get('gym')){toast('पहले जिम चुनें।');return}must(await sb.rpc('admin_gate_assign',{p_id:String(d.get('id')),p_gym:String(d.get('gym')),p_reader:d.get('rd')==='on',p_keypad:d.get('kp')==='on'}));await refresh();toast('जिम को डिवाइस मिल गया। अब "टेस्ट" दबाकर जाँचें।')},
   gdsave:async f=>{const d=new FormData(f);must(await sb.rpc('gate_device_update',{p_id:String(d.get('id')),p_name:String(d.get('name')||'').trim(),p_require_fee:d.get('req')==='on',p_open_seconds:parseInt(d.get('sec'),10)||6}));must(await sb.rpc('gate_device_options',{p_id:String(d.get('id')),p_open_on_scan:d.get('scan')==='on',p_auto_exit:parseInt(d.get('aex'),10)||60}));await refresh();toast('सेव हो गया')},
   gopenm:async f=>{const d=new FormData(f);const r=must(await sb.rpc('gate_open_member',{p_device:String(d.get('d')),p_member:String(d.get('m'))}));toast(r&&r.fee_state==='fee_due'?'गेट खुल गया। ध्यान दें: इसकी फ़ीस बाकी है।':'गेट खोलने का हुक्म भेज दिया');await refresh()},
   storeorder:async f=>{const d=new FormData(f),lines=cartRows().map(r=>({pid:r.p.id,v:r.v,n:r.n}));
