@@ -1504,7 +1504,15 @@ const EXTRA={
 "डिब्बे के कीपैड पर दो बार स्टार (* *), फिर नीचे वाला 6 अंकों का पिन, फिर # दबाएँ। (WiFi 2 मिनट बंद रहे तो डिब्बा खुद भी सेटअप खोल देता है।)": "On the box keypad press star twice (* *), then the 6-digit PIN shown below, then #. (If WiFi stays off for 2 minutes the box opens setup by itself.)",
 " मेंबर टैबलेट/फ़ोन/स्क्रीन का QR स्कैन करे तब भी गेट खुले": "Also open the gate when a member scans the tablet/phone/screen QR",
 "हुक्म भेज दिया। 1-2 मिनट में डिब्बा नया WiFi आज़माएगा।": "Request sent. In 1-2 minutes the box will try the new WiFi.",
-" फ़ीस बाकी हो तो गेट न खुले": "Do not open the gate if fee is due"
+" फ़ीस बाकी हो तो गेट न खुले": "Do not open the gate if fee is due",
+"बाहर जाने का समय अपने-आप लगे (स्कैन से गेट खुलने वाले जिम में)": "Record the exit time automatically (for gyms where scanning opens the gate)",
+"1 घंटे बाद": "After 1 hour",
+"1.5 घंटे बाद": "After 1.5 hours",
+"2 घंटे बाद": "After 2 hours",
+"3 घंटे बाद": "After 3 hours",
+"🚪 गेट खुल रहा है।": "🚪 The gate is opening.",
+"⚠️ आपकी एंट्री दर्ज हो गई, पर गेट का डिब्बा अभी ऑफ़लाइन है। गेट नहीं खुलेगा, स्टाफ़ से कहें।": "⚠️ Your entry is recorded, but the gate box is offline right now. The gate will not open, please ask the staff.",
+"🔒 गेट नहीं खुलेगा। फ़ीस बाकी है या सदस्यता में दिक्कत है। काउंटर पर संपर्क करें।": "🔒 The gate will not open. Your fee is due or there is a problem with your membership. Please contact the counter."
 };
 Object.assign(DICT,EXTRA);
 const DN={};Object.keys(DICT).forEach(k=>{DN[k.normalize('NFC')]=DICT[k]});
@@ -1674,7 +1682,7 @@ function vOwner(){
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v42';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v43';
 const DEV_TEST=false;
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -2055,7 +2063,8 @@ function scanBannerR(){
   else if(st==='expired'){mark='!';head='अनपेड: '+esc(r.name);sub='आपकी फ़ीस '+(1-left)+' दिन पहले खत्म हो चुकी है। कृपया काउंटर पर फ़ीस जमा करें।'}
   else{head='एंट्री दर्ज: '+esc(r.name);sub=st==='warning'?(left<=5?'फ़ीस सिर्फ़ '+left+' दिन बची है।':inr(due)+' फ़ीस बाकी है।'):'फ़ीस चालू है।'}
   const last=r.expires_on?addD(pd(r.expires_on),-1):null;
-  return '<section class="scan '+cls+'" role="status"><div class="scan-h"><span class="mark">'+mark+'</span><div><b>'+head+'</b><p>'+sub+'</p></div></div>'
+  const gl=r.gate==='opening'?'🚪 गेट खुल रहा है।':r.gate==='offline'?'⚠️ आपकी एंट्री दर्ज हो गई, पर गेट का डिब्बा अभी ऑफ़लाइन है। गेट नहीं खुलेगा, स्टाफ़ से कहें।':r.gate==='blocked'?'🔒 गेट नहीं खुलेगा। फ़ीस बाकी है या सदस्यता में दिक्कत है। काउंटर पर संपर्क करें।':'';
+  return '<section class="scan '+cls+'" role="status"><div class="scan-h"><span class="mark">'+mark+'</span><div><b>'+head+'</b><p>'+sub+'</p>'+(gl?'<p><b>'+gl+'</b></p>':'')+'</div></div>'
    +'<dl class="kv"><div><dt>नाम</dt><dd>'+esc(r.name)+'</dd></div><div><dt>स्कैन का समय</dt><dd class="num">'+ft(s.ts)+'</dd></div>'
    +'<div><dt>प्लान</dt><dd>'+r.months+' महीने</dd></div>'
    +'<div><dt>आखिरी फ़ीस जमा</dt><dd>'+(r.last_paid_on?fd(pd(r.last_paid_on)):'–')+'</dd></div>'
@@ -2866,6 +2875,7 @@ function vGateDoor(){
     +'<form data-form="gdsave" class="frm one" data-id="'+d.id+'"><input type="hidden" name="id" value="'+d.id+'"><div><label>नाम</label><input name="name" maxlength="40" value="'+esc(d.name)+'"></div>'
     +'<div><label class="chk"><input type="checkbox" name="req"'+(d.require_fee?' checked':'')+'> फ़ीस बाकी हो तो गेट न खुले</label></div>'
     +'<div><label class="chk"><input type="checkbox" name="scan"'+(d.open_on_scan?' checked':'')+'> मेंबर टैबलेट/फ़ोन/स्क्रीन का QR स्कैन करे तब भी गेट खुले</label></div>'
+    +'<div><label>बाहर जाने का समय अपने-आप लगे (स्कैन से गेट खुलने वाले जिम में)</label><select name="aex">'+[[60,'1 घंटे बाद'],[90,'1.5 घंटे बाद'],[120,'2 घंटे बाद'],[180,'3 घंटे बाद']].map(x=>'<option value="'+x[0]+'"'+((d.auto_exit_minutes||60)===x[0]?' selected':'')+'>'+x[1]+'</option>').join('')+'</select></div>'
     +'<div><label>गेट कितने सेकंड खुला रहे</label><select name="sec">'+[4,6,8,10,15].map(x=>'<option value="'+x+'"'+(d.open_seconds===x?' selected':'')+'>'+x+' सेकंड</option>').join('')+'</select></div>'
     +'<div class="row"><button class="btn sm" type="submit">सेव करें</button></div></form>'
     +'<details class="spdet"><summary>📶 WiFi बदलना / गेट सिक्योरिटी पिन</summary>'
@@ -3109,7 +3119,7 @@ const FORMS={
   gadd:async f=>{const d=new FormData(f);const r=must(await sb.rpc('admin_gate_add',{p_name:String(d.get('name')||'').trim()}));ui.newGate={id:r.id,key:r.key,name:r.name,pin:r.pin};await refresh();window.scrollTo(0,0)},
   gwifi:async f=>{const d=new FormData(f);const ss=String(d.get('ssid')||'').trim();if(!ss){toast('WiFi का नाम डालें।');return}must(await sb.rpc('gate_device_wifi_set',{p_id:String(d.get('id')),p_ssid:ss,p_pass:String(d.get('pass')||'')}));await refresh();toast('हुक्म भेज दिया। 1-2 मिनट में डिब्बा नया WiFi आज़माएगा।')},
   gassign:async f=>{const d=new FormData(f);if(!d.get('gym')){toast('पहले जिम चुनें।');return}must(await sb.rpc('admin_gate_assign',{p_id:String(d.get('id')),p_gym:String(d.get('gym'))}));await refresh();toast('जिम को डिवाइस मिल गया। अब "टेस्ट" दबाकर जाँचें।')},
-  gdsave:async f=>{const d=new FormData(f);must(await sb.rpc('gate_device_update',{p_id:String(d.get('id')),p_name:String(d.get('name')||'').trim(),p_require_fee:d.get('req')==='on',p_open_seconds:parseInt(d.get('sec'),10)||6}));must(await sb.rpc('gate_device_options',{p_id:String(d.get('id')),p_open_on_scan:d.get('scan')==='on'}));await refresh();toast('सेव हो गया')},
+  gdsave:async f=>{const d=new FormData(f);must(await sb.rpc('gate_device_update',{p_id:String(d.get('id')),p_name:String(d.get('name')||'').trim(),p_require_fee:d.get('req')==='on',p_open_seconds:parseInt(d.get('sec'),10)||6}));must(await sb.rpc('gate_device_options',{p_id:String(d.get('id')),p_open_on_scan:d.get('scan')==='on',p_auto_exit:parseInt(d.get('aex'),10)||60}));await refresh();toast('सेव हो गया')},
   gopenm:async f=>{const d=new FormData(f);const r=must(await sb.rpc('gate_open_member',{p_device:String(d.get('d')),p_member:String(d.get('m'))}));toast(r&&r.fee_state==='fee_due'?'गेट खुल गया। ध्यान दें: इसकी फ़ीस बाकी है।':'गेट खोलने का हुक्म भेज दिया');await refresh()},
   storeorder:async f=>{const d=new FormData(f),lines=cartRows().map(r=>({pid:r.p.id,v:r.v,n:r.n}));
     if(!lines.length){toast('कार्ट खाली है');return}
