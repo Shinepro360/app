@@ -1487,7 +1487,24 @@ const EXTRA={
 "का नया सिक्योरिटी पिन": "'s new security PIN",
 "यह पिन डिब्बे को अपने-आप मिल जाएगा। इसे सुरक्षित रखें।": "The box gets this PIN automatically. Keep it safe.",
 "गेट सिक्योरिटी पिन (ओनर के पेज पर भी दिखेगा):": "Gate security PIN (also shown on the owner's page):",
-"नया पिन": "New PIN"
+"नया पिन": "New PIN",
+"⏳ नया WiFi \"": "⏳ Waiting for new WiFi \"",
+"\" का इंतज़ार: डिब्बा 1-2 मिनट में बदल लेगा": "\": the box will switch in 1-2 minutes",
+"✅ WiFi बदल गया (\"": "✅ WiFi changed (\"",
+"❌ नया WiFi नहीं जुड़ा, पुराना चालू है। नाम/पासवर्ड जाँचकर दोबारा डालें। (": "❌ The new WiFi did not connect, the old one is still on. Check the name/password and try again. (",
+"नया WiFi नाम": "New WiFi name",
+"नया WiFi पासवर्ड": "New WiFi password",
+"📶 WiFi बदलें": "📶 Change WiFi",
+"पासवर्ड पहले ही बदल चुका है? (डिब्बा ऑफ़लाइन है)": "Password already changed? (box is offline)",
+"(WiFi 2 मिनट बंद रहे तो डिब्बा खुद भी सेटअप खोल देता है।)": "(If WiFi stays off for 2 minutes the box opens setup by itself.)",
+"नया WiFi नाम और पासवर्ड डालकर सेव करें। (खुद खुल गया हो तो पिन भी माँगेगा।)": "Enter the new WiFi name and password and save. (If it opened by itself it will also ask for the PIN.)",
+"WiFi का नाम डालें।": "Enter the WiFi name.",
+"पासवर्ड बदलने से पहले यह डालें, जब ऊपर 🟢 ऑनलाइन दिख रहा हो।": "Enter this before the password changes, while 🟢 Online shows above.",
+"डिब्बे के नए WiFi पर जुड़ते ही पासवर्ड हमारे सर्वर से मिट जाता है। नया न जुड़े तो डिब्बा पुराने पर लौट आता है।": "As soon as the box joins the new WiFi the password is erased from our server. If the new one fails the box goes back to the old one.",
+"डिब्बे के कीपैड पर दो बार स्टार (* *), फिर नीचे वाला 6 अंकों का पिन, फिर # दबाएँ। (WiFi 2 मिनट बंद रहे तो डिब्बा खुद भी सेटअप खोल देता है।)": "On the box keypad press star twice (* *), then the 6-digit PIN shown below, then #. (If WiFi stays off for 2 minutes the box opens setup by itself.)",
+" मेंबर टैबलेट/फ़ोन/स्क्रीन का QR स्कैन करे तब भी गेट खुले": "Also open the gate when a member scans the tablet/phone/screen QR",
+"हुक्म भेज दिया। 1-2 मिनट में डिब्बा नया WiFi आज़माएगा।": "Request sent. In 1-2 minutes the box will try the new WiFi.",
+" फ़ीस बाकी हो तो गेट न खुले": "Do not open the gate if fee is due"
 };
 Object.assign(DICT,EXTRA);
 const DN={};Object.keys(DICT).forEach(k=>{DN[k.normalize('NFC')]=DICT[k]});
@@ -1657,7 +1674,7 @@ function vOwner(){
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v41';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v42';
 const DEV_TEST=false;
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -2852,8 +2869,16 @@ function vGateDoor(){
     +'<div><label>गेट कितने सेकंड खुला रहे</label><select name="sec">'+[4,6,8,10,15].map(x=>'<option value="'+x+'"'+(d.open_seconds===x?' selected':'')+'>'+x+' सेकंड</option>').join('')+'</select></div>'
     +'<div class="row"><button class="btn sm" type="submit">सेव करें</button></div></form>'
     +'<details class="spdet"><summary>📶 WiFi बदलना / गेट सिक्योरिटी पिन</summary>'
-    +'<p>गेट सिक्योरिटी पिन: <b class="mono">'+esc(d.setup_pin||'—')+'</b></p><p class="row"><button class="btn alt sm" type="button" data-act="gdpin" data-id="'+d.id+'" data-n="'+esc(d.name)+'">नया पिन बनाएँ</button></p>'
-    +'<ol class="stepl"><li>डिब्बे का सेटअप बटन 5 सेकंड दबाकर रखें (या WiFi 2 मिनट बंद रहे तो डिब्बा खुद सेटअप खोल देता है)।</li><li>फ़ोन के WiFi में "ShinePro-Gate-Setup" चुनें। पेज खुलेगा।</li><li>अपना गेट सिक्योरिटी पिन, नया WiFi नाम और पासवर्ड डालकर सेव करें। जितनी बार चाहें बदल सकते हैं।</li><li>1-2 मिनट में ऊपर "🟢 ऑनलाइन" दिख जाएगा।</li></ol></details></li>').join('')+'</ul>'
+    +(d.wifi_pending?'<p class="pill warn">⏳ नया WiFi "'+esc(d.wifi_ssid)+'" का इंतज़ार: डिब्बा 1-2 मिनट में बदल लेगा</p><p class="row"><button class="btn alt sm" type="button" data-act="gwcancel" data-id="'+d.id+'">रद्द करें</button></p>'
+      :d.wifi_result==='ok'?'<p class="pill ok">✅ WiFi बदल गया ("'+esc(d.wifi_ssid||'')+'") · '+esc(gAgo(d.wifi_result_at))+'</p>'
+      :d.wifi_result==='failed'?'<p class="pill warn">❌ नया WiFi नहीं जुड़ा, पुराना चालू है। नाम/पासवर्ड जाँचकर दोबारा डालें। ('+esc(gAgo(d.wifi_result_at))+')</p>':'')
+    +'<form data-form="gwifi" class="frm one"><input type="hidden" name="id" value="'+d.id+'"><div><label>नया WiFi नाम</label><input name="ssid" maxlength="32" autocomplete="off" required></div>'
+    +'<div><label>नया WiFi पासवर्ड</label><input name="pass" type="password" maxlength="63" autocomplete="off"></div>'
+    +'<p class="muted sm">पासवर्ड बदलने से पहले यह डालें, जब ऊपर 🟢 ऑनलाइन दिख रहा हो। डिब्बे के नए WiFi पर जुड़ते ही पासवर्ड हमारे सर्वर से मिट जाता है। नया न जुड़े तो डिब्बा पुराने पर लौट आता है।</p>'
+    +'<div class="row"><button class="btn sm" type="submit">📶 WiFi बदलें</button></div></form>'
+    +'<h3 style="margin:14px 0 6px">पासवर्ड पहले ही बदल चुका है? (डिब्बा ऑफ़लाइन है)</h3>'
+    +'<ol class="stepl"><li>डिब्बे के कीपैड पर दो बार स्टार (* *), फिर नीचे वाला 6 अंकों का पिन, फिर # दबाएँ। (WiFi 2 मिनट बंद रहे तो डिब्बा खुद भी सेटअप खोल देता है।)</li><li>फ़ोन के WiFi में "ShinePro-Gate-Setup" चुनें। पेज खुलेगा।</li><li>नया WiFi नाम और पासवर्ड डालकर सेव करें। (खुद खुल गया हो तो पिन भी माँगेगा।)</li><li>1-2 मिनट में ऊपर "🟢 ऑनलाइन" दिख जाएगा।</li></ol>'
+    +'<p>गेट सिक्योरिटी पिन: <b class="mono">'+esc(d.setup_pin||'—')+'</b></p><p class="row"><button class="btn alt sm" type="button" data-act="gdpin" data-id="'+d.id+'" data-n="'+esc(d.name)+'">नया पिन बनाएँ</button></p></details></li>').join('')+'</ul>'
     :'<p>अभी आपके जिम में गेट डिवाइस नहीं लगा है।</p><p class="muted sm">दरवाज़े पर ऑटो गेट या और गेट लगवाना हो तो ShinePro360 से संपर्क करें। हमारी टीम आकर लगा देगी। तब तक "अटेंडेंस QR" वाला पुराना तरीका (बिना डिवाइस) चलता रहेगा।</p><p class="row"><a class="btn alt" href="#gate">📱 अटेंडेंस QR स्क्रीन खोलें</a></p>';
   const om=D.length&&M.length?'<h3 style="margin:16px 0 6px">मेंबर के लिए गेट खोलें</h3><p class="muted sm">फ़ोन भूल गए मेंबर के लिए। एंट्री उसी के नाम से दर्ज होगी।</p>'
     +'<form data-form="gopenm" class="frm one"><div><label for="gom">मेंबर</label><select id="gom" name="m">'+M.filter(m=>m.active).map(m=>'<option value="'+m.member_id+'">'+esc(m.name)+' ('+esc(m.gate_no)+')</option>').join('')+'</select></div>'
@@ -2928,6 +2953,7 @@ const ACT={
     try{must(await sb.rpc('member_set_gate_pin',{p_pin:p}));S.ginfo=Object.assign({},S.ginfo,{has_pin:true});toast('पिन सेव हो गया');gqStop();render()}catch(e){toast(errH(e.message))}},
   gscreen:()=>gsOpen(),gsclose:()=>gsStop(),
   gdpin:async b=>{if(!confirm('नया सिक्योरिटी पिन बनाएँ? पुराना पिन बेकार हो जाएगा।'))return;try{const p=must(await sb.rpc('gate_device_newpin',{p_id:b.dataset.id}));ui.gsp={name:b.dataset.n,pin:p};await refresh();window.scrollTo(0,0)}catch(e){toast(errH(e.message))}},gspx:()=>{ui.gsp=null;render()},
+  gwcancel:async b=>{try{must(await sb.rpc('gate_device_wifi_cancel',{p_id:b.dataset.id}));await refresh();toast('रद्द हो गया')}catch(e){toast(errH(e.message))}},
   gnewx:()=>{ui.newGate=null;render()},gpinx:()=>{ui.gpin=null;render()},
   gdopen:async b=>{if(b.dataset.on==='0'){toast('डिब्बा ऑफ़लाइन है। अंदर के एग्ज़िट बटन या चाबी से खोलें।');return}try{must(await sb.rpc('gate_open',{p_device:b.dataset.id}));toast('गेट खोलने का हुक्म भेज दिया')}catch(e){toast(errH(e.message))}},
   gatest:async b=>{try{must(await sb.rpc('admin_gate_test',{p_id:b.dataset.id}));toast('गेट खोलने का हुक्म भेज दिया। 2-3 सेकंड में खुलना चाहिए।')}catch(e){toast(errH(e.message))}},
@@ -3081,6 +3107,7 @@ async function doLogin(email,pw,bad,keep){
 }
 const FORMS={
   gadd:async f=>{const d=new FormData(f);const r=must(await sb.rpc('admin_gate_add',{p_name:String(d.get('name')||'').trim()}));ui.newGate={id:r.id,key:r.key,name:r.name,pin:r.pin};await refresh();window.scrollTo(0,0)},
+  gwifi:async f=>{const d=new FormData(f);const ss=String(d.get('ssid')||'').trim();if(!ss){toast('WiFi का नाम डालें।');return}must(await sb.rpc('gate_device_wifi_set',{p_id:String(d.get('id')),p_ssid:ss,p_pass:String(d.get('pass')||'')}));await refresh();toast('हुक्म भेज दिया। 1-2 मिनट में डिब्बा नया WiFi आज़माएगा।')},
   gassign:async f=>{const d=new FormData(f);if(!d.get('gym')){toast('पहले जिम चुनें।');return}must(await sb.rpc('admin_gate_assign',{p_id:String(d.get('id')),p_gym:String(d.get('gym'))}));await refresh();toast('जिम को डिवाइस मिल गया। अब "टेस्ट" दबाकर जाँचें।')},
   gdsave:async f=>{const d=new FormData(f);must(await sb.rpc('gate_device_update',{p_id:String(d.get('id')),p_name:String(d.get('name')||'').trim(),p_require_fee:d.get('req')==='on',p_open_seconds:parseInt(d.get('sec'),10)||6}));must(await sb.rpc('gate_device_options',{p_id:String(d.get('id')),p_open_on_scan:d.get('scan')==='on'}));await refresh();toast('सेव हो गया')},
   gopenm:async f=>{const d=new FormData(f);const r=must(await sb.rpc('gate_open_member',{p_device:String(d.get('d')),p_member:String(d.get('m'))}));toast(r&&r.fee_state==='fee_due'?'गेट खुल गया। ध्यान दें: इसकी फ़ीस बाकी है।':'गेट खोलने का हुक्म भेज दिया');await refresh()},
@@ -3222,7 +3249,7 @@ setInterval(async()=>{
   ui.pollN=(ui.pollN||0)+1;
   try{await loadAll(ui.pollN%20!==0)}catch(e){return}
   const sel=window.getSelection&&String(window.getSelection()||'');
-  if(sel||ui.newPin||ui.newGym||ui.newVen||ui.cpDirty||ui.vDirty||ui.shipFor||ui.priv||(ui.imp&&(ui.imp.run||ui.imp.done.length)))return;
+  if(sel||(r!=='gate'&&document.querySelector('.odash details[open],main details[open]'))||ui.newPin||ui.newGym||ui.newVen||ui.cpDirty||ui.vDirty||ui.shipFor||ui.priv||(ui.imp&&(ui.imp.run||ui.imp.done.length)))return;
   if(r==='gate'){const c=$('#gcount');if(c)c.textContent=insideOf(S.sess).length}else render();
 },15000);
 async function checkUpdate(){
