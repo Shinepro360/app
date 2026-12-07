@@ -1535,7 +1535,39 @@ const EXTRA={
 " डिब्बे में कीपैड लगा है": "The box has a keypad",
 " QR रीडर": "QR reader",
 " कीपैड": "Keypad",
-"सेव": "Save"
+"सेव": "Save",
+"❌ उँगली पहचानी नहीं": "❌ Finger not recognised",
+"उँगली": "Finger",
+"स्कैन": "Scan",
+"🖐 गेट के सेंसर पर उँगली रखकर भी अंदर आ सकते हैं। पहली बार जिम स्टाफ़ से अपनी उँगली दर्ज करवाएँ।": "🖐 You can also enter by placing your finger on the gate sensor. Ask the gym staff to enrol your finger the first time.",
+"✔ फ़िंगरप्रिंट ": "✔ Fingerprint ",
+"✖ फ़िंगरप्रिंट ": "✖ Fingerprint ",
+"✔ फ़िंगरप्रिंट": "✔ Fingerprint",
+"✖ फ़िंगरप्रिंट": "✖ Fingerprint",
+"✔ स्क्रीन": "✔ Screen",
+"✖ स्क्रीन": "✖ Screen",
+"✔ कीपैड ": "✔ Keypad ",
+"✖ कीपैड ": "✖ Keypad ",
+"🖐 फ़िंगरप्रिंट": "🖐 Fingerprint",
+"⏳ ": "⏳ ",
+"मेंबर की उँगली दर्ज करें": "Enrol a member’s finger",
+"🖐 उँगली दर्ज करें": "🖐 Enrol finger",
+"सभी मेंबर की उँगली दर्ज है।": "Every member’s finger is enrolled.",
+"उँगली दर्ज वाले मेंबर (": "Members with finger enrolled (",
+"दर्ज": "Enrolled",
+"हट रही है": "Being removed",
+"उँगली का निशान सिर्फ़ डिब्बे के सेंसर में रहता है। हमारे सर्वर में नहीं जाता।": "The fingerprint stays only inside the box sensor. It is never sent to our server.",
+"अब डिब्बे के सेंसर पर उँगली रखवाएँ": "Now ask the member to place their finger on the box sensor",
+"उँगली दर्ज करना ख़त्म। नीचे की सूची देखें।": "Enrolment finished. See the list below.",
+" की उँगली हटाएँ? इसके बाद वह उँगली से अंदर नहीं आ पाएगा।": "’s finger? After this they will not be able to enter with it.",
+"उँगली हटा दी। डिब्बा थोड़ी देर में अपने सेंसर से भी मिटा देगा।": "Finger removed. The box will also erase it from its sensor shortly.",
+" डिब्बे में फ़िंगरप्रिंट सेंसर लगा है": "The box has a fingerprint sensor",
+"डिब्बे में फ़िंगरप्रिंट सेंसर लगा है": "The box has a fingerprint sensor",
+" डिब्बे में छोटी स्क्रीन (OLED) लगी है": "The box has a small screen (OLED)",
+"डिब्बे में छोटी स्क्रीन (OLED) लगी है": "The box has a small screen (OLED)",
+" फ़िंगरप्रिंट": "Fingerprint",
+" स्क्रीन": "Screen",
+" की उँगली दर्ज हो रही है: मेंबर से डिब्बे के सेंसर पर एक ही उँगली रखवाएँ, फिर उठाकर दोबारा रखवाएँ।": "’s finger is being enrolled: ask the member to place the same finger on the box sensor, lift it, then place it again."
 };
 Object.assign(DICT,EXTRA);
 const DN={};Object.keys(DICT).forEach(k=>{DN[k.normalize('NFC')]=DICT[k]});
@@ -1705,7 +1737,7 @@ function vOwner(){
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v44';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v45';
 const DEV_TEST=false;
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -2824,8 +2856,8 @@ function toast(t){const e=$('#toast');e.textContent=lang==='en'?tr(t):t;e.hidden
 const ask=t=>confirm(lang==='en'?tr(t):t);
 const num=v=>Math.max(0,Math.round(Number(v)||0));
 /* ---------- gate (door box): member QR, owner page, kiosk screen ---------- */
-const GL={ok:'✅ खुल गया',fee_due:'❌ फ़ीस बाकी',inactive:'❌ मेंबर बंद',stopped:'❌ सेवा बंद',invalid:'❌ अमान्य कोड',expired:'❌ QR पुराना',pin_bad:'❌ ग़लत पिन',locked:'🔒 पिन रुका',nopin:'❌ पिन नहीं बना'};
-const GH={qr:'QR',pin:'पिन',owner:'ओनर बटन',owner_qr:'ओनर QR',for_member:'ओनर ने खोला'};
+const GL={ok:'✅ खुल गया',fee_due:'❌ फ़ीस बाकी',inactive:'❌ मेंबर बंद',stopped:'❌ सेवा बंद',invalid:'❌ अमान्य कोड',expired:'❌ QR पुराना',pin_bad:'❌ ग़लत पिन',locked:'🔒 पिन रुका',nopin:'❌ पिन नहीं बना',unknown:'❌ उँगली पहचानी नहीं'};
+const GH={qr:'QR',pin:'पिन',owner:'ओनर बटन',owner_qr:'ओनर QR',for_member:'ओनर ने खोला',finger:'उँगली',scan:'स्कैन'};
 const gAgo=t=>{if(!t)return 'अभी तक नहीं';const s=Math.max(0,Math.round((Date.now()-new Date(t).getTime())/1000));return s<60?'अभी':s<3600?Math.floor(s/60)+' मिनट पहले':s<86400?Math.floor(s/3600)+' घंटे पहले':new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'})};
 const gSpan=()=>ui.gsp?'<section class="panel cred" role="status"><h3>'+esc(ui.gsp.name)+' का नया सिक्योरिटी पिन</h3><p class="big mono">'+esc(ui.gsp.pin)+'</p><p class="sm">यह पिन डिब्बे को अपने-आप मिल जाएगा। इसे सुरक्षित रखें।</p><p class="row"><button class="btn alt sm" type="button" data-act="gspx">छिपाएँ</button></p></section>':'';
 const istDay=()=>new Date(Date.now()+19800000).toISOString().slice(0,10);
@@ -2881,22 +2913,38 @@ async function gqOpen(){
 }
 function gateCard(){
   const i=S.ginfo;if(S.role!=='member'||!i||!i.has_device)return '';
-  if(!i.has_reader&&!i.has_keypad&&!i.has_scan)return '';
+  if(!i.has_reader&&!i.has_keypad&&!i.has_scan&&!i.has_fp)return '';
   let h='<section class="panel gatecard"><h2>🚪 जिम का गेट</h2>';
   if(i.has_scan)h+='<p class="muted sm">गेट के पास लगे QR को ऊपर के "स्कैन" बटन से स्कैन करें। एंट्री दर्ज होगी और गेट खुल जाएगा।</p>';
   if(i.has_reader)h+='<p class="muted sm">या गेट के रीडर के सामने अपना QR दिखाएँ।</p><p class="row"><button class="btn gold" type="button" data-act="gqopen">🚪 मेरा गेट QR दिखाएँ</button></p>';
+  if(i.has_fp)h+='<p class="sm muted">🖐 गेट के सेंसर पर उँगली रखकर भी अंदर आ सकते हैं। पहली बार जिम स्टाफ़ से अपनी उँगली दर्ज करवाएँ।</p>';
   if(i.has_keypad)h+='<p class="sm muted">फ़ोन भूल जाएँ तो गेट के कीपैड पर दबाएँ: <b>'+esc(i.gate_no)+' * अपना पिन #</b> · '+(i.has_pin?'पिन बना है':'पिन अभी नहीं बना')+'</p>'
     +'<div class="gqpin"><label for="gcp">'+(i.has_pin?'पिन बदलें (4 अंक)':'4 अंक का पिन बनाएँ')+'</label><div class="row"><input id="gcp" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="0000"><button class="btn" type="button" data-act="gcpin">पिन सेव करें</button></div></div>';
   return h+'</section>';
 }
 function gEvLabel(e){return '<li class="gev"><span class="gevn"><b>'+esc(e.name||'—')+'</b></span><span class="muted sm">'+esc(GH[e.how]||e.how)+'</span><span class="gevr '+(e.result==='ok'?'ok':'bad')+'">'+esc(GL[e.result]||e.result)+'</span><span class="muted sm">'+esc(new Date(e.at).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true}))+'</span></li>'}
+function gFpBox(d){
+  if(!d.has_fp)return '';
+  const L=(S.gfp&&S.gfp[d.id])||[];
+  const pend=L.find(x=>x.status==='pending');
+  const free=L.filter(x=>x.status==='none'&&x.active);
+  const on=L.filter(x=>x.status==='ok'||x.status==='removing');
+  return '<h3 style="margin:14px 0 6px">🖐 फ़िंगरप्रिंट</h3>'
+   +(pend?'<p class="pill warn" role="status">⏳ '+esc(pend.name)+' की उँगली दर्ज हो रही है: मेंबर से डिब्बे के सेंसर पर एक ही उँगली रखवाएँ, फिर उठाकर दोबारा रखवाएँ।</p><p class="row"><button class="btn alt sm" type="button" data-act="gfpcancel" data-id="'+d.id+'">रद्द करें</button></p>'
+   :free.length?'<form data-form="gfpenroll" class="frm one"><input type="hidden" name="d" value="'+d.id+'"><div><label>मेंबर की उँगली दर्ज करें</label><select name="m">'+free.map(m=>'<option value="'+m.member_id+'">'+esc(m.name)+'</option>').join('')+'</select></div><div class="row"><button class="btn sm" type="submit">🖐 उँगली दर्ज करें</button></div></form>':'<p class="muted sm">सभी मेंबर की उँगली दर्ज है।</p>')
+   +(on.length?'<p class="sm" style="margin-top:8px">उँगली दर्ज वाले मेंबर ('+on.length+')</p><ul class="feed">'+on.map(m=>'<li style="grid-template-columns:minmax(0,1fr)"><div class="row"><b>'+esc(m.name)+'</b><span class="pill '+(m.status==='ok'?'ok':'mute')+'">'+(m.status==='ok'?'दर्ज':'हट रही है')+'</span>'+(m.status==='ok'?'<button class="btn alt sm" type="button" data-act="gfprm" data-d="'+d.id+'" data-id="'+m.member_id+'" data-n="'+esc(m.name)+'">हटाएँ</button>':'')+'</div></li>').join('')+'</ul>':'')
+   +'<p class="muted sm">उँगली का निशान सिर्फ़ डिब्बे के सेंसर में रहता है। हमारे सर्वर में नहीं जाता।</p>';
+}
+let FPW=null;
+function fpWatch(id){clearInterval(FPW);let n=0;FPW=setInterval(async()=>{n++;if(n>65||ui.sub!=='door'){clearInterval(FPW);return}
+  try{const L=must(await sb.rpc('gate_fp_list',{p_device:id}))||[];if(!L.some(x=>x.status==='pending')){clearInterval(FPW);await refresh();toast('उँगली दर्ज करना ख़त्म। नीचे की सूची देखें।')}}catch(e){}},3000)}
 function vGateDoor(){
   const D=S.gdev||[],M=S.gmem||[],E=S.gev||[];
   const np=ui.gpin?'<section class="panel cred" role="status"><h3>'+esc(ui.gpin.name)+' का नया गेट पिन</h3><p class="big mono">'+esc(ui.gpin.pin)+'</p><p class="sm">यह पिन सिर्फ़ अभी दिखेगा। मेंबर को बता दें। मेंबर चाहे तो अपने ऐप में बदल सकता है।</p><p class="row"><button class="btn alt sm" type="button" data-act="gpinx">छिपाएँ</button></p></section>':'';
   const dl=D.length?'<ul class="feed">'+D.map(d=>'<li class="gdev" style="grid-template-columns:minmax(0,1fr)"><div class="row"><b>'+esc(d.name)+'</b><span class="pill mute">'+esc(d.code)+'</span> <span class="pill '+(d.online?'ok':'mute')+'">'+(d.online?'🟢 ऑनलाइन':'🔴 ऑफ़लाइन')+'</span></div>'
     +'<p class="muted sm">आख़िरी बार जुड़ा: '+esc(gAgo(d.last_seen))+' · आज '+esc(d.today)+' एंट्री · लगा: '+esc(new Date(d.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}))+'</p>'
     +'<p class="muted sm">यह डिब्बा ShinePro360 की टीम ने आपके जिम में लगाया है।</p>'
-    +'<p class="muted sm">इस डिब्बे में: '+(d.open_on_scan?'✔ स्कैन से गेट ':'✖ स्कैन से गेट ')+(d.has_reader?'✔ QR रीडर ':'✖ QR रीडर ')+(d.has_keypad?'✔ कीपैड':'✖ कीपैड')+'</p>'
+    +'<p class="muted sm">इस डिब्बे में: '+(d.open_on_scan?'✔ स्कैन से गेट ':'✖ स्कैन से गेट ')+(d.has_reader?'✔ QR रीडर ':'✖ QR रीडर ')+(d.has_keypad?'✔ कीपैड ':'✖ कीपैड ')+(d.has_fp?'✔ फ़िंगरप्रिंट ':'✖ फ़िंगरप्रिंट ')+(d.has_oled?'✔ स्क्रीन':'✖ स्क्रीन')+'</p>'
     +'<p class="row"><button class="btn sm gopen '+(d.online?'on':'off')+'" type="button" data-act="gdopen" data-id="'+d.id+'" data-on="'+(d.online?1:0)+'">🔓 गेट खोलें</button></p>'
     +(d.online?'':'<p class="muted sm">डिब्बा अभी ऑफ़लाइन है, ऐप से गेट नहीं खुलेगा। अंदर वाले एग्ज़िट बटन या चाबी का इस्तेमाल करें। WiFi बदला हो तो नीचे "WiFi बदलना" देखें।</p>')
     +'<form data-form="gdsave" class="frm one" data-id="'+d.id+'"><input type="hidden" name="id" value="'+d.id+'"><div><label>नाम</label><input name="name" maxlength="40" value="'+esc(d.name)+'"></div>'
@@ -2905,6 +2953,7 @@ function vGateDoor(){
     +'<div><label>बाहर जाने का समय अपने-आप लगे (स्कैन से गेट खुलने वाले जिम में)</label><select name="aex">'+[[60,'1 घंटे बाद'],[90,'1.5 घंटे बाद'],[120,'2 घंटे बाद'],[180,'3 घंटे बाद']].map(x=>'<option value="'+x[0]+'"'+((d.auto_exit_minutes||60)===x[0]?' selected':'')+'>'+x[1]+'</option>').join('')+'</select></div>'
     +'<div><label>गेट कितने सेकंड खुला रहे</label><select name="sec">'+[4,6,8,10,15].map(x=>'<option value="'+x+'"'+(d.open_seconds===x?' selected':'')+'>'+x+' सेकंड</option>').join('')+'</select></div>'
     +'<div class="row"><button class="btn sm" type="submit">सेव करें</button></div></form>'
+    +gFpBox(d)
     +'<details class="spdet"><summary>📶 WiFi बदलना / गेट सिक्योरिटी पिन</summary>'
     +(d.wifi_pending?'<p class="pill warn">⏳ नया WiFi "'+esc(d.wifi_ssid)+'" का इंतज़ार: डिब्बा 1-2 मिनट में बदल लेगा</p><p class="row"><button class="btn alt sm" type="button" data-act="gwcancel" data-id="'+d.id+'">रद्द करें</button></p>'
       :d.wifi_result==='ok'?'<p class="pill ok">✅ WiFi बदल गया ("'+esc(d.wifi_ssid||'')+'") · '+esc(gAgo(d.wifi_result_at))+'</p>'
@@ -2943,10 +2992,10 @@ function vAdminGate(){
   const st=g=>'<span class="pill '+(g.online?'ok':'mute')+'">'+(g.online?'ऑनलाइन':'ऑफ़लाइन')+'</span>';
   const pl=pool.length?'<ul class="feed">'+pool.map(g=>'<li style="grid-template-columns:minmax(0,1fr)"><div class="row"><b>'+esc(g.name)+'</b>'+st(g)+'</div>'
     +'<form data-form="gassign" class="frm one"><input type="hidden" name="id" value="'+g.id+'"><div><label>किस जिम को देना है</label><select name="gym" required>'+gopt+'</select></div>'
-    +'<div><label class="chk"><input type="checkbox" name="rd"> डिब्बे में QR रीडर लगा है</label></div><div><label class="chk"><input type="checkbox" name="kp" checked> डिब्बे में कीपैड लगा है</label></div>'
+    +'<div><label class="chk"><input type="checkbox" name="rd"> डिब्बे में QR रीडर लगा है</label></div><div><label class="chk"><input type="checkbox" name="kp" checked> डिब्बे में कीपैड लगा है</label></div><div><label class="chk"><input type="checkbox" name="fp"> डिब्बे में फ़िंगरप्रिंट सेंसर लगा है</label></div><div><label class="chk"><input type="checkbox" name="ol"> डिब्बे में छोटी स्क्रीन (OLED) लगी है</label></div>'
     +'<div class="row"><button class="btn sm" type="submit">असाइन करें</button><button class="btn alt sm" type="button" data-act="gakey" data-id="'+g.id+'">नई चाबी</button><button class="btn alt sm" type="button" data-act="garm" data-id="'+g.id+'">हटाएँ</button></div></form></li>').join('')+'</ul>':'<p class="muted">खाली स्टॉक में कोई डिवाइस नहीं।</p>';
   const ul=used.length?'<ul class="feed">'+used.map(g=>'<li style="grid-template-columns:minmax(0,1fr)"><div class="row"><b>'+esc(g.gym)+'</b><span class="muted sm">'+esc(g.code)+' · '+esc(g.name)+'</span>'+st(g)+'<span class="muted sm">आज '+esc(g.today)+' एंट्री · पिन '+esc(g.setup_pin||'—')+'</span></div>'
-    +'<form data-form="gcaps" class="frm one"><input type="hidden" name="id" value="'+g.id+'"><div class="row"><label class="chk"><input type="checkbox" name="rd"'+(g.has_reader?' checked':'')+'> QR रीडर</label><label class="chk"><input type="checkbox" name="kp"'+(g.has_keypad?' checked':'')+'> कीपैड</label><button class="btn alt sm" type="submit">सेव</button></div></form>'
+    +'<form data-form="gcaps" class="frm one"><input type="hidden" name="id" value="'+g.id+'"><div class="row"><label class="chk"><input type="checkbox" name="rd"'+(g.has_reader?' checked':'')+'> QR रीडर</label><label class="chk"><input type="checkbox" name="kp"'+(g.has_keypad?' checked':'')+'> कीपैड</label><label class="chk"><input type="checkbox" name="fp"'+(g.has_fp?' checked':'')+'> फ़िंगरप्रिंट</label><label class="chk"><input type="checkbox" name="ol"'+(g.has_oled?' checked':'')+'> स्क्रीन</label><button class="btn alt sm" type="submit">सेव</button></div></form>'
     +'<div class="row" style="margin-top:6px"><button class="btn gold sm" type="button" data-act="gatest" data-id="'+g.id+'">🔓 टेस्ट</button><button class="btn alt sm" type="button" data-act="gakey" data-id="'+g.id+'">नई चाबी</button><button class="btn alt sm" type="button" data-act="gdpin" data-id="'+g.id+'" data-n="'+esc(g.name)+'">नया पिन</button><button class="btn alt sm" type="button" data-act="gaun" data-id="'+g.id+'">पूल में वापस</button><button class="btn alt sm" type="button" data-act="garm" data-id="'+g.id+'">हटाएँ</button></div></li>').join('')+'</ul>':'<p class="muted">अभी किसी जिम में गेट डिवाइस नहीं लगा है।</p>';
   return '<h2 style="margin-bottom:6px">🚪 गेट डिवाइस</h2><p class="muted sm" style="margin-bottom:12px">डिवाइस सिर्फ़ एडमिन बनाता और जिम को देता है। ओनर नया डिवाइस नहीं जोड़ सकता।</p>'
    +nw+gSpan()+'<section class="panel">'+guide+'</section>'
@@ -2982,6 +3031,7 @@ async function loadGate(N){
     try{N.gdev=must(await sb.rpc('gate_device_list'))||[]}catch(e){N.gdev=[]}
     try{N.gmem=must(await sb.rpc('gate_members'))||[]}catch(e){N.gmem=[]}
     try{N.gev=must(await sb.rpc('gate_events_list',{p_limit:60}))||[]}catch(e){N.gev=[]}
+    N.gfp={};for(const d of (N.gdev||[]).filter(x=>x.has_fp)){try{N.gfp[d.id]=must(await sb.rpc('gate_fp_list',{p_device:d.id}))||[]}catch(e){N.gfp[d.id]=[]}}
   }
   if(N.role==='admin'){try{N.agate=must(await sb.rpc('admin_gate_overview'))||[]}catch(e){N.agate=[]}}
 }
@@ -2992,6 +3042,8 @@ const ACT={
     try{must(await sb.rpc('member_set_gate_pin',{p_pin:p}));S.ginfo=Object.assign({},S.ginfo,{has_pin:true});toast('पिन सेव हो गया');gqStop();render()}catch(e){toast(errH(e.message))}},
   gcpin:async()=>{const p=String(($('#gcp')||{}).value||'').trim();if(!/^[0-9]{4}$/.test(p)){toast('पिन 4 अंकों का होना चाहिए।');return}try{must(await sb.rpc('member_set_gate_pin',{p_pin:p}));S.ginfo=Object.assign({},S.ginfo,{has_pin:true});toast('पिन सेव हो गया');render()}catch(e){toast(errH(e.message))}},
   gscreen:()=>gsOpen(),gsclose:()=>gsStop(),
+  gfpcancel:async b=>{try{must(await sb.rpc('gate_fp_cancel',{p_device:b.dataset.id}));await refresh();toast('रद्द हो गया')}catch(e){toast(errH(e.message))}},
+  gfprm:async b=>{if(!confirm(b.dataset.n+' की उँगली हटाएँ? इसके बाद वह उँगली से अंदर नहीं आ पाएगा।'))return;try{must(await sb.rpc('gate_fp_remove',{p_device:b.dataset.d,p_member:b.dataset.id}));await refresh();toast('उँगली हटा दी। डिब्बा थोड़ी देर में अपने सेंसर से भी मिटा देगा।')}catch(e){toast(errH(e.message))}},
   gdpin:async b=>{if(!confirm('नया सिक्योरिटी पिन बनाएँ? पुराना पिन बेकार हो जाएगा।'))return;try{const p=must(await sb.rpc('gate_device_newpin',{p_id:b.dataset.id}));ui.gsp={name:b.dataset.n,pin:p};await refresh();window.scrollTo(0,0)}catch(e){toast(errH(e.message))}},gspx:()=>{ui.gsp=null;render()},
   gwcancel:async b=>{try{must(await sb.rpc('gate_device_wifi_cancel',{p_id:b.dataset.id}));await refresh();toast('रद्द हो गया')}catch(e){toast(errH(e.message))}},
   gnewx:()=>{ui.newGate=null;render()},gpinx:()=>{ui.gpin=null;render()},
@@ -3148,9 +3200,10 @@ async function doLogin(email,pw,bad,keep){
 const FORMS={
   gadd:async f=>{const d=new FormData(f);const r=must(await sb.rpc('admin_gate_add',{p_name:String(d.get('name')||'').trim()}));ui.newGate={id:r.id,key:r.key,name:r.name,pin:r.pin};await refresh();window.scrollTo(0,0)},
   gwifi:async f=>{const d=new FormData(f);const ss=String(d.get('ssid')||'').trim();if(!ss){toast('WiFi का नाम डालें।');return}must(await sb.rpc('gate_device_wifi_set',{p_id:String(d.get('id')),p_ssid:ss,p_pass:String(d.get('pass')||'')}));await refresh();toast('हुक्म भेज दिया। 1-2 मिनट में डिब्बा नया WiFi आज़माएगा।')},
-  gcaps:async f=>{const d=new FormData(f);must(await sb.rpc('admin_gate_caps',{p_id:String(d.get('id')),p_reader:d.get('rd')==='on',p_keypad:d.get('kp')==='on'}));await refresh();toast('सेव हो गया')},
-  gassign:async f=>{const d=new FormData(f);if(!d.get('gym')){toast('पहले जिम चुनें।');return}must(await sb.rpc('admin_gate_assign',{p_id:String(d.get('id')),p_gym:String(d.get('gym')),p_reader:d.get('rd')==='on',p_keypad:d.get('kp')==='on'}));await refresh();toast('जिम को डिवाइस मिल गया। अब "टेस्ट" दबाकर जाँचें।')},
+  gcaps:async f=>{const d=new FormData(f);must(await sb.rpc('admin_gate_caps',{p_id:String(d.get('id')),p_reader:d.get('rd')==='on',p_keypad:d.get('kp')==='on',p_fp:d.get('fp')==='on',p_oled:d.get('ol')==='on'}));await refresh();toast('सेव हो गया')},
+  gassign:async f=>{const d=new FormData(f);if(!d.get('gym')){toast('पहले जिम चुनें।');return}must(await sb.rpc('admin_gate_assign',{p_id:String(d.get('id')),p_gym:String(d.get('gym')),p_reader:d.get('rd')==='on',p_keypad:d.get('kp')==='on',p_fp:d.get('fp')==='on',p_oled:d.get('ol')==='on'}));await refresh();toast('जिम को डिवाइस मिल गया। अब "टेस्ट" दबाकर जाँचें।')},
   gdsave:async f=>{const d=new FormData(f);must(await sb.rpc('gate_device_update',{p_id:String(d.get('id')),p_name:String(d.get('name')||'').trim(),p_require_fee:d.get('req')==='on',p_open_seconds:parseInt(d.get('sec'),10)||6}));must(await sb.rpc('gate_device_options',{p_id:String(d.get('id')),p_open_on_scan:d.get('scan')==='on',p_auto_exit:parseInt(d.get('aex'),10)||60}));await refresh();toast('सेव हो गया')},
+  gfpenroll:async f=>{const d=new FormData(f);try{must(await sb.rpc('gate_fp_enroll',{p_device:String(d.get('d')),p_member:String(d.get('m'))}));await refresh();toast('अब डिब्बे के सेंसर पर उँगली रखवाएँ');fpWatch(String(d.get('d')))}catch(e){toast(errH(e.message))}},
   gopenm:async f=>{const d=new FormData(f);const r=must(await sb.rpc('gate_open_member',{p_device:String(d.get('d')),p_member:String(d.get('m'))}));toast(r&&r.fee_state==='fee_due'?'गेट खुल गया। ध्यान दें: इसकी फ़ीस बाकी है।':'गेट खोलने का हुक्म भेज दिया');await refresh()},
   storeorder:async f=>{const d=new FormData(f),lines=cartRows().map(r=>({pid:r.p.id,v:r.v,n:r.n}));
     if(!lines.length){toast('कार्ट खाली है');return}
