@@ -14,7 +14,7 @@
 <title>ShinePro360 Gym Support</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Teko:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Teko:wght@500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Teko:wght@500;600&display=swap"></noscript>
 <style>
 /* Layout: navy brand band with four role tabs, then a calm two-column working area. Boldness lives in the live gate QR and the red unpaid banner; the rest stays quiet. */
 :root{
@@ -1831,7 +1831,7 @@ function vOwner(){
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v47';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v48';
 const DEV_TEST=false;
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -1894,41 +1894,50 @@ async function loadAll(light){
     const [ov,dt]=await Promise.all([sb.rpc('admin_gym_overview'),sb.from('diet_inquiries').select('*').order('created_at',{ascending:false}).limit(500)]);
     N.gyms=(must(ov)||[]).map(r=>({id:r.gym_id,code:r.gym_code,name:r.gym_name,owner:r.owner_name,phone:r.owner_phone,address:r.address,count:Number(r.member_count),inside:Number(r.inside_now),sub:r.subscription,trialLeft:Number(r.trial_days_left)}));
     N.diets=(must(dt)||[]).map(adaptDiet);
-    try{N.acare=(must(await sb.rpc('admin_care_list'))||[])}catch(e){N.acare=[]}
-    try{N.vendors=must(await sb.rpc('admin_vendors_list'))||[]}catch(e){N.vendors=[]}
-    try{N.gpay=must(await sb.rpc('admin_payments_list'))||[]}catch(e){N.gpay=[]}
-    await loadGate(N);
-  try{N.showcase=must(await sb.rpc('showcase_list'))||[]}catch(e){N.showcase=[]}
-    try{N.sorders=must(await sb.rpc('store_orders_list'))||[]}catch(e){N.sorders=[]}
-    try{N.reqs=(must(await sb.rpc('admin_requests'))||[]).map(q=>({id:q.id,name:q.name,address:q.address,owner:q.owner_name,phone:q.owner_phone,at:q.created_at}))}catch(e){N.reqs=[]}
-    try{N.jreq=must(await sb.rpc('admin_join_requests'))||[]}catch(e){N.jreq=[]}
-    try{N.cans=(must(await sb.rpc('admin_cancellations'))||[]).map(c=>({id:c.gym_id,code:c.gym_code,name:c.gym_name,owner:c.owner_name,phone:c.owner_phone,on:c.cancel_on,why:c.cancel_reason,count:Number(c.member_count)}))}catch(e){N.cans=[]}
-    try{N.rr=(must(await sb.rpc('admin_reset_requests'))||[]).map(c=>({id:c.gym_id,code:c.gym_code,name:c.gym_name,owner:c.owner_name,phone:c.owner_phone}))}catch(e){N.rr=[]}
+    const par=[];
+    par.push((async()=>{try{N.acare=(must(await sb.rpc('admin_care_list'))||[])}catch(e){N.acare=[]}})());
+    par.push((async()=>{try{N.vendors=must(await sb.rpc('admin_vendors_list'))||[]}catch(e){N.vendors=[]}})());
+    par.push((async()=>{try{N.gpay=must(await sb.rpc('admin_payments_list'))||[]}catch(e){N.gpay=[]}})());
+    par.push(loadGate(N));
+  par.push((async()=>{try{N.showcase=must(await sb.rpc('showcase_list'))||[]}catch(e){N.showcase=[]}})());
+    par.push((async()=>{try{N.sorders=must(await sb.rpc('store_orders_list'))||[]}catch(e){N.sorders=[]}})());
+    par.push((async()=>{try{N.reqs=(must(await sb.rpc('admin_requests'))||[]).map(q=>({id:q.id,name:q.name,address:q.address,owner:q.owner_name,phone:q.owner_phone,at:q.created_at}))}catch(e){N.reqs=[]}})());
+    par.push((async()=>{try{N.jreq=must(await sb.rpc('admin_join_requests'))||[]}catch(e){N.jreq=[]}})());
+    par.push((async()=>{try{N.cans=(must(await sb.rpc('admin_cancellations'))||[]).map(c=>({id:c.gym_id,code:c.gym_code,name:c.gym_name,owner:c.owner_name,phone:c.owner_phone,on:c.cancel_on,why:c.cancel_reason,count:Number(c.member_count)}))}catch(e){N.cans=[]}})());
+    par.push((async()=>{try{N.rr=(must(await sb.rpc('admin_reset_requests'))||[]).map(c=>({id:c.gym_id,code:c.gym_code,name:c.gym_name,owner:c.owner_name,phone:c.owner_phone}))}catch(e){N.rr=[]}})());
+    await Promise.all(par);
     Object.assign(S,N);return;
   }
   if(S.role==='vendor'){
-    try{const vm=must(await sb.rpc('vendor_me'));N.vend=(vm&&vm[0])||vm||null}catch(e){N.vend=null}
-    try{N.vlinks=must(await sb.rpc('vendor_links_get'))||[]}catch(e){N.vlinks=[]}
-    try{N.myemail=must(await sb.rpc('my_email'))||''}catch(e){N.myemail=''}
-    try{N.showcase=must(await sb.rpc('showcase_list'))||[]}catch(e){N.showcase=[]}
-    try{N.sorders=must(await sb.rpc('store_orders_list'))||[]}catch(e){N.sorders=[]}
+    const par=[];
+    par.push((async()=>{try{const vm=must(await sb.rpc('vendor_me'));N.vend=(vm&&vm[0])||vm||null}catch(e){N.vend=null}})());
+    par.push((async()=>{try{N.vlinks=must(await sb.rpc('vendor_links_get'))||[]}catch(e){N.vlinks=[]}})());
+    par.push((async()=>{try{N.myemail=must(await sb.rpc('my_email'))||''}catch(e){N.myemail=''}})());
+    par.push((async()=>{try{N.showcase=must(await sb.rpc('showcase_list'))||[]}catch(e){N.showcase=[]}})());
+    par.push((async()=>{try{N.sorders=must(await sb.rpc('store_orders_list'))||[]}catch(e){N.sorders=[]}})());
+    await Promise.all(par);
     Object.assign(S,N);return;
   }
   const lt=!!light&&S.logs&&S.logs.length>0,sinceMs=lt?Date.now()-2*DAY:Date.now()-LOGDAYS*DAY,since=new Date(sinceMs).toISOString();
   const att=async()=>{const all=[];for(let p=0;p<20;p++){const r=await sb.from('attendance').select('member_id,checked_in_at,checked_out_at').gte('checked_in_at',since).order('checked_in_at',{ascending:false}).range(p*1000,p*1000+999);const d=must(r)||[];all.push.apply(all,d);if(d.length<1000)break}return all};
-  let rsq=[];if(N.role==='owner')try{rsq=(must(await sb.rpc('owner_reset_requests'))||[]).map(q=>({id:q.member_id,name:q.member_name,phone:q.member_phone,at:q.created_at}))}catch(e){}
-  N.resets=rsq;
-  let jrq=[];if(N.role==='owner')try{jrq=must(await sb.rpc('owner_join_requests'))||[]}catch(e){}
-  N.jreq=jrq;
-  try{N.myemail=must(await sb.rpc('my_email'))||''}catch(e){N.myemail=''}
+  const par=[];N.resets=[];N.jreq=[];
+  if(N.role==='owner')par.push((async()=>{try{N.resets=(must(await sb.rpc('owner_reset_requests'))||[]).map(q=>({id:q.member_id,name:q.member_name,phone:q.member_phone,at:q.created_at}))}catch(e){}})());
+  if(N.role==='owner')par.push((async()=>{try{N.jreq=must(await sb.rpc('owner_join_requests'))||[]}catch(e){}})());
+  par.push((async()=>{try{N.myemail=must(await sb.rpc('my_email'))||''}catch(e){N.myemail=''}})());
+  par.push((async()=>{try{N.mypay=must(await sb.rpc('my_gym_payments'))||[]}catch(e){N.mypay=[]}})());
+  if(N.role==='owner')par.push((async()=>{try{N.care=must(await sb.rpc('owner_care_list'))||[]}catch(e){N.care=[]}})());
+  if(N.role==='owner'||N.role==='member')par.push(loadGate(N));
+  if(N.role==='owner'||N.role==='member')par.push((async()=>{try{const r=must(await sb.rpc('gym_profile_get'));N.gprof=(r&&r[0])||{photos:[],links:[],about:''}}catch(e){N.gprof={photos:[],links:[],about:''}}})());
+  par.push((async()=>{try{N.showcase=must(await sb.rpc('showcase_list'))||[]}catch(e){N.showcase=[]}})());
+  if(N.role==='member')par.push((async()=>{try{N.fit=must(await sb.rpc('my_fitness'))}catch(e){N.fit=null}})());
+  if(N.role==='owner'&&ui.sel)par.push(loadOwnerFit(ui.sel));
   const [gy,tr,mm,fv,dt,cr,hr,rows]=await Promise.all([
     sb.from('gyms').select('*').limit(1),sb.from('trainers').select('*').order('name'),sb.from('members').select('*').order('name'),
     sb.from('member_fee_status').select('*'),sb.from('diet_inquiries').select('*').order('created_at',{ascending:false}).limit(300),
-    sb.rpc('crowd_now'),sb.rpc('crowd_hourly'),att()]);
+    sb.rpc('crowd_now'),sb.rpc('crowd_hourly'),att(),Promise.all(par)]);
   const g=(must(gy)||[])[0];
   if(g){const s=subOf(g.trial_start,g.paid_until);N.gyms=[{id:g.id,code:g.code,name:g.name,owner:g.owner_name,phone:g.owner_phone,address:g.address,capacity:g.capacity,hasTrainers:g.has_trainers,qrMode:g.qr_mode||'rotating',fees:g.plan_fees||{},lat:g.lat,lng:g.lng,radius:g.radius_m||150,locCheck:g.loc_check!==false,cancelOn:g.cancel_on||null,sub:s.sub,trialLeft:s.trialLeft}];N.sess=g.id;if(g.plan_fees)['1','3','6','12'].forEach(k=>{if(g.plan_fees[k]!=null)PLAN[k]=Number(g.plan_fees[k])})}
   N.trainers=(must(tr)||[]).map(t=>({id:t.id,gym:t.gym_id,name:t.name,phone:t.phone||'',spec:t.speciality||''}));
-  try{N.mypay=must(await sb.rpc('my_gym_payments'))||[]}catch(e){N.mypay=[]}
   const fee={};(must(fv)||[]).forEach(f=>{fee[f.member_id]=f});
   const allM=(must(mm)||[]).map(m=>{const f=fee[m.id]||{};return{active:m.active!==false,id:m.id,gym:m.gym_id,name:m.name,phone:m.phone,months:f.months||1,total:f.total_fee||0,paid:f.paid||0,start:f.start_date||iso(T0()),lastPaid:f.last_paid_on||f.start_date||iso(T0()),trainer:m.trainer_id||'',joined:m.created_at||null,msId:f.membership_id||null,inside:false,inTs:0}});
   N.members=allM.filter(m=>m.active);N.off=allM.filter(m=>!m.active);
@@ -1940,18 +1949,13 @@ async function loadAll(light){
   N.diets=(must(dt)||[]).map(adaptDiet);
   N.crowd=cr.error?null:cr.data;
   if(!hr.error)(hr.data||[]).forEach(r=>{if(r.hr>=0&&r.hr<24)N.hourly[r.hr]=Number(r.avg_people)});
-  if(N.role==='member'){try{N.fit=must(await sb.rpc('my_fitness'));
+  if(N.role==='member'){try{
     const gg=N.fit&&N.fit.goal;
     if(gg&&gg.target_weight!=null&&gg.goal_start_kg!=null&&N.fit.weights&&N.fit.weights.length){
       const cw=Number(N.fit.weights[N.fit.weights.length-1].kg),st=Number(gg.goal_start_kg),tg=Number(gg.target_weight);
       if(st!==tg&&((tg<st&&cw<=tg)||(tg>st&&cw>=tg))){try{const a=must(await sb.rpc('claim_goal'));if(a){ui.award=a;N.fit=must(await sb.rpc('my_fitness'))}}catch(e){}}}
   }catch(e){N.fit=null}}
-  if(N.role==='owner'){try{N.care=must(await sb.rpc('owner_care_list'))||[]}catch(e){N.care=[]}}
-  if(N.role==='owner'||N.role==='member')await loadGate(N);
-  if(N.role==='owner'||N.role==='member'){try{const r=must(await sb.rpc('gym_profile_get'));N.gprof=(r&&r[0])||{photos:[],links:[],about:''}}catch(e){N.gprof={photos:[],links:[],about:''}}}
   if(N.role==='vendor'){try{N.vlinks=must(await sb.rpc('vendor_links_get'))||[]}catch(e){N.vlinks=[]}}
-  try{N.showcase=must(await sb.rpc('showcase_list'))||[]}catch(e){N.showcase=[]}
-  if(N.role==='owner'&&ui.sel)await loadOwnerFit(ui.sel);
   Object.assign(S,N);
 }
 async function refresh(){await loadAll();render()}
@@ -3222,10 +3226,11 @@ async function gsOpen(){
 async function loadGate(N){
   if(N.role==='member'){try{N.ginfo=must(await sb.rpc('gate_my_info'))}catch(e){N.ginfo=null}}
   if(N.role==='owner'&&ui.sub==='door'){
-    try{N.gdev=must(await sb.rpc('gate_device_list'))||[]}catch(e){N.gdev=[]}
-    try{N.gmem=must(await sb.rpc('gate_members'))||[]}catch(e){N.gmem=[]}
-    try{N.gev=must(await sb.rpc('gate_events_list',{p_limit:60}))||[]}catch(e){N.gev=[]}
-    N.gfp={};for(const d of (N.gdev||[]).filter(x=>x.has_fp)){try{N.gfp[d.id]=must(await sb.rpc('gate_fp_list',{p_device:d.id}))||[]}catch(e){N.gfp[d.id]=[]}}
+    await Promise.all([
+      (async()=>{try{N.gdev=must(await sb.rpc('gate_device_list'))||[]}catch(e){N.gdev=[]}})(),
+      (async()=>{try{N.gmem=must(await sb.rpc('gate_members'))||[]}catch(e){N.gmem=[]}})(),
+      (async()=>{try{N.gev=must(await sb.rpc('gate_events_list',{p_limit:60}))||[]}catch(e){N.gev=[]}})()]);
+    N.gfp={};await Promise.all((N.gdev||[]).filter(x=>x.has_fp).map(async d=>{try{N.gfp[d.id]=must(await sb.rpc('gate_fp_list',{p_device:d.id}))||[]}catch(e){N.gfp[d.id]=[]}}));
   }
   if(N.role==='admin'){try{N.agate=must(await sb.rpc('admin_gate_overview'))||[]}catch(e){N.agate=[]}}
 }
