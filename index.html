@@ -1634,7 +1634,34 @@ const EXTRA={
 "मेंबर और फ़ीस में जाकर मंज़ूर करें।": "Go to Members & fees to approve.",
 "पहली बार आए हैं?": "First time here?",
 "यहाँ से जुड़ें": "Join from here",
-"ShinePro360 एडमिन": "ShinePro360 Admin"
+"ShinePro360 एडमिन": "ShinePro360 Admin",
+"अगर इस खाते में ईमेल जुड़ा है, तो उस पर नया पासवर्ड बनाने का लिंक चला गया है। स्पैम फ़ोल्डर भी देखें। लिंक 30 मिनट चलता है।": "If an email is saved on this account, a link to create a new password has been sent to it. Check the spam folder too. The link works for 30 minutes.",
+"अपनी ID भरें। आपके खाते में जो ईमेल जुड़ा है, उस पर नया पासवर्ड बनाने का लिंक जाएगा।": "Enter your ID. A link to create a new password will be sent to the email saved on your account.",
+"अब नए पासवर्ड से लॉगिन करें।": "Now log in with your new password.",
+"आपका ईमेल": "Your email",
+"ईमेल जोड़ें। पासवर्ड भूलने पर आप ख़ुद नया पासवर्ड बना सकेंगे।": "Add an email. If you forget your password, you can create a new one yourself.",
+"ईमेल सही नहीं है": "The email is not valid",
+"ईमेल से नया पासवर्ड पाएँ": "Get a new password by email",
+"ईमेल सेव करें": "Save email",
+"ईमेल सेव हो गया": "Email saved",
+"ईमेल हटा दिया": "Email removed",
+"कम से कम 6 अक्षर या अंक। मेंबर चाहें तो अपना पुराना पिन भी रख सकते हैं।": "At least 6 letters or digits. Members can keep their old PIN if they wish.",
+"जिम ID": "Gym ID",
+"दोनों पासवर्ड एक जैसे नहीं हैं": "The two passwords do not match",
+"पासवर्ड कम से कम 6 अक्षर का रखें": "Keep the password at least 6 characters",
+"पासवर्ड नहीं बदला। फिर से कोशिश करें": "Password was not changed. Please try again",
+"पासवर्ड बदल गया": "Password changed",
+"पासवर्ड बदल गया। अगली बार इसी से लॉगिन करें": "Password changed. Log in with it next time",
+"पासवर्ड बदलें": "Change password",
+"पासवर्ड सेव करें": "Save password",
+"पासवर्ड सेव नहीं हुआ। फिर से कोशिश करें": "Password was not saved. Please try again",
+"फिर से वही पासवर्ड": "Same password again",
+"मेरा खाता: ईमेल और पासवर्ड": "My account: email and password",
+"यह लिंक पुराना हो गया है। नया लिंक मँगवाएँ": "This link has expired. Request a new link",
+"लिंक भेज दिया": "Link sent",
+"लिंक भेजें": "Send link",
+"लॉगिन पेज खोलें": "Open the login page",
+"पिन या पासवर्ड": "PIN or password"
 };
 Object.assign(DICT,EXTRA);
 const DN={};Object.keys(DICT).forEach(k=>{DN[k.normalize('NFC')]=DICT[k]});
@@ -1804,7 +1831,7 @@ function vOwner(){
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v46';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v47';
 const DEV_TEST=false;
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -1882,6 +1909,7 @@ async function loadAll(light){
   if(S.role==='vendor'){
     try{const vm=must(await sb.rpc('vendor_me'));N.vend=(vm&&vm[0])||vm||null}catch(e){N.vend=null}
     try{N.vlinks=must(await sb.rpc('vendor_links_get'))||[]}catch(e){N.vlinks=[]}
+    try{N.myemail=must(await sb.rpc('my_email'))||''}catch(e){N.myemail=''}
     try{N.showcase=must(await sb.rpc('showcase_list'))||[]}catch(e){N.showcase=[]}
     try{N.sorders=must(await sb.rpc('store_orders_list'))||[]}catch(e){N.sorders=[]}
     Object.assign(S,N);return;
@@ -1892,6 +1920,7 @@ async function loadAll(light){
   N.resets=rsq;
   let jrq=[];if(N.role==='owner')try{jrq=must(await sb.rpc('owner_join_requests'))||[]}catch(e){}
   N.jreq=jrq;
+  try{N.myemail=must(await sb.rpc('my_email'))||''}catch(e){N.myemail=''}
   const [gy,tr,mm,fv,dt,cr,hr,rows]=await Promise.all([
     sb.from('gyms').select('*').limit(1),sb.from('trainers').select('*').order('name'),sb.from('members').select('*').order('name'),
     sb.from('member_fee_status').select('*'),sb.from('diet_inquiries').select('*').order('created_at',{ascending:false}).limit(300),
@@ -2033,7 +2062,7 @@ function vendOrderCard(o,adm){
    +'<a class="btn sm" href="tel:'+esc(o.buyer_phone)+'">कॉल</a><a class="btn alt sm" target="_blank" rel="noopener" href="'+wa(o.buyer_phone,'नमस्ते '+o.buyer_name+' जी, आपका जिम स्टोर ऑर्डर मिला है। रेट और डिलीवरी की बात करनी थी।')+'">WhatsApp</a>'
    +(can?'<button type="button" class="btn alt sm" data-act="ocancel" data-id="'+o.id+'">रद्द करें</button>':'')+'</span>'+shipF+'</span></li>';
 }
-function vVendor(){return vVendor0()+myLinksPanel()}
+function vVendor(){return vVendor0()+myLinksPanel()+acctPanel()}
 function vVendor0(){
   const v=S.vend||{name:'',code:'',kind:'wear'},k=skind(v.kind),P=(stS().list||[]),ed=ui.vEdit?P.find(p=>p.id===ui.vEdit):null,O=S.sorders||[],nw=O.filter(o=>o.status==='new').length;
   ensureStore();
@@ -2404,6 +2433,39 @@ function heroHTML(){
   return '<div class="hero"><div class="feat" role="group" aria-label="सुविधाएँ">'+FEAT.map(x=>'<button type="button" class="ft'+(o===x[0]?' on':'')+'" data-act="feat" data-v="'+x[0]+'" aria-expanded="'+(o===x[0])+'"><span class="fi" aria-hidden="true">'+x[1]+'</span><b>'+x[2]+'</b><small>'+x[3]+'</small><i class="fc" aria-hidden="true">'+(o===x[0]?'▲':'▼')+'</i></button>').join('')+'</div>'
    +(f?'<div class="fdet" role="region"><p>'+f[4]+'</p><button type="button" class="btn gold sm" data-act="fgo" data-v="'+f[5]+'">'+f[6]+'</button></div>':'<p class="fhint">किसी भी सुविधा पर टैप करके जानें</p>')+'</div>';
 }
+/* ---------- own email, own password, forgot password by email ---------- */
+function eforgotHTML(m){
+  if(ui.eforgotDone===m)return '<div role="status" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#444)"><b>लिंक भेज दिया</b><p class="sm muted" style="margin-top:4px">अगर इस खाते में ईमेल जुड़ा है, तो उस पर नया पासवर्ड बनाने का लिंक चला गया है। स्पैम फ़ोल्डर भी देखें। लिंक 30 मिनट चलता है।</p></div>';
+  if(ui.eforgot!==m)return '<p style="margin-top:12px"><button class="lnk" type="button" data-act="eforgot" data-v="'+m+'">ईमेल से नया पासवर्ड पाएँ</button></p>';
+  const idf=m==='vendor'?'<div><label for="ec">वेंडर ID</label><input id="ec" name="code" autocapitalize="characters" placeholder="VND-001" required></div>'
+    :'<div><label for="ec">जिम ID</label><input id="ec" name="code" value="'+esc(lsGet('sp360-gym')||'')+'" autocapitalize="characters" placeholder="SP360-001" required></div>';
+  return '<form data-form="eforgot" class="frm" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#444)"><p class="sm muted full">अपनी ID भरें। आपके खाते में जो ईमेल जुड़ा है, उस पर नया पासवर्ड बनाने का लिंक जाएगा।</p>'+idf
+   +(m==='member'?'<div><label for="ep">मोबाइल नंबर</label><input id="ep" name="phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></div>':'')
+   +'<div class="full"><button class="btn gold" type="submit">लिंक भेजें</button></div></form>';
+}
+function vReset(){
+  const j=ui.rp,wrap=h=>'<div class="lgrid"><div class="lc lc1"><div class="panel lp" style="max-width:460px">'+h+'</div></div><div class="lc lc2">'+heroHTML()+'</div></div>';
+  if(j.done)return wrap('<h1 class="lh">पासवर्ड बदल गया</h1><p class="hintbox" role="status"><span aria-hidden="true">✅</span> अब नए पासवर्ड से लॉगिन करें।</p><p style="margin-top:12px"><button class="btn gold" type="button" data-act="rpdone">लॉगिन पेज खोलें</button></p>');
+  return wrap('<h1 class="lh">नया पासवर्ड बनाएँ</h1><p class="hintbox"><span aria-hidden="true">ℹ️</span> कम से कम 6 अक्षर या अंक। मेंबर चाहें तो अपना पुराना पिन भी रख सकते हैं।</p>'
+   +'<form data-form="rpform" class="frm"><div class="full"><label for="rp1">नया पासवर्ड</label><input id="rp1" name="a" type="password" minlength="6" maxlength="72" autocomplete="new-password" required></div>'
+   +'<div class="full"><label for="rp2">फिर से वही पासवर्ड</label><input id="rp2" name="b" type="password" minlength="6" maxlength="72" autocomplete="new-password" required></div>'
+   +'<div class="full"><button class="btn gold" type="submit">पासवर्ड सेव करें</button></div></form><p style="margin-top:12px"><button class="lnk" type="button" data-act="rpdone">लॉगिन पेज पर जाएँ</button></p>');
+}
+function acctPanel(){
+  const em=S.myemail||'';
+  return '<section class="panel" style="max-width:640px;margin-top:16px"><h2>मेरा खाता: ईमेल और पासवर्ड</h2>'
+   +'<p class="muted sm" style="margin-bottom:10px">'+(em?'आपका ईमेल':'ईमेल जोड़ें। पासवर्ड भूलने पर आप ख़ुद नया पासवर्ड बना सकेंगे।')+'</p>'+(em?'<p class="mono" style="margin-bottom:10px">'+esc(em)+'</p>':'')
+   +'<form data-form="myemail" class="frm" style="margin-bottom:14px"><div class="full"><label for="ae">ईमेल</label><input id="ae" name="email" type="email" maxlength="200" value="'+esc(em)+'" autocomplete="email"></div><div class="full"><button class="btn sm" type="submit">ईमेल सेव करें</button></div></form>'
+   +'<h3 style="margin:6px 0 8px">पासवर्ड बदलें</h3><form data-form="mypw" class="frm"><div class="full"><label for="aw1">नया पासवर्ड</label><input id="aw1" name="a" type="password" minlength="6" maxlength="72" autocomplete="new-password" required></div>'
+   +'<div class="full"><label for="aw2">फिर से वही पासवर्ड</label><input id="aw2" name="b" type="password" minlength="6" maxlength="72" autocomplete="new-password" required></div><div class="full"><button class="btn sm" type="submit">पासवर्ड बदलें</button></div></form></section>';
+}
+async function pwfn(body){
+  const r=await sb.functions.invoke('pw-reset',{body:body});
+  if(r.error){let msg=r.error.message;try{const j=await r.error.context.json();if(j&&j.error)msg=j.error}catch(e){}throw new Error(msg)}
+  if(r.data&&r.data.error)throw new Error(r.data.error);
+  return r.data||{};
+}
+function vBackup2(){return vBackup2a()+acctPanel()}
 /* ---------- join by QR: one page for owner / member / trainer / vendor ---------- */
 const JKIND=[['owner','🏢','जिम ओनर','अपना जिम चलाएँ'],['member','🏃','जिम मेंबर','अपने जिम से जुड़ें'],['trainer','🏋️','ट्रेनर','किसी जिम में ट्रेनर बनें'],['vendor','🛍️','स्टोर वेंडर','जिम स्टोर पर सामान बेचें']];
 const JCLS={owner:'rc-owner',member:'rc-member',trainer:'rc-member',vendor:'rc-vendor'};
@@ -2463,7 +2525,7 @@ function jrPanel(){
        +'<div><label for="jt'+x.id+'">कुल फ़ीस (₹)</label><input id="jt'+x.id+'" name="total" inputmode="numeric" value="'+esc(String(f1))+'"></div><div><label for="jp'+x.id+'">अभी जमा (₹)</label><input id="jp'+x.id+'" name="paid" inputmode="numeric" value="0"></div>'
        +'<div class="row"><button class="btn gold sm" type="submit">मंज़ूर करके जोड़ें</button><button class="btn alt sm" type="button" data-act="jrej" data-id="'+x.id+'">ठुकराएँ</button></div></form></li>').join('')+'</ul>';
 }
-function vLogin(){return ui.join?vJoin():vLogin0()}
+function vLogin(){return ui.rp?vReset():ui.join?vJoin():vLogin0()}
 function vLogin0(){
   const m=ui.lmode,lv=ui.lv||{};
   const tabs=[['owner','जिम ओनर','जिम चलाते हैं'],['member','मेंबर','जिम जाते हैं'],['vendor','वेंडर','सामान बेचते हैं'],['admin','एडमिन','ShinePro360']];
@@ -2471,7 +2533,7 @@ function vLogin0(){
   if(m==='member'){
     f='<div class="full"><label for="lg">जिम ID</label><input id="lg" name="code" value="'+esc(lv.code||lsGet('sp360-gym')||'')+'" autocapitalize="characters" placeholder="SP360-001" required></div>'
      +'<div class="full"><label for="mph">मोबाइल नंबर</label><input id="mph" name="phone" inputmode="numeric" maxlength="10" value="'+esc(lv.phone||'')+'" autocomplete="username" required></div>'
-     +'<div class="full"><label for="mpn">पिन</label><input id="mpn" name="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required></div>';
+     +'<div class="full"><label for="mpn">पिन या पासवर्ड</label><input id="mpn" name="pin" type="password" maxlength="72" autocomplete="current-password" required></div>';
     hint='तीन चीज़ें डालें: जिम की ID (जिम से मिलती है), आपका मोबाइल नंबर और 6 अंकों का पिन। लॉगिन के बाद आपको सिर्फ़ अपनी फ़ीस, अपनी हाज़िरी, डाइट और जिम की भीड़ दिखेगी।';
   }else if(m==='vendor'){
     f='<div class="full"><label for="lv">वेंडर ID</label><input id="lv" name="code" value="'+esc(lv.code||'')+'" autocomplete="username" autocapitalize="characters" placeholder="VND-001" required></div>'
@@ -2493,7 +2555,8 @@ function vLogin0(){
    +'<div class="panel livebox" style="max-width:460px;margin-top:16px"><h2><i class="livedot" aria-hidden="true"></i>जिम लाइव भीड़ <span class="livetag">LIVE</span></h2><p class="muted sm" style="margin-bottom:10px">जिम जाने से पहले देखें कितनी भीड़ है। लॉगिन के बिना भी। सिर्फ़ भीड़ का स्तर दिखता है, किसी का नाम नहीं।</p>'
    +'<form data-form="pubcrowd" class="frm"><div><label for="pg">जिम ID</label><input id="pg" name="code" value="'+esc(lsGet('sp360-gym')||'')+'" autocapitalize="characters" placeholder="SP360-001" required></div><div><button class="btn gold" type="submit">लाइव भीड़ देखें</button></div></form>'+pubHTML()+'</div></div><div class="lc lc2">'+heroHTML()+showcasePanel()+(m==='member'?'':reqHTML())+'</div></div>';
 }
-function forgotHTML(m){
+function forgotHTML(m){return m==='admin'?'':eforgotHTML(m)+forgotHTML0(m)}
+function forgotHTML0(m){
   if(m==='admin')return '';
   if(m==='vendor')return '<p class="sm muted" style="margin-top:12px">पासवर्ड भूल गए या वेंडर बनना चाहते हैं? <a class="lnk" target="_blank" rel="noopener" href="'+wa('8318360447','नमस्ते, मैं ShinePro360 जिम स्टोर पर वेंडर बनना चाहता/चाहती हूँ या मेरा पासवर्ड चाहिए। वेंडर ID (अगर है): '+(ui.lv&&ui.lv.code||''))+'">ShinePro360 को WhatsApp करें</a></p>';
   const own=m==='owner',lab=own?'पासवर्ड भूल गए?':'पिन भूल गए?';
@@ -2714,7 +2777,7 @@ function vMember(){
   const nav='<nav class="mnav" aria-label="मेंबर मेन्यू">'+MTABS.map(t=>'<button type="button" data-act="mtab" data-v="'+t[0]+'" aria-pressed="'+(t[0]===tab)+'"><span aria-hidden="true">'+t[1]+'</span><b>'+t[2]+'</b></button>').join('')+'</nav>';
   const m0=head.slice(0,head.indexOf('<section class="entry'));
   let body;
-  if(tab==='home')body=head+gateCard()+gymCard()+home;
+  if(tab==='home')body=head+gateCard()+gymCard()+home+acctPanel();
   else if(tab==='work')body=m0+'<div class="stack">'+(W||'<section class="panel"><p class="muted">अभी वर्कआउट नहीं मिला।</p></section>')+'</div>';
   else if(tab==='diet')body=m0+'<div class="stack">'+D+'<p class="row"><button class="btn alt" type="button" data-act="mtab" data-v="food">🥜 ड्राई फ्रूट्स व नैचुरल फ़ूड देखें</button></p></div>';
   else if(tab==='food')body=m0+vStore('member','food');
@@ -2972,7 +3035,7 @@ function stopPanel(){
 function vBackup(){
   return cancelBanner()+gymForm()+plansForm()+vBackup2()+myPayPanel()+stopPanel();
 }
-function vBackup2(){
+function vBackup2a(){
   const g=gOwn(),last=ui.lastBackup||lsGet('sp360-backup-'+g.code),d=T0().getDate(),due=d>=28||d<=2;
   const btn=(k,t)=>'<div class="row" style="margin-bottom:10px"><b style="min-width:180px">'+t+'</b><button class="btn sm" type="button" data-act="csv" data-v="'+k+'">डाउनलोड करें</button><button class="btn alt sm" type="button" data-act="csv" data-v="'+k+'" data-share="1">WhatsApp / Drive पर भेजें</button></div>';
   return '<section class="panel" style="max-width:640px"><h2>डेटा बैकअप (CSV फ़ाइल)</h2>'
@@ -3266,6 +3329,8 @@ const ACT={
   vendel:async b=>{const v=(S.vendors||[]).find(x=>x.id===b.dataset.id);if(!confirm(v.name+' और उसके सारे प्रोडक्ट हमेशा के लिए हटाएँ?'))return;must(await sb.rpc('admin_vendor_delete',{p_id:v.id}));await loadStore(true);await refresh();toast('वेंडर हट गया')},
   vnclose:b=>{ui.newVen=null;render()},
   feat:b=>{ui.feat=ui.feat===b.dataset.v?null:b.dataset.v;render()},
+  eforgot:b=>{ui.eforgot=b.dataset.v;ui.eforgotDone=null;render()},
+  rpdone:()=>{ui.rp=null;ui.err='';try{history.replaceState(null,'',appUrl())}catch(e){}render();window.scrollTo(0,0)},
   jopen:()=>{ui.join={kind:''};render();window.scrollTo(0,0)},
   jback:()=>{ui.join=null;ui.err='';render();window.scrollTo(0,0)},
   jpick:b=>{ui.join.kind=b.dataset.v;render();window.scrollTo(0,0)},
@@ -3400,6 +3465,19 @@ const FORMS={
   stopreq:async f=>{if(!ui.dlStop){toast('पहले अपना डेटा (CSV फ़ाइलें) डाउनलोड करें');return}
     const d=new FormData(f),why=String(d.get('why'))+(String(d.get('note')).trim()?': '+String(d.get('note')).trim():'');
     must(await sb.rpc('request_cancel',{p_reason:why}));ui.stopOpen=false;await refresh();toast('अनुरोध भेज दिया। सेवा महीने के अंत में बंद होगी')},
+  eforgot:async f=>{const d=new FormData(f),m=ui.eforgot;const code=String(d.get('code')||'').trim();if(code&&m!=='vendor')lsSet('sp360-gym',code);
+    await pwfn({action:'request',role:m,code:code,phone:String(d.get('phone')||'').trim()});ui.eforgotDone=m;ui.eforgot=null;render()},
+  rpform:async f=>{const d=new FormData(f),a=String(d.get('a')||''),b=String(d.get('b')||'');
+    if(a!==b){toast('दोनों पासवर्ड एक जैसे नहीं हैं');return}if(a.length<6){toast('पासवर्ड कम से कम 6 अक्षर का रखें');return}
+    try{await pwfn({action:'confirm',token:ui.rp.token,password:a});ui.rp.done=true;render();window.scrollTo(0,0)}
+    catch(e){toast(/expired/.test(e.message)?'यह लिंक पुराना हो गया है। नया लिंक मँगवाएँ':'पासवर्ड सेव नहीं हुआ। फिर से कोशिश करें')}},
+  myemail:async f=>{const em=String(new FormData(f).get('email')||'').trim();
+    try{S.myemail=must(await sb.rpc('set_my_email',{p_email:em}))||''}catch(e){toast('ईमेल सही नहीं है');return}
+    render();toast(S.myemail?'ईमेल सेव हो गया':'ईमेल हटा दिया')},
+  mypw:async f=>{const d=new FormData(f),a=String(d.get('a')||''),b=String(d.get('b')||'');
+    if(a!==b){toast('दोनों पासवर्ड एक जैसे नहीं हैं');return}if(a.length<6){toast('पासवर्ड कम से कम 6 अक्षर का रखें');return}
+    const x=await sb.auth.updateUser({password:a});if(x.error){toast('पासवर्ड नहीं बदला। फिर से कोशिश करें');return}
+    f.reset();toast('पासवर्ड बदल गया। अगली बार इसी से लॉगिन करें')},
   jform:async f=>{const j=ui.join,d=new FormData(f),k=j.kind,g=x=>String(d.get(x)||'').trim(),ph=g('phone');let r;
     if(k==='owner')r=must(await sb.rpc('request_gym',{p_name:g('name'),p_address:g('address'),p_owner:g('owner'),p_phone:ph}));
     else{const code=j.fixed?j.code:g('code');if(code)lsSet('sp360-gym',code);
@@ -3515,6 +3593,7 @@ async function init(){
   (async()=>{try{ui.pubShow=must(await sb.rpc('showcase_list'))||[];if(!S.role)render()}catch(e){}})();
   const qs=new URLSearchParams(location.search),t=qs.get('t'),g=qs.get('g');
   if(g){lsSet('sp360-gym',g);ui.lmode='member'}
+  const rpq=qs.get('rp');if(rpq){ui.rp={token:rpq.trim()};try{await sb.auth.signOut()}catch(e){}}
   const jq=qs.get('j');if(jq)ui.join=jq.toLowerCase()==='all'?{kind:''}:{kind:'member',fixed:true,code:jq.trim()};
   if(t){pending=t;ui.lmode='member'}
   if(t||g||location.search)history.replaceState(null,'',location.pathname+location.hash);
