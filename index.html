@@ -527,6 +527,24 @@ details.fold[open]>summary::after{transform:rotate(90deg)}
 .gopen.on{background:var(--ok);color:#fff;border-color:var(--ok)}.gopen.off{opacity:.55}
 
 .mnav b{line-height:1.15;text-align:center}
+
+/* v49b calm */
+.lhint{margin:-4px 0 14px;color:var(--muted,#888);font-size:14px}
+.lp .rs{display:none}.lp .roles .rc{padding:10px 6px;min-height:0}
+.btn.wide{width:100%;display:block;text-align:center}
+.fpl{margin:12px 0 0;text-align:center}
+.fpbox{margin-top:14px;padding:14px;border:1px solid var(--line,#444);border-radius:12px;background:var(--surface-2)}
+.fpbox .fpt{font-weight:700;margin:0 0 4px}
+.orline{display:flex;align-items:center;gap:10px;margin:16px 0 12px;color:var(--muted,#888);font-size:13px}
+.orline::before,.orline::after{content:"";flex:1;height:1px;background:var(--line,#444)}
+details.lvq{border-width:1px!important;background:var(--surface)!important}
+details.lvq>summary{cursor:pointer;font-weight:700;display:flex;align-items:center;gap:8px;list-style:none}
+details.lvq>summary::-webkit-details-marker{display:none}
+.noticebar{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--warn-bg);border:1px solid var(--line,#444)}
+.noticebar .nbt{flex:1;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+.tile::after{display:none!important}
+.tile .ti{font-size:22px}
+.panel{box-shadow:none}
 </style>
 </head>
 <body>
@@ -1689,6 +1707,22 @@ const EXTRA={
 "स्टोर वेंडर": "Store vendor",
 "जॉइन QR": "Join QR",
 "जुड़ने के अनुरोध": "Join requests",
+"एडमिन को अनुरोध भेजें": "Send request to admin",
+"जिम ओनर को अनुरोध भेजें": "Send request to gym owner",
+"ईमेल और पासवर्ड डालें।": "Enter your email and password.",
+"जिम ID और पासवर्ड डालें।": "Enter your gym ID and password.",
+"जिम ID, मोबाइल नंबर और पिन डालें।": "Enter gym ID, mobile number and PIN.",
+"वेंडर ID और पासवर्ड डालें।": "Enter your vendor ID and password.",
+"जिम की लाइव भीड़ देखें": "See live gym crowd",
+"जिम जाने से पहले भीड़ देखें। लॉगिन ज़रूरी नहीं, किसी का नाम नहीं दिखता।": "Check the crowd before you go. No login needed, no names shown.",
+"देखें": "View",
+"नया पासवर्ड कैसे पाएँ?": "How to get a new password?",
+"पहली बार? नया खाता बनाएँ": "First time? Create an account",
+"पासवर्ड भूल गए?": "Forgot password?",
+"पिन या पासवर्ड भूल गए?": "Forgot PIN or password?",
+"पिन अनुरोध": "PIN requests",
+"या": "or",
+"लॉगिन करें": "Log in",
 "जुड़ने के नए अनुरोध आए हैं।": "New join requests have arrived.",
 "मेंबर और फ़ीस में जाकर मंज़ूर करें।": "Go to Members & fees to approve.",
 "पहली बार आए हैं?": "First time here?",
@@ -2648,32 +2682,38 @@ function vLogin0(){
     f='<div class="full"><label for="lg">जिम ID</label><input id="lg" name="code" value="'+esc(lv.code||lsGet('sp360-gym')||'')+'" autocapitalize="characters" placeholder="SP360-001" required></div>'
      +'<div class="full"><label for="mph">मोबाइल नंबर</label><input id="mph" name="phone" inputmode="numeric" maxlength="10" value="'+esc(lv.phone||'')+'" autocomplete="username" required></div>'
      +'<div class="full"><label for="mpn">पिन या पासवर्ड</label><input id="mpn" name="pin" type="password" maxlength="72" autocomplete="current-password" required></div>';
-    hint='तीन चीज़ें डालें: जिम की ID (जिम से मिलती है), आपका मोबाइल नंबर और 6 अंकों का पिन। लॉगिन के बाद आपको सिर्फ़ अपनी फ़ीस, अपनी हाज़िरी, डाइट और जिम की भीड़ दिखेगी।';
+    hint='जिम ID, मोबाइल नंबर और पिन डालें।';
   }else if(m==='vendor'){
     f='<div class="full"><label for="lv">वेंडर ID</label><input id="lv" name="code" value="'+esc(lv.code||'')+'" autocomplete="username" autocapitalize="characters" placeholder="VND-001" required></div>'
      +'<div class="full"><label for="lpw">पासवर्ड</label><input id="lpw" name="pass" type="password" autocomplete="current-password" required></div>';
-    hint='दो चीज़ें डालें: वेंडर ID (जैसे VND-001) और पासवर्ड। दोनों ShinePro360 से मिले हैं।';
+    hint='वेंडर ID और पासवर्ड डालें।';
   }else if(m==='admin'){
     f='<div class="full"><label for="le">ईमेल</label><input id="le" name="email" type="email" value="'+esc(lv.email||'')+'" autocomplete="username" required></div>'
      +'<div class="full"><label for="lpw">पासवर्ड</label><input id="lpw" name="pass" type="password" autocomplete="current-password" required></div>';
-    hint='यह सिर्फ़ ShinePro360 के एडमिन के लिए है। ईमेल और पासवर्ड डालें।';
+    hint='ईमेल और पासवर्ड डालें।';
   }else{
     f='<div class="full"><label for="lid">जिम ID</label><input id="lid" name="code" value="'+esc(lv.code||'')+'" autocomplete="username" autocapitalize="characters" placeholder="SP360-001" required></div>'
      +'<div class="full"><label for="lpw">पासवर्ड</label><input id="lpw" name="pass" type="password" autocomplete="current-password" required></div>';
-    hint='दो चीज़ें डालें: जिम ID (जैसे SP360-001) और पासवर्ड। दोनों ShinePro360 से मिले हैं।';
+    hint='जिम ID और पासवर्ड डालें।';
   }
   return '<div class="lgrid"><div class="lc lc1"><div class="panel lp" style="max-width:460px">'+'<div class="roles" role="group" aria-label="लॉगिन का प्रकार">'+tabs.map(t=>'<button type="button" class="rc rc-'+t[0]+'" data-act="lmode" data-v="'+t[0]+'" aria-pressed="'+(m===t[0])+'"><span class="ri">'+ROLEIC[t[0]]+'</span><span class="rt">'+t[1]+'</span><small class="rs">'+t[2]+'</small></button>').join('')+'</div>'
-   +'<h1 class="lh">अपने खाते में लॉगिन करें</h1>'
-   +'<p class="hintbox"><span aria-hidden="true">ℹ️</span> '+hint+'</p>'
-   +'<form data-form="login-'+m+'" class="frm">'+f+(ui.err?'<p class="err full" role="alert">'+esc(ui.err)+'</p>':'')+'<div class="full"><button class="btn" type="submit">लॉगिन</button></div></form>'+forgotHTML(m)+'<p class="sm" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#444)">पहली बार आए हैं? <button class="lnk" type="button" data-act="jopen">यहाँ से जुड़ें</button></p></div>'
-   +'<div class="panel livebox" style="max-width:460px;margin-top:16px"><h2><i class="livedot" aria-hidden="true"></i>जिम लाइव भीड़ <span class="livetag">LIVE</span></h2><p class="muted sm" style="margin-bottom:10px">जिम जाने से पहले देखें कितनी भीड़ है। लॉगिन के बिना भी। सिर्फ़ भीड़ का स्तर दिखता है, किसी का नाम नहीं।</p>'
-   +'<form data-form="pubcrowd" class="frm"><div><label for="pg">जिम ID</label><input id="pg" name="code" value="'+esc(lsGet('sp360-gym')||'')+'" autocapitalize="characters" placeholder="SP360-001" required></div><div><button class="btn gold" type="submit">लाइव भीड़ देखें</button></div></form>'+pubHTML()+'</div></div><div class="lc lc2">'+heroHTML()+showcasePanel()+(m==='member'?'':reqHTML())+'</div></div>';
+   +'<h1 class="lh">लॉगिन करें</h1>'
+   +'<p class="lhint">'+hint+'</p>'
+   +'<form data-form="login-'+m+'" class="frm">'+f+(ui.err?'<p class="err full" role="alert">'+esc(ui.err)+'</p>':'')+'<div class="full"><button class="btn" type="submit">लॉगिन</button></div></form>'+forgotHTML(m)+'<div class="orline"><span>या</span></div><button class="btn alt wide" type="button" data-act="jopen">पहली बार? नया खाता बनाएँ</button></div>'
+   +'<details class="panel livebox lvq" style="max-width:460px;margin-top:16px"'+(ui.pub?' open':'')+'><summary><i class="livedot" aria-hidden="true"></i>जिम की लाइव भीड़ देखें</summary><p class="muted sm" style="margin:10px 0">जिम जाने से पहले भीड़ देखें। लॉगिन ज़रूरी नहीं, किसी का नाम नहीं दिखता।</p>'
+   +'<form data-form="pubcrowd" class="frm"><div><label for="pg">जिम ID</label><input id="pg" name="code" value="'+esc(lsGet('sp360-gym')||'')+'" autocapitalize="characters" placeholder="SP360-001" required></div><div><button class="btn gold" type="submit">लाइव भीड़ देखें</button></div></form>'+pubHTML()+'</details></div><div class="lc lc2">'+heroHTML()+showcasePanel()+'</div></div>';
 }
-function forgotHTML(m){return m==='admin'?'':eforgotHTML(m)+forgotHTML0(m)}
+function forgotHTML(m){
+  if(m==='admin')return '';
+  const lab=m==='owner'?'पासवर्ड भूल गए?':m==='member'?'पिन या पासवर्ड भूल गए?':'पासवर्ड भूल गए?';
+  const open=ui.fpOpen||ui.eforgot===m||ui.eforgotDone===m||ui.forgot===m||ui.forgotDone===m;
+  if(!open)return '<p class="fpl"><button class="lnk" type="button" data-act="fpopen">'+lab+'</button></p>';
+  return '<div class="fpbox"><p class="fpt">नया पासवर्ड कैसे पाएँ?</p>'+eforgotHTML(m)+forgotHTML0(m)+'</div>';
+}
 function forgotHTML0(m){
   if(m==='admin')return '';
   if(m==='vendor')return '<p class="sm muted" style="margin-top:12px">पासवर्ड भूल गए या वेंडर बनना चाहते हैं? <a class="lnk" target="_blank" rel="noopener" href="'+wa('8318360447','नमस्ते, मैं ShinePro360 जिम स्टोर पर वेंडर बनना चाहता/चाहती हूँ या मेरा पासवर्ड चाहिए। वेंडर ID (अगर है): '+(ui.lv&&ui.lv.code||''))+'">ShinePro360 को WhatsApp करें</a></p>';
-  const own=m==='owner',lab=own?'पासवर्ड भूल गए?':'पिन भूल गए?';
+  const own=m==='owner',lab=own?'एडमिन को अनुरोध भेजें':'जिम ओनर को अनुरोध भेजें';
   if(ui.forgotDone===m)return '<div role="status" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#444)"><b>अनुरोध भेज दिया</b><p class="sm muted" style="margin-top:4px">'+(own?'एडमिन को सूचना चली गई। जल्दी के लिए WhatsApp से भी बता दें। नया पासवर्ड वही भेजेगा।':'आपके जिम ओनर को सूचना चली गई। वह आपको नया पिन भेज देंगे। नंबर या जिम ID गलत होने पर कोई सूचना नहीं जाती।')+'</p>'
     +(own?'<p style="margin-top:8px"><a class="btn gold sm" target="_blank" rel="noopener" href="'+wa('8318360447','नमस्ते, मैं जिम ID '+(ui.forgotCode||'')+' का ओनर हूँ। मेरा पासवर्ड भूल गया है, नया पासवर्ड भेज दें।')+'">WhatsApp से बताएँ</a></p>':'')+'</div>';
   if(ui.forgot!==m)return '<p style="margin-top:12px"><button class="lnk" type="button" data-act="forgot">'+lab+'</button></p>';
@@ -3452,6 +3492,7 @@ const ACT={
   vendel:async b=>{const v=(S.vendors||[]).find(x=>x.id===b.dataset.id);if(!confirm(v.name+' और उसके सारे प्रोडक्ट हमेशा के लिए हटाएँ?'))return;must(await sb.rpc('admin_vendor_delete',{p_id:v.id}));await loadStore(true);await refresh();toast('वेंडर हट गया')},
   vnclose:b=>{ui.newVen=null;render()},
   feat:b=>{ui.feat=ui.feat===b.dataset.v?null:b.dataset.v;render()},
+  fpopen:()=>{ui.fpOpen=true;render()},
   eforgot:b=>{ui.eforgot=b.dataset.v;ui.eforgotDone=null;render()},
   rpdone:()=>{ui.rp=null;ui.err='';try{history.replaceState(null,'',appUrl())}catch(e){}render();window.scrollTo(0,0)},
   jopen:()=>{ui.join={kind:''};render();window.scrollTo(0,0)},
@@ -3665,7 +3706,7 @@ function routeNow(){
   const r=(location.hash||'').slice(1),ok=ALLOWED[S.role]||[];
   return ok.indexOf(r)>=0?r:HOME[S.role];
 }
-const ROUTES={login:vLogin,owner:()=>cancelBanner()+((S.resets||[]).length?'<p class="scan warn" style="margin-bottom:16px" role="status"><b>कुछ मेंबर ने पिन भूलने का अनुरोध भेजा है।</b> <span class="num">'+S.resets.length+'</span><br><span class="sm">मेंबर और फ़ीस में जाकर नया पिन बनाएँ।</span></p>':'')+((S.jreq||[]).length?'<p class="scan warn" style="margin-bottom:16px" role="status"><b>जुड़ने के नए अनुरोध आए हैं।</b> <span class="num">'+S.jreq.length+'</span><br><span class="sm">मेंबर और फ़ीस में जाकर मंज़ूर करें।</span></p>':'')+vOwner(),gate:vGate,member:vMember,admin:vAdmin,vendor:vVendor,joinqr:vJoinQr};
+const ROUTES={login:vLogin,owner:()=>cancelBanner()+((S.resets||[]).length||(S.jreq||[]).length?'<div class="noticebar" role="status"><span aria-hidden="true">🔔</span><span class="nbt">'+((S.resets||[]).length?'<b>पिन अनुरोध <span class="num">'+S.resets.length+'</span></b>':'')+((S.jreq||[]).length?'<b>जुड़ने के अनुरोध <span class="num">'+S.jreq.length+'</span></b>':'')+'</span><button type="button" class="btn sm" data-act="sub" data-v="members">देखें</button></div>':'')+vOwner(),gate:vGate,member:vMember,admin:vAdmin,vendor:vVendor,joinqr:vJoinQr};
 async function enter(){
   const sess=(await sb.auth.getSession()).data.session;
   if(!sess){ui.loading=false;S=BLANK();render();return}
