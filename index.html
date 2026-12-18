@@ -545,6 +545,9 @@ details.lvq>summary::-webkit-details-marker{display:none}
 .tile::after{display:none!important}
 .tile .ti{font-size:22px}
 .panel{box-shadow:none}
+.gst{display:flex;gap:12px;align-items:flex-start}.gst .gdot{width:14px;height:14px;border-radius:50%;margin-top:5px;flex:none}
+.gst.ok .gdot{background:var(--ok)}.gst.off .gdot{background:var(--bad)}.gst p{margin:4px 0 0}
+.wplan li.today{background:var(--warn-bg);border-radius:10px}.wplan li{padding:8px 10px;display:grid;gap:2px}
 </style>
 </head>
 <body>
@@ -1707,6 +1710,42 @@ const EXTRA={
 "स्टोर वेंडर": "Store vendor",
 "जॉइन QR": "Join QR",
 "जुड़ने के अनुरोध": "Join requests",
+"गेट सिक्योरिटी और अटेंडेंस": "Gate security & attendance",
+"गेट सिक्योरिटी": "Gate security",
+"जुड़ा है या नहीं, एंट्री सूची": "Connected or not, entry list",
+"जुड़ा है या नहीं, गेट खोलें, एंट्री सूची": "Connected or not, open gate, entry list",
+"दरवाज़े पर लगा डिब्बा: मेंबर का QR, पिन या उँगली जाँचकर गेट खोलता है और हाज़िरी अपने आप दर्ज करता है।": "Box at the door: checks QR, PIN or fingerprint, opens the gate and records attendance.",
+"दरवाज़े का डिब्बा: जुड़ा है या नहीं, गेट खोलें, एंट्री सूची": "Door box: connected or not, open gate, entry list",
+"✅ गेट डिवाइस जुड़ा है": "✅ Gate device connected",
+"⛔ गेट डिवाइस जुड़ा नहीं है": "⛔ No gate device connected",
+"📨 डिवाइस का अनुरोध भेजें": "📨 Request a device",
+"⏳ अनुरोध भेजा जा चुका है": "⏳ Request already sent",
+"अभी ऑनलाइन है। मेंबर की हाज़िरी गेट से अपने आप दर्ज होगी।": "Online now. Member attendance is recorded automatically at the gate.",
+"अभी ऑफ़लाइन दिख रहा है। बिजली और WiFi जाँचें।": "Shows offline. Check power and WiFi.",
+"आपका अनुरोध ShinePro360 को मिल गया है। हमारी टीम जल्दी संपर्क करेगी।": "ShinePro360 has your request. Our team will contact you soon.",
+"आपके जिम में अभी गेट का डिब्बा नहीं लगा है। चाहें तो नीचे से अनुरोध भेजें। तब तक अटेंडेंस QR से काम चलेगा।": "No gate box is installed at your gym yet. You can send a request below. Until then, use the attendance QR.",
+"📨 डिवाइस के अनुरोध": "📨 Device requests",
+"हो गया": "Done",
+"फ़ीस शुरू होने की तारीख़ (गलत डली हो तो सुधारें)": "Fee start date (correct it if entered wrongly)",
+"तारीख़ बदलें": "Change date",
+"तारीख़ बदल गई": "Date changed",
+"📅 हफ़्ते का वर्कआउट प्लान": "📅 Weekly workout plan",
+"प्लान सेव करें": "Save plan",
+"प्लान सेव हो गया": "Plan saved",
+"📅 इस हफ़्ते का प्लान": "📅 This week's plan",
+"आपके जिम ने आपके लिए तय किया है।": "Set for you by your gym.",
+"सोमवार": "Monday",
+"मंगलवार": "Tuesday",
+"बुधवार": "Wednesday",
+"गुरुवार": "Thursday",
+"शुक्रवार": "Friday",
+"शनिवार": "Saturday",
+"रविवार": "Sunday",
+" · आज": " · today",
+"हर दिन की एक्सरसाइज़ लिखें। मेंबर अपने ऐप में यही देखेगा। खाली छोड़ें तो उस दिन कुछ नहीं दिखेगा।": "Write each day's exercises. The member sees this in their app. Leave blank for nothing that day.",
+"तारीख़ सही डालें": "Enter a valid date",
+"तारीख़ बहुत आगे की है": "Date is too far ahead",
+"अनुरोध भेज दिया": "Request sent",
 "एडमिन को अनुरोध भेजें": "Send request to admin",
 "जिम ओनर को अनुरोध भेजें": "Send request to gym owner",
 "ईमेल और पासवर्ड डालें।": "Enter your email and password.",
@@ -1904,7 +1943,21 @@ function mDetail(m){
    +'<form data-form="renew" data-id="'+m.id+'" class="frm"><div><label for="rp">नया प्लान</label><select id="rp" name="mo" data-chg="planpick">'+Object.keys(PLAN).map(k=>opt(k,k+' माह, '+inr(PLAN[k]),Number(k)===m.months)).join('')+'</select></div><div><label for="rt">कुल फ़ीस (₹) — बदल सकते हैं</label><input id="rt" name="total" data-inp="total" type="number" min="0" value="'+PLAN[m.months]+'" required></div><div><label for="ra">अभी जमा (₹)</label><input id="ra" name="paid" type="number" min="0" value="'+PLAN[m.months]+'" required></div><div><button class="btn gold" type="submit">आज से रिन्यू करें</button></div></form></div>'
    +'<form data-form="editm" data-id="'+m.id+'" class="frm"><div><label for="en2">मेंबर का नाम</label><input id="en2" name="name" value="'+esc(m.name)+'" required></div><div><label for="ep2">मोबाइल नंबर (यही लॉगिन है)</label><input id="ep2" name="phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" value="'+esc(m.phone)+'" required></div><div><button class="btn alt" type="submit">नाम / नंबर बदलें</button></div></form>'
    +'<form data-form="setfee" data-id="'+m.id+'" class="frm"><div><label for="sf">इस प्लान की कुल फ़ीस बदलें (₹) — छूट या बढ़ोतरी</label><input id="sf" name="total" type="number" min="0" value="'+m.total+'" required></div><div><button class="btn alt" type="submit">फ़ीस बदलें</button></div></form>'
-   +'<div><h3 style="margin-bottom:8px">फ़ीस कैलेंडर</h3>'+calendar(m)+'</div></div></section>'+ownerFit(m);
+   +'<form data-form="setstart" data-id="'+m.id+'" class="frm"><div class="full"><label for="ss">फ़ीस शुरू होने की तारीख़ (गलत डली हो तो सुधारें)</label><input id="ss" name="start" type="date" value="'+esc(m.start)+'" max="'+iso(addD(T0(),30))+'" min="'+iso(addD(T0(),-1830))+'" required><p class="sm muted">अभी: '+fd(pd(m.start))+' से '+fd(f.last)+' तक। तारीख़ बदलने पर "वैधता तक" अपने आप बदल जाएगी। जमा रकम वैसी ही रहेगी।</p></div><div><button class="btn alt" type="submit">तारीख़ बदलें</button></div></form>'
+   +'<div><h3 style="margin-bottom:8px">फ़ीस कैलेंडर</h3>'+calendar(m)+'</div>'
+   +wpEditor(m)+'</div></section>'+ownerFit(m);
+}
+const WDH=['सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार','रविवार'];
+function wpEditor(m){
+  const p=(S.wplans&&S.wplans[m.id])||[];
+  return '<details class="spdet"><summary>📅 हफ़्ते का वर्कआउट प्लान'+(p.some(x=>x)?' ✔':'')+'</summary><form data-form="wplan" data-id="'+m.id+'" class="frm one"><p class="sm muted">हर दिन की एक्सरसाइज़ लिखें। मेंबर अपने ऐप में यही देखेगा। खाली छोड़ें तो उस दिन कुछ नहीं दिखेगा।</p>'
+   +WDH.map((d,i)=>'<div><label for="wp'+i+'">'+d+'</label><input id="wp'+i+'" name="d'+i+'" maxlength="500" value="'+esc(p[i]||'')+'" placeholder="जैसे: छाती + ट्राइसेप्स, या आराम"></div>').join('')
+   +'<div class="row"><button class="btn" type="submit">प्लान सेव करें</button></div></form></details>';
+}
+function memberPlan(){
+  const p=(S.myplan&&S.myplan.plan)||[];if(!p.some(x=>x))return '';
+  const t=(new Date().getDay()+6)%7;
+  return '<section class="panel"><h2>📅 इस हफ़्ते का प्लान</h2><p class="muted sm">आपके जिम ने आपके लिए तय किया है।</p><ul class="feed wplan">'+WDH.map((d,i)=>'<li'+(i===t?' class="today"':'')+' style="grid-template-columns:minmax(0,1fr)"><b>'+d+(i===t?' · आज':'')+'</b><span>'+(p[i]?esc(p[i]):'<span class="muted">—</span>')+'</span></li>').join('')+'</ul></section>';
 }
 function vTrainers(){
   const g=gOwn(),ts=S.trainers.filter(t=>t.gym===g.id);
@@ -2429,7 +2482,7 @@ function vMore(){
    +row('🧴','जिम क्लीनिंग प्रोडक्ट्स','सफ़ाई का सामान और सर्विस मँगवाएँ',{v:'care'})
    +row('🥗','डाइट इंक्वायरी','मेंबर की डाइट इंक्वायरी'+(nd?' ('+nd+' नई)':''),{v:'diet'})
    +row('🏠','मेरी जिम','फ़ोटो और सोशल लिंक (ऑप्शनल)',{v:'profile'})
-   +row('🚪','गेट QR स्कैनर (डिब्बे वाला)','दरवाज़े का डिब्बा: पिन, गेट खोलें, एंट्री सूची',{v:'door'})
+   +row('🛡️','गेट सिक्योरिटी और अटेंडेंस','दरवाज़े का डिब्बा: जुड़ा है या नहीं, गेट खोलें, एंट्री सूची',{v:'door'})
    +row('📱','अटेंडेंस QR (बिना डिवाइस)','पुराना तरीका: फ़ोन/प्रिंट QR से हाज़िरी',{href:'#gate'})
    +row('⚙️','सेटिंग और बैकअप','फ़ीस रेट, जगह, QR का तरीका, डेटा बैकअप',{v:'backup'})
    +'</div>';
@@ -2455,7 +2508,7 @@ function vTodayN(){
     {ic:'📱',t:'अटेंडेंस QR स्क्रीन',s:'हाज़िरी के लिए गेट पर QR खोलें',tone:'gold',href:'#gate',cls:'t-wide'},
     {ic:'👥',t:'मेंबर और फ़ीस',s:'सभी मेंबर और फ़ीस देखें',tone:'ok',attr:'data-act="sub" data-v="members"',n:nj||''},
     {ic:'🥗',t:'डाइट इंक्वायरी',s:'मेंबर की इंक्वायरी',tone:'warn',attr:'data-act="sub" data-v="diet"',n:nd||'',hot:true},
-    {ic:'🚪',t:'गेट डिब्बा',s:'पिन, गेट खोलें, एंट्री सूची',tone:'info',attr:'data-act="sub" data-v="door"'},
+    {ic:'🛡️',t:'गेट सिक्योरिटी',s:'जुड़ा है या नहीं, एंट्री सूची',tone:'info',attr:'data-act="sub" data-v="door"'},
     {ic:'🙋',t:'जॉइन QR',s:'नए मेंबर के लिए QR',tone:'vio',href:'#joinqr'},
     {ic:'⚙️',t:'सेटिंग और बैकअप',s:'फ़ीस रेट, QR का तरीका, बैकअप',tone:'gold',attr:'data-act="sub" data-v="backup"'}],'तुरंत काम');
   return '<h2 class="sech">तुरंत काम</h2>'+quick+obHTML(g,ms)+d.innerHTML;
@@ -2960,7 +3013,7 @@ function vMember0(){
    +'<div class="prog" aria-hidden="true"><i style="width:'+used+'%"></i></div>'
    +'<dl class="kv" style="margin-top:14px"><div><dt>वैधता तक</dt><dd>'+fd(f.last)+'</dd></div><div><dt>आखिरी फ़ीस जमा</dt><dd>'+fd(pd(m.lastPaid))+'</dd></div><div><dt>कुल / पेड</dt><dd class="num">'+inr(m.total)+' / '+inr(m.paid)+'</dd></div><div><dt>बाकी</dt><dd class="num">'+inr(f.due)+'</dd></div></dl></section>'
    +'<section class="panel"><h2>मेरी टाइमिंग</h2><p>आमतौर पर <b class="num">'+(s.avgIn==null?'–':ftm(s.avgIn))+'</b> आते हैं और <b class="num">'+(s.avgOut==null?'–':ftm(s.avgOut))+'</b> जाते हैं। पिछले 30 दिन में <b>'+s.d30+'</b> दिन आए।</p></section>'
-   +'<section class="panel"><h2>मेरी हाज़िरी कैलेंडर</h2>'+calendar(m)+'</section>'+'<!--W-->'+fitView(m,S.fit,true).replace('<section class="panel" style="margin-top:16px">','<section class="panel">')+'<!--/W-->'
+   +'<section class="panel"><h2>मेरी हाज़िरी कैलेंडर</h2>'+calendar(m)+'</section>'+memberPlan()+'<!--W-->'+fitView(m,S.fit,true).replace('<section class="panel" style="margin-top:16px">','<section class="panel">')+'<!--/W-->'
    +(g.hasTrainers?'<section class="panel"><h2>मेरा ट्रेनर</h2><p>'+(tr?'<b>'+esc(tr.name)+'</b> <span class="muted">'+esc(tr.spec)+' · '+esc(tr.phone)+'</span>':'<span class="muted">अभी कोई ट्रेनर नहीं दिया गया। काउंटर पर बात करें।</span>')+'</p></section>':'')
    +'</div><div class="stack"><!--D-->'
    +'<section class="panel"><h2>डाइटिशियन चाहिए?</h2><p class="muted sm" style="margin-bottom:10px">वज़न और ऊँचाई भरें। आपके लक्ष्य के हिसाब से डाइटिशियन का प्रकार सुझाया जाएगा और ShinePro360 की टीम आपसे बात करेगी। यह डॉक्टरी सलाह नहीं है।</p>'
@@ -3294,6 +3347,13 @@ function gFpBox(d){
 let FPW=null;
 function fpWatch(id){clearInterval(FPW);let n=0;FPW=setInterval(async()=>{n++;if(n>65||ui.sub!=='door'){clearInterval(FPW);return}
   try{const L=must(await sb.rpc('gate_fp_list',{p_device:id}))||[];if(!L.some(x=>x.status==='pending')){clearInterval(FPW);await refresh();toast('उँगली दर्ज करना ख़त्म। नीचे की सूची देखें।')}}catch(e){}},3000)}
+function gStatus(D){
+  const on=D.length>0,onl=D.some(d=>d.online);
+  const head=on?'<div class="gst ok"><span class="gdot" aria-hidden="true"></span><div><b>✅ गेट डिवाइस जुड़ा है</b><p class="sm">'+(onl?'अभी ऑनलाइन है। मेंबर की हाज़िरी गेट से अपने आप दर्ज होगी।':'अभी ऑफ़लाइन दिख रहा है। बिजली और WiFi जाँचें।')+'</p></div></div>'
+    :'<div class="gst off"><span class="gdot" aria-hidden="true"></span><div><b>⛔ गेट डिवाइस जुड़ा नहीं है</b><p class="sm">'+(S.gdreq?'आपका अनुरोध ShinePro360 को मिल गया है। हमारी टीम जल्दी संपर्क करेगी।':'आपके जिम में अभी गेट का डिब्बा नहीं लगा है। चाहें तो नीचे से अनुरोध भेजें। तब तक अटेंडेंस QR से काम चलेगा।')+'</p>'
+      +(S.gdreq?'<p><span class="pill warn">⏳ अनुरोध भेजा जा चुका है</span></p>':'<p class="row"><button class="btn gold sm" type="button" data-act="gdreq">📨 डिवाइस का अनुरोध भेजें</button></p>')+'</div></div>';
+  return '<section class="panel">'+head+'</section>';
+}
 function vGateDoor(){
   const D=S.gdev||[],M=S.gmem||[],E=S.gev||[];
   const np=ui.gpin?'<section class="panel cred" role="status"><h3>'+esc(ui.gpin.name)+' का नया गेट पिन</h3><p class="big mono">'+esc(ui.gpin.pin)+'</p><p class="sm">यह पिन सिर्फ़ अभी दिखेगा। मेंबर को बता दें। मेंबर चाहे तो अपने ऐप में बदल सकता है।</p><p class="row"><button class="btn alt sm" type="button" data-act="gpinx">छिपाएँ</button></p></section>':'';
@@ -3328,8 +3388,8 @@ function vGateDoor(){
     +'<div class="row"><button class="btn" type="submit">🔓 इसके लिए खोलें</button></div></form>':'';
   const ml=D.length&&M.length&&D.some(x=>x.has_keypad)?'<details class="spdet"><summary>मेंबर के गेट नंबर और पिन <span class="num">('+M.length+')</span></summary><ul class="feed">'+M.map(m=>'<li style="grid-template-columns:minmax(0,1fr)"><div class="row"><b>'+esc(m.name)+'</b><span class="pill mute">'+esc(m.gate_no)+'</span><span class="muted sm">'+(m.has_pin?'पिन बना है':'पिन नहीं बना')+'</span><button class="btn alt sm" type="button" data-act="gpinreset" data-id="'+m.member_id+'" data-n="'+esc(m.name)+'">नया पिन बनाएँ</button></div></li>').join('')+'</ul></details>':'';
   const el=E.length?'<ul class="feed gevl">'+E.slice(0,40).map(gEvLabel).join('')+'</ul>':'<p class="muted">अभी कोई एंट्री नहीं।</p>';
-  return '<h2 style="margin-bottom:6px">🚪 गेट QR स्कैनर (डिब्बे वाला)</h2><p class="muted sm" style="margin-bottom:12px">दरवाज़े पर लगा डिब्बा: मेंबर का QR या पिन जाँचकर गेट खोलता है।</p>'
-   +np+gSpan()
+  return '<h2 style="margin-bottom:6px">🛡️ गेट सिक्योरिटी और अटेंडेंस</h2><p class="muted sm" style="margin-bottom:12px">दरवाज़े पर लगा डिब्बा: मेंबर का QR, पिन या उँगली जाँचकर गेट खोलता है और हाज़िरी अपने आप दर्ज करता है।</p>'
+   +gStatus(D)+np+gSpan()
    +'<section class="panel"><h3>डिवाइस</h3>'+dl+'</section>'
    +(D.length?'<section class="panel">'+(D.some(x=>x.has_reader)?'<h3>अपना स्टाफ़ QR</h3><p class="muted sm">ओनर/स्टाफ़ के लिए। रीडर के सामने दिखाने पर गेट हमेशा खुलेगा।</p><p class="row"><button class="btn gold" type="button" data-act="gqopen">🚪 मेरा स्टाफ़ QR दिखाएँ</button></p>':'')
      +'<p class="row" style="margin-top:8px"><button class="btn alt" type="button" data-act="gscreen">📺 एंट्री स्क्रीन खोलें</button></p><p class="muted sm">पुराना फ़ोन/टैबलेट गेट के पास रखकर इसे खोल दें, तो हर एंट्री उस पर दिखेगी।</p></section>'
@@ -3353,8 +3413,9 @@ function vAdminGate(){
   const ul=used.length?'<ul class="feed">'+used.map(g=>'<li style="grid-template-columns:minmax(0,1fr)"><div class="row"><b>'+esc(g.gym)+'</b><span class="muted sm">'+esc(g.code)+' · '+esc(g.name)+'</span>'+st(g)+'<span class="muted sm">आज '+esc(g.today)+' एंट्री · पिन '+esc(g.setup_pin||'—')+'</span></div>'
     +'<form data-form="gcaps" class="frm one"><input type="hidden" name="id" value="'+g.id+'"><div class="row"><label class="chk"><input type="checkbox" name="rd"'+(g.has_reader?' checked':'')+'> QR रीडर</label><label class="chk"><input type="checkbox" name="kp"'+(g.has_keypad?' checked':'')+'> कीपैड</label><label class="chk"><input type="checkbox" name="fp"'+(g.has_fp?' checked':'')+'> फ़िंगरप्रिंट</label><label class="chk"><input type="checkbox" name="ol"'+(g.has_oled?' checked':'')+'> स्क्रीन</label><button class="btn alt sm" type="submit">सेव</button></div></form>'
     +'<div class="row" style="margin-top:6px"><button class="btn gold sm" type="button" data-act="gatest" data-id="'+g.id+'">🔓 टेस्ट</button><button class="btn alt sm" type="button" data-act="gakey" data-id="'+g.id+'">नई चाबी</button><button class="btn alt sm" type="button" data-act="gdpin" data-id="'+g.id+'" data-n="'+esc(g.name)+'">नया पिन</button><button class="btn alt sm" type="button" data-act="gaun" data-id="'+g.id+'">पूल में वापस</button><button class="btn alt sm" type="button" data-act="garm" data-id="'+g.id+'">हटाएँ</button></div></li>').join('')+'</ul>':'<p class="muted">अभी किसी जिम में गेट डिवाइस नहीं लगा है।</p>';
+  const rq=(S.agreq||[]).length?'<section class="panel"><h3>📨 डिवाइस के अनुरोध <span class="pill warn num">'+S.agreq.length+'</span></h3><ul class="feed">'+S.agreq.map(q=>'<li style="grid-template-columns:minmax(0,1fr)"><div class="row"><b>'+esc(q.gym)+'</b><span class="pill mute">'+esc(q.code)+'</span><span class="muted sm">'+esc(q.owner||'')+' · '+esc(q.phone||'')+'</span></div><p class="row"><a class="btn gold sm" target="_blank" rel="noopener" href="'+wa(q.phone||'','नमस्ते, आपने ShinePro360 से गेट डिवाइस माँगा था। हम संपर्क कर रहे हैं।')+'">WhatsApp</a><button class="btn alt sm" type="button" data-act="agreqdone" data-id="'+q.id+'">हो गया</button></p></li>').join('')+'</ul></section>':'';
   return '<h2 style="margin-bottom:6px">🚪 गेट डिवाइस</h2><p class="muted sm" style="margin-bottom:12px">डिवाइस सिर्फ़ एडमिन बनाता और जिम को देता है। ओनर नया डिवाइस नहीं जोड़ सकता।</p>'
-   +nw+gSpan()+'<section class="panel">'+guide+'</section>'
+   +rq+nw+gSpan()+'<section class="panel">'+guide+'</section>'
    +'<section class="panel"><h3>नया डिवाइस बनाएँ</h3><form data-form="gadd" class="frm one"><div><label for="gan">नाम / नंबर</label><input id="gan" name="name" maxlength="40" placeholder="GATE-001"></div><div class="row"><button class="btn" type="submit">➕ पूल में जोड़ें</button></div></form></section>'
    +'<section class="panel"><h3>खाली स्टॉक</h3>'+pl+'</section>'
    +'<section class="panel"><h3>जिम में लगे</h3>'+ul+'</section>';
@@ -3382,15 +3443,19 @@ async function gsOpen(){
   gsTick();
 }
 async function loadGate(N){
-  if(N.role==='member'){try{N.ginfo=must(await sb.rpc('gate_my_info'))}catch(e){N.ginfo=null}}
+  if(N.role==='member'){try{N.ginfo=must(await sb.rpc('gate_my_info'))}catch(e){N.ginfo=null}
+    try{N.myplan=must(await sb.rpc('my_week_plan'))}catch(e){N.myplan=null}}
+  if(N.role==='owner'){try{N.wplans={};(must(await sb.rpc('owner_week_plans'))||[]).forEach(x=>{N.wplans[x.member_id]=x.plan||[]})}catch(e){N.wplans={}}}
   if(N.role==='owner'&&ui.sub==='door'){
     await Promise.all([
+      (async()=>{try{N.gdreq=!!must(await sb.rpc('owner_gate_request_pending'))}catch(e){N.gdreq=false}})(),
       (async()=>{try{N.gdev=must(await sb.rpc('gate_device_list'))||[]}catch(e){N.gdev=[]}})(),
       (async()=>{try{N.gmem=must(await sb.rpc('gate_members'))||[]}catch(e){N.gmem=[]}})(),
       (async()=>{try{N.gev=must(await sb.rpc('gate_events_list',{p_limit:60}))||[]}catch(e){N.gev=[]}})()]);
     N.gfp={};await Promise.all((N.gdev||[]).filter(x=>x.has_fp).map(async d=>{try{N.gfp[d.id]=must(await sb.rpc('gate_fp_list',{p_device:d.id}))||[]}catch(e){N.gfp[d.id]=[]}}));
   }
-  if(N.role==='admin'){try{N.agate=must(await sb.rpc('admin_gate_overview'))||[]}catch(e){N.agate=[]}}
+  if(N.role==='admin'){try{N.agate=must(await sb.rpc('admin_gate_overview'))||[]}catch(e){N.agate=[]}
+    try{N.agreq=must(await sb.rpc('admin_gate_requests'))||[]}catch(e){N.agreq=[]}}
 }
 
 const ACT={
@@ -3404,6 +3469,8 @@ const ACT={
   gdpin:async b=>{if(!confirm('नया सिक्योरिटी पिन बनाएँ? पुराना पिन बेकार हो जाएगा।'))return;try{const p=must(await sb.rpc('gate_device_newpin',{p_id:b.dataset.id}));ui.gsp={name:b.dataset.n,pin:p};await refresh();window.scrollTo(0,0)}catch(e){toast(errH(e.message))}},gspx:()=>{ui.gsp=null;render()},
   gwcancel:async b=>{try{must(await sb.rpc('gate_device_wifi_cancel',{p_id:b.dataset.id}));await refresh();toast('रद्द हो गया')}catch(e){toast(errH(e.message))}},
   gnewx:()=>{ui.newGate=null;render()},gpinx:()=>{ui.gpin=null;render()},
+  gdreq:async()=>{if(!confirm('ShinePro360 को गेट डिवाइस लगाने का अनुरोध भेजें?'))return;must(await sb.rpc('owner_request_gate',{p_note:''}));S.gdreq=true;render();toast('अनुरोध भेज दिया')},
+  agreqdone:async b=>{must(await sb.rpc('admin_gate_request_done',{p_id:b.dataset.id}));await refresh();toast('हो गया')},
   gdopen:async b=>{if(b.dataset.on==='0'){toast('डिब्बा ऑफ़लाइन है। अंदर के एग्ज़िट बटन या चाबी से खोलें।');return}try{must(await sb.rpc('gate_open',{p_device:b.dataset.id}));toast('गेट खोलने का हुक्म भेज दिया')}catch(e){toast(errH(e.message))}},
   gatest:async b=>{try{must(await sb.rpc('admin_gate_test',{p_id:b.dataset.id}));toast('गेट खोलने का हुक्म भेज दिया। 2-3 सेकंड में खुलना चाहिए।')}catch(e){toast(errH(e.message))}},
   gaun:async b=>{if(!confirm('यह डिवाइस जिम से हटाकर पूल में वापस रखें?'))return;try{must(await sb.rpc('admin_gate_unassign',{p_id:b.dataset.id}));await refresh();toast('पूल में वापस आ गया')}catch(e){toast(errH(e.message))}},
@@ -3672,6 +3739,14 @@ const FORMS={
     const t=new Date();ui.cal={y:t.getFullYear(),m:t.getMonth()};await refresh();toast('फ़ीस आज से रिन्यू हो गई')},
   editm:async f=>{const m=S.members.find(x=>x.id===f.dataset.id),d=new FormData(f),name=String(d.get('name')).trim(),phone=String(d.get('phone')).trim();
     await fn({action:'update_member',member_id:m.id,name:name,phone:phone});await refresh();toast(phone!==m.phone?'बदल गया। अब नए नंबर से लॉगिन होगा, पिन वही रहेगा':'बदल गया')},
+  setstart:async f=>{const m=S.members.find(x=>x.id===f.dataset.id),v=String(new FormData(f).get('start')||'');
+    if(!m.msId)throw new Error('प्लान नहीं मिला');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){toast('तारीख़ सही डालें');return}
+    if(v>iso(addD(T0(),30))){toast('तारीख़ बहुत आगे की है');return}
+    if(!confirm(m.name+' की फ़ीस शुरू होने की तारीख़ '+fd(pd(v))+' करें?'))return;
+    must(await sb.from('memberships').update({start_date:v}).eq('id',m.msId).select());await refresh();toast('तारीख़ बदल गई')},
+  wplan:async f=>{const d=new FormData(f),a=[0,1,2,3,4,5,6].map(i=>String(d.get('d'+i)||'').trim());
+    must(await sb.rpc('owner_set_week_plan',{p_member:f.dataset.id,p_plan:a}));S.wplans=Object.assign({},S.wplans);S.wplans[f.dataset.id]=a;render();toast('प्लान सेव हो गया')},
   setfee:async f=>{const m=S.members.find(x=>x.id===f.dataset.id),tot=num(new FormData(f).get('total'));
     if(!m.msId)throw new Error('प्लान नहीं मिला');
     if(tot<m.paid){toast('कुल फ़ीस जमा हो चुकी रकम से कम नहीं हो सकती');return}
