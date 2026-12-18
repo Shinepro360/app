@@ -442,6 +442,65 @@ body:has(.mnav) .upd,body:has(.mnav) .toast{bottom:92px}
 @media (max-width:999px){.odash .sub{grid-template-columns:repeat(5,1fr)!important}.odash .sub [data-v=care],.odash .sub [data-v=door]{display:none}.mnav{grid-template-columns:repeat(5,1fr)}.mnav button{font-size:11px}}
 @media (min-width:1000px){.odash .sub [data-v=care],.odash .sub [data-v=door]{display:flex}}
 
+/* ===== v49 new look ===== */
+:root{--r:18px;--sh:0 8px 26px rgba(18,37,74,.12);--sh2:0 2px 10px rgba(18,37,74,.08);--vio:#6b2fa3;--vio-bg:#efe3fb}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--sh:0 10px 30px rgba(0,0,0,.5);--sh2:0 2px 12px rgba(0,0,0,.4);--vio:#d7b8f5;--vio-bg:#3a2a52}}
+:root[data-theme=dark]{--sh:0 10px 30px rgba(0,0,0,.5);--sh2:0 2px 12px rgba(0,0,0,.4);--vio:#d7b8f5;--vio-bg:#3a2a52}
+.panel,.entry,details.fold{border-radius:var(--r);box-shadow:var(--sh2)}
+.panel>h2:first-child{display:flex;align-items:center;gap:10px}
+.panel>h2:first-child::before{content:"";flex:none;width:5px;height:1.05em;border-radius:3px;background:var(--gold-btn)}
+.sech{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:19px}
+.sech::before{content:"";flex:none;width:5px;height:1.05em;border-radius:3px;background:var(--gold-btn)}
+.btn{border-radius:12px;transition:transform .1s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:linear-gradient(180deg,#f2c660,var(--gold-btn));box-shadow:0 3px 10px rgba(217,164,65,.35)}
+.strip>div{border-radius:16px;box-shadow:var(--sh2)}
+input,select,textarea{border-radius:10px}
+.tw{border-radius:14px}
+.abback{margin:0 0 10px}
+.abback .lnk,.backl .lnk{font-weight:700;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+/* boxes */
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 20px}
+@media (min-width:700px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1000px){.tgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{font:inherit;color:var(--fg);text-align:left;text-decoration:none;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;width:100%;min-height:118px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--sh2);cursor:pointer;transition:transform .12s,box-shadow .15s,border-color .15s;overflow:hidden}
+.tile::after{content:"";position:absolute;right:-26px;bottom:-26px;width:90px;height:90px;border-radius:50%;background:var(--tc,var(--gold-btn));opacity:.10;pointer-events:none}
+.tile:hover{transform:translateY(-2px);box-shadow:var(--sh);border-color:var(--tc,var(--gold-btn))}
+.tile:active{transform:scale(.98)}
+.tile:focus-visible{outline:3px solid var(--gold-btn);outline-offset:2px}
+.tile .ti{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:25px;line-height:1;background:var(--tcb,var(--surface-2));color:var(--tc,var(--fg));margin:0 0 4px;flex:none}
+.tile b{display:block;font-size:15px;line-height:1.25;color:var(--fg)}
+.tile small{display:block;color:var(--muted);font-size:12px;line-height:1.3}
+.tile .tb{position:absolute;top:10px;right:10px;min-width:24px;padding:0 8px;line-height:24px;border-radius:999px;background:var(--info-bg);color:var(--info);font-size:12px;font-weight:800;text-align:center}
+.tile .tb.hot{background:#d6361f;color:#fff}
+.t-gold{--tc:var(--gold-btn);--tcb:var(--warn-bg)}
+.t-ok{--tc:var(--ok);--tcb:var(--ok-bg)}
+.t-warn{--tc:var(--warn);--tcb:var(--warn-bg)}
+.t-info,.t-blue{--tc:var(--info);--tcb:var(--info-bg)}
+.t-vio{--tc:var(--vio);--tcb:var(--vio-bg)}
+.t-bad{--tc:var(--bad);--tcb:var(--bad-bg)}
+.t-wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:0;border:2px solid var(--gold-btn)}
+.t-wide .ti{margin:0}
+.t-wide .tt{flex:1}
+.tile.atab{display:flex;border-radius:var(--r);padding:14px;min-height:118px;border:1px solid var(--line);background:var(--surface);color:var(--fg);gap:4px;white-space:normal;align-items:flex-start;font-weight:400}
+.tile.morerow{min-height:118px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;border-radius:var(--r)}
+.morelist.tgrid{gap:12px;margin-top:0}
+/* collapsible boxes */
+details.fold>summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;font-weight:800;font-size:16px;min-height:48px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"›";margin-left:auto;font-size:26px;line-height:1;color:var(--muted);transition:transform .15s}
+details.fold[open]>summary::after{transform:rotate(90deg)}
+/* top bar and bottom bars */
+.top{backdrop-filter:blur(8px)}
+.sub,.mnav{border-radius:18px}
+@media (max-width:999px){.sub,.mnav{border-radius:18px 18px 0 0;box-shadow:0 -6px 22px rgba(0,0,0,.18)}}
+.sub button[aria-pressed=true],.mnav button[aria-pressed=true]{box-shadow:0 3px 10px rgba(0,0,0,.25)}
+/* login */
+.rc{border-radius:16px;box-shadow:var(--sh2);transition:transform .12s}
+.rc:hover{transform:translateY(-2px)}
+.lp,.panel.lp{border-radius:22px;box-shadow:var(--sh)}
+@media (prefers-reduced-motion:reduce){.tile,.btn,.rc{transition:none}.tile:hover,.rc:hover{transform:none}}
+
 @media print{.atabs,.ohead,.instbar,.strip,.pver,.sub,.mnav{display:none!important}}
 
 .gqov,.gsov{position:fixed;inset:0;z-index:90;background:rgba(10,20,40,.88);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}
@@ -1661,7 +1720,41 @@ const EXTRA={
 "लिंक भेज दिया": "Link sent",
 "लिंक भेजें": "Send link",
 "लॉगिन पेज खोलें": "Open the login page",
-"पिन या पासवर्ड": "PIN or password"
+"पिन या पासवर्ड": "PIN or password",
+"अटेंडेंस QR स्क्रीन": "Attendance QR screen",
+"आज का टारगेट": "Today's target",
+"एडमिन के विकल्प": "Admin options",
+"गेट डिब्बा": "Gate box",
+"गेट डिवाइस और स्टॉक": "Gate devices and stock",
+"जिम क्लीनिंग के ऑर्डर": "Gym cleaning orders",
+"जिम वेयर और सामान": "Gym wear and items",
+"डाइट इंक्वायरी": "Diet inquiries",
+"ड्राई फ्रूट्स और नैचुरल फ़ूड": "Dry fruits and natural food",
+"तुरंत काम": "Quick actions",
+"नए जिम का ID-पासवर्ड बनाएँ": "Create ID and password for a new gym",
+"नए मेंबर के लिए QR": "QR for new members",
+"न्यूट्रिशन और डाइट": "Nutrition and diet",
+"पिन, गेट खोलें, एंट्री सूची": "PIN, open gate, entry list",
+"फ़ीस रेट, QR का तरीका, बैकअप": "Fee rates, QR mode, backup",
+"भुगतान और कमाई का हिसाब": "Payments and earnings",
+"मेंबर की इंक्वायरी": "Member inquiries",
+"मेरा गेट QR": "My gate QR",
+"मेरे विकल्प": "My options",
+"रीडर के सामने दिखाएँ": "Show in front of the reader",
+"विकल्प": "Options",
+"वेबसाइट पर दिखने वाला काम": "Work shown on the website",
+"सबके लिए रजिस्ट्रेशन QR": "Registration QR for everyone",
+"सभी जिम की सूची और QR": "All gyms list and QR",
+"सभी विकल्प": "All options",
+"स्टोर के ऑर्डर और कूरियर": "Store orders and courier",
+"स्टोर वेंडर और उनका सामान": "Store vendors and their items",
+"हाज़िरी के लिए गेट पर QR खोलें": "Open the QR at the gate for attendance",
+"सभी मेंबर और फ़ीस देखें": "See all members and fees",
+"जुड़े जिम": "Joined gyms",
+"पेमेंट व कमाई": "Payments and earnings",
+"नया जिम": "New gym",
+"क्लीनिंग ऑर्डर": "Cleaning orders",
+"गेट डिवाइस": "Gate devices"
 };
 Object.assign(DICT,EXTRA);
 const DN={};Object.keys(DICT).forEach(k=>{DN[k.normalize('NFC')]=DICT[k]});
@@ -1831,7 +1924,7 @@ function vOwner(){
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v48';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v49';
 const DEV_TEST=false;
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -2266,6 +2359,14 @@ function resetPanel(){
   return '<section class="panel" style="margin-bottom:16px"><h2>पिन भूलने के अनुरोध</h2><p class="muted sm" style="margin-bottom:8px">इन मेंबर्स ने पिन भूलने का अनुरोध भेजा है। नया पिन बनाकर WhatsApp से भेज दें।</p><ul class="feed">'
    +q.map(x=>'<li style="grid-template-columns:minmax(0,1fr) auto"><span><b>'+esc(x.name)+'</b><br><span class="muted sm num">'+esc(x.phone)+'</span></span><button class="btn gold sm" type="button" data-act="resetpin" data-id="'+x.id+'">नया पिन बनाएँ</button></li>').join('')+'</ul></section>';
 }
+/* ---------- boxes (tiles): every option is one clear box ---------- */
+function tile(o){
+  const inner='<span class="ti" aria-hidden="true">'+o.ic+'</span><span class="tt"><b>'+o.t+'</b>'+(o.s?'<small>'+o.s+'</small>':'')+'</span>'+(o.n?'<span class="tb'+(o.hot?' hot':'')+'">'+o.n+'</span>':'');
+  const cls='tile '+(o.tone?'t-'+o.tone+' ':'')+(o.cls||'');
+  return o.href?'<a class="'+cls+'" href="'+o.href+'"'+(o.attr||'')+'>'+inner+'</a>'
+    :'<button type="button" class="'+cls+'" '+(o.attr||'')+'>'+inner+'</button>';
+}
+const tiles=(a,lab)=>'<div class="tgrid" role="group" aria-label="'+(lab||'विकल्प')+'">'+a.map(tile).join('')+'</div>';
 function fold(ic,title,n,html,open){
   return '<details class="panel fold"'+(open?' open':'')+'><summary><span aria-hidden="true">'+ic+'</span> '+title+' <span class="pill warn num">'+n+'</span></summary>'+html+'</details>';
 }
@@ -2287,8 +2388,9 @@ function backL(k){
 }
 function vMore(){
   const nd=(S.diets||[]).filter(d=>d.gym===gOwn().id&&d.status===DSTAT[0]).length;
-  const row=(ic,t,s,att)=>'<'+(att.href?'a href="'+att.href+'"':'button type="button" data-act="sub" data-v="'+att.v+'"')+' class="morerow"><span class="mi" aria-hidden="true">'+ic+'</span><span class="mt"><b>'+t+'</b><small>'+s+'</small></span><i class="fc" aria-hidden="true">›</i></'+(att.href?'a':'button')+'>';
-  return '<h2 style="margin-bottom:12px">ज़्यादा</h2><div class="morelist">'
+  const TN={trainers:'info',care:'ok',diet:'warn',profile:'vio',door:'info',backup:'gold'};
+  const row=(ic,t,s,att)=>'<'+(att.href?'a href="'+att.href+'"':'button type="button" data-act="sub" data-v="'+att.v+'"')+' class="morerow tile t-'+(att.href?'ok':TN[att.v]||'gold')+'"><span class="ti" aria-hidden="true">'+ic+'</span><span class="tt"><b>'+t+'</b><small>'+s+'</small></span></'+(att.href?'a':'button')+'>';
+  return '<h2 style="margin-bottom:12px">ज़्यादा</h2><div class="morelist tgrid">'
    +row('🏋️','ट्रेनर','ट्रेनर जोड़ें और मेंबर को असाइन करें',{v:'trainers'})
    +row('🧴','जिम क्लीनिंग प्रोडक्ट्स','सफ़ाई का सामान और सर्विस मँगवाएँ',{v:'care'})
    +row('🥗','डाइट इंक्वायरी','मेंबर की डाइट इंक्वायरी'+(nd?' ('+nd+' नई)':''),{v:'diet'})
@@ -2314,7 +2416,15 @@ function vTodayN(){
   d.innerHTML=vToday0();
   const keys=['bad','soon','churn'];
   d.querySelectorAll('.alert').forEach((a,i)=>{const lis=a.querySelectorAll('ul>li');if(lis.length>3){for(let j=3;j<lis.length;j++)lis[j].remove();const ul=a.querySelector('ul');const li=document.createElement('li');li.innerHTML='<button type="button" class="lnk" data-act="gofilt" data-v="'+(keys[i]||'all')+'">सभी '+lis.length+' देखें ›</button>';ul.appendChild(li)}});
-  return obHTML(g,ms)+d.innerHTML;
+  const nd=(S.diets||[]).filter(x=>x.gym===g.id&&x.status===DSTAT[0]).length,nj=(S.jreq||[]).length;
+  const quick=tiles([
+    {ic:'📱',t:'अटेंडेंस QR स्क्रीन',s:'हाज़िरी के लिए गेट पर QR खोलें',tone:'gold',href:'#gate',cls:'t-wide'},
+    {ic:'👥',t:'मेंबर और फ़ीस',s:'सभी मेंबर और फ़ीस देखें',tone:'ok',attr:'data-act="sub" data-v="members"',n:nj||''},
+    {ic:'🥗',t:'डाइट इंक्वायरी',s:'मेंबर की इंक्वायरी',tone:'warn',attr:'data-act="sub" data-v="diet"',n:nd||'',hot:true},
+    {ic:'🚪',t:'गेट डिब्बा',s:'पिन, गेट खोलें, एंट्री सूची',tone:'info',attr:'data-act="sub" data-v="door"'},
+    {ic:'🙋',t:'जॉइन QR',s:'नए मेंबर के लिए QR',tone:'vio',href:'#joinqr'},
+    {ic:'⚙️',t:'सेटिंग और बैकअप',s:'फ़ीस रेट, QR का तरीका, बैकअप',tone:'gold',attr:'data-act="sub" data-v="backup"'}],'तुरंत काम');
+  return '<h2 class="sech">तुरंत काम</h2>'+quick+obHTML(g,ms)+d.innerHTML;
 }
 function vToday(){return vTodayN()}
 
@@ -2781,7 +2891,11 @@ function vMember(){
   const nav='<nav class="mnav" aria-label="मेंबर मेन्यू">'+MTABS.map(t=>'<button type="button" data-act="mtab" data-v="'+t[0]+'" aria-pressed="'+(t[0]===tab)+'"><span aria-hidden="true">'+t[1]+'</span><b>'+t[2]+'</b></button>').join('')+'</nav>';
   const m0=head.slice(0,head.indexOf('<section class="entry'));
   let body;
-  if(tab==='home')body=head+gateCard()+gymCard()+home+acctPanel();
+  const hasDev=!!(S.ginfo&&S.ginfo.has_device&&S.ginfo.has_reader);
+  const mq=tiles([]
+    .concat(hasDev?[{ic:'🚪',t:'मेरा गेट QR',s:'रीडर के सामने दिखाएँ',tone:'info',attr:'data-act="gqopen"'}]:[])
+    .concat([{ic:'💪',t:'वर्कआउट',s:'आज का टारगेट',tone:'ok',attr:'data-act="mtab" data-v="work"'},{ic:'🥗',t:'डाइट',s:'न्यूट्रिशन और डाइट',tone:'warn',attr:'data-act="mtab" data-v="diet"'},{ic:'🛍️',t:'स्टोर',s:'जिम वेयर और सामान',tone:'vio',attr:'data-act="mtab" data-v="store"'}]),'मेरे विकल्प');
+  if(tab==='home')body=head+mq+gateCard()+gymCard()+home+acctPanel();
   else if(tab==='work')body=m0+'<div class="stack">'+(W||'<section class="panel"><p class="muted">अभी वर्कआउट नहीं मिला।</p></section>')+'</div>';
   else if(tab==='diet')body=m0+'<div class="stack">'+D+'<p class="row"><button class="btn alt" type="button" data-act="mtab" data-v="food">🥜 ड्राई फ्रूट्स व नैचुरल फ़ूड देखें</button></p></div>';
   else if(tab==='food')body=m0+vStore('member','food');
@@ -2890,9 +3004,13 @@ function vAdmin(){
   const nw=(S.sorders||[]).filter(o=>o.status==='new').length;
   const TB=[['home','🏠 होम',0],['gyms','🏋️ जुड़े जिम',S.gyms.length],['add','➕ नया जिम',0],['ven','🛍️ वेंडर',0],['ord','📦 ऑर्डर',nw],['food','🥜 ड्राई फ्रूट्स',0],['care','🧴 क्लीनिंग ऑर्डर',0],['work','✨ हमारा काम',0],['gate','🚪 गेट डिवाइस',0],['diet','🥗 डाइट इंक्वायरी',open],['earn','💰 पेमेंट व कमाई',0]];
   const bar='<div class="atabs" role="tablist">'+TB.map(t=>'<button type="button" role="tab" class="atab'+(ui.atab===t[0]?' on':'')+'" aria-selected="'+(ui.atab===t[0])+'" data-act="atab" data-v="'+t[0]+'">'+t[1]+(t[2]?' <span class="atb'+(t[0]==='ord'||t[0]==='diet'?' hot':'')+'">'+t[2]+'</span>':'')+'</button>').join('')+'</div>';
-  const pg={home:()=>reqPanel()+jvPanel()+rrPanel()+canPanel()+'<p class="muted sm" style="margin-top:14px">ऊपर के टैब से सेक्शन खोलें।</p>',gyms:()=>aq+'<div class="'+(ui.admQr?'noprint':'')+'">'+gymT+'</div>',add:()=>addG,ven:storeVendors,food:foodAdmin,ord:storeOrders,care:()=>carePanel()+cpPanel(),work:showAdminPanel,gate:vAdminGate,diet:()=>dietT,earn:()=>earn}[ui.atab]||(()=>'');
+  const pg={home:()=>reqPanel()+jvPanel()+rrPanel()+canPanel()+'',gyms:()=>aq+'<div class="'+(ui.admQr?'noprint':'')+'">'+gymT+'</div>',add:()=>addG,ven:storeVendors,food:foodAdmin,ord:storeOrders,care:()=>carePanel()+cpPanel(),work:showAdminPanel,gate:vAdminGate,diet:()=>dietT,earn:()=>earn}[ui.atab]||(()=>'');
   const hi=hd.indexOf('<div class="strip">');
-  return hd.slice(0,hi)+(ui.atab==='home'?hd.slice(hi):'')+bar+'<div class="atabbody">'+pg()+'</div>';
+  const ATS={gyms:['सभी जिम की सूची और QR','blue'],add:['नए जिम का ID-पासवर्ड बनाएँ','gold'],ven:['स्टोर वेंडर और उनका सामान','vio'],ord:['स्टोर के ऑर्डर और कूरियर','warn'],food:['ड्राई फ्रूट्स और नैचुरल फ़ूड','ok'],care:['जिम क्लीनिंग के ऑर्डर','info'],work:['वेबसाइट पर दिखने वाला काम','gold'],gate:['गेट डिवाइस और स्टॉक','info'],diet:['मेंबर की डाइट इंक्वायरी','ok'],earn:['भुगतान और कमाई का हिसाब','gold']};
+  const atiles='<div class="tgrid atiles" role="tablist" aria-label="एडमिन के विकल्प">'+TB.filter(t=>t[0]!=='home').map(t=>{const a=ATS[t[0]]||['',''],sp=t[1].indexOf(' ');
+    return tile({ic:t[1].slice(0,sp),t:t[1].slice(sp+1),s:a[0],tone:a[1],n:t[2]||'',hot:t[0]==='ord'||t[0]==='diet',cls:'atab',attr:'role="tab" aria-selected="false" data-act="atab" data-v="'+t[0]+'"'})}).join('')
+    +tile({ic:'🙋',t:'जॉइन QR',s:'सबके लिए रजिस्ट्रेशन QR',tone:'ok',href:'#joinqr'})+'</div>';
+  return hd.slice(0,hi)+(ui.atab==='home'?hd.slice(hi)+atiles:'<p class="abback"><button type="button" class="lnk" data-act="atab" data-v="home">‹ सभी विकल्प</button></p>'+bar)+'<div class="atabbody">'+pg()+'</div>';
 }
 
 /* ---------- data backup (CSV) ---------- */
