@@ -610,6 +610,7 @@ details.lvq>summary::-webkit-details-marker{display:none}
 .oherop h2{margin:0 0 4px}
 .ocl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .ocl li{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid rgba(128,128,128,.3);border-radius:10px;padding:8px 10px}
+.bookfr{width:100%;height:78vh;min-height:520px;border:1px solid rgba(128,128,128,.35);border-radius:12px;background:#fff;margin-top:8px}
 </style>
 </head>
 <body>
@@ -1773,6 +1774,7 @@ const EXTRA={
 "जॉइन QR": "Join QR",
 "जुड़ने के अनुरोध": "Join requests",
 "ऑफ़र ज़ोन": "Offer Zone",
+"बुक डीप क्लीनिंग सर्विस": "Book Deep Cleaning Service",
 "चक्का घुमाएँ, छूट जीतें": "Spin the wheel, win discounts",
 "मेरे ऑफ़र कोड": "My offer codes",
 "अभी ऑर्डर करें": "Order now",
@@ -2114,7 +2116,7 @@ var _tp=null;
 function vOwner(){
   const g=gOwn();_tp=null;
   const subs=[['today','होम'],['backup','सेटिंग']];
-  const body=({today:vTodayN,members:()=>backL()+vMembersP(),door:()=>backL()+vGateDoor(),care:()=>backL()+vCare(),offer:()=>backL()+vOffer(),food:()=>backL()+vStore("owner","food"),trainers:()=>backL()+vTrainers(),diet:()=>backL()+vOwnerDiet(),swear:()=>backL()+vStore("owner","wear"),sequip:()=>backL()+vStore("owner","equipment"),sint:()=>backL()+vStore("owner","interior"),sother:()=>backL()+vStore("owner","other"),profile:()=>backL()+vGymProfile(),backup:()=>backL("backup")+vBackup()}[ui.sub]||vToday)();
+  const body=({today:vTodayN,members:()=>backL()+vMembersP(),door:()=>backL()+vGateDoor(),care:()=>backL()+vCare(),offer:()=>backL()+vOffer(),book:()=>backL()+vBook(),food:()=>backL()+vStore("owner","food"),trainers:()=>backL()+vTrainers(),diet:()=>backL()+vOwnerDiet(),swear:()=>backL()+vStore("owner","wear"),sequip:()=>backL()+vStore("owner","equipment"),sint:()=>backL()+vStore("owner","interior"),sother:()=>backL()+vStore("owner","other"),profile:()=>backL()+vGymProfile(),backup:()=>backL("backup")+vBackup()}[ui.sub]||vToday)();
   const side=(_tp&&ui.sub==='today')?'<div class="sidefill">'+_tp.crowd+_tp.inside+'</div>':'';
   return '<div class="ohead"><div><p class="eyebrow">जिम ओनर पैनल</p><h1>'+esc(g.name)+'</h1><p class="muted">'+esc(g.address)+' · ID '+esc(g.code)+' · <span class="pill '+svc(g).c+'">'+svc(g).t+'</span></p></div></div>'
    +'<div class="odash"><div class="oside"><div class="sub" role="group" aria-label="पैनल के हिस्से">'+subs.map(s=>'<button type="button" data-act="sub" data-v="'+s[0]+'" aria-pressed="'+(ui.sub===s[0]||(s[0]==='today'&&ui.sub!=='backup'))+'">'+s[1]+'</button>').join('')+'</div>'+side+'</div>'
@@ -2123,7 +2125,7 @@ function vOwner(){
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v53';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v54';
 const DEV_TEST=false;
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -2631,6 +2633,7 @@ function vTodayN(){
     {ic:'📦',t:'अदर',s:'जिम का बाकी सामान',tone:'gold',attr:'data-act="sub" data-v="sother"'},
     {ic:'🥜',t:'ड्राई फ्रूट्स',s:'मखाना, घी, शहद, न्यूट्रिशन',tone:'warn',attr:'data-act="sub" data-v="food"'},
     ...(offOn()?[{ic:'🎡',t:'ऑफ़र ज़ोन',s:'चक्का घुमाएँ, छूट जीतें',tone:'gold',attr:'data-act="sub" data-v="offer"',n:(S.offer&&Number(S.offer.spins))||'',hot:true}]:[]),
+    {ic:'📅',t:'बुक डीप क्लीनिंग सर्विस',s:'जिम की डीप क्लीनिंग की बुकिंग',tone:'info',attr:'data-act="sub" data-v="book"'},
     {ic:'✨',t:'क्लीनिंग और सपोर्ट',s:'सफ़ाई का सामान, सर्विस और मदद',tone:'ok',attr:'data-act="sub" data-v="care"'},
     {ic:'🛡️🚪',t:'गेट सिक्योरिटी',s:(gdS===null?'जुड़ा है या नहीं, एंट्री सूची':(gdS.length?(gdS.some(x=>x.online)?'🟢 कनेक्टेड · ऑनलाइन':'🔴 कनेक्टेड · ऑफ़लाइन'):'⛔ नॉट कनेक्टेड')),tone:'info',attr:'data-act="sub" data-v="door"'},
     {ic:'🔗',t:'सोशल लिंक',s:'Instagram, Facebook वगैरह',tone:'gold',attr:'data-act="sub" data-v="profile"'}],'सारे सेक्शन');
@@ -2690,6 +2693,12 @@ function wheelSVG(W,deg,spinCls){
   });
   return '<svg viewBox="0 0 320 320" role="img" aria-label="ऑफ़र चक्का"><g id="wg" class="wgp" style="transform-origin:160px 160px;transform:rotate('+(deg||0)+'deg)">'+seg+'</g>'
     +'<circle cx="160" cy="160" r="150" fill="none" stroke="#fff" stroke-width="5"/><circle cx="160" cy="160" r="22" fill="#fff" stroke="#e03131" stroke-width="4"/><text x="160" y="165" text-anchor="middle" font-size="12" font-weight="800" fill="#e03131">SP</text></svg>';
+}
+const BOOKURL='https://shinepro360.github.io/Booking/';
+function vBook(){
+  return '<section class="panel"><h2>📅 बुक डीप क्लीनिंग सर्विस</h2><p class="muted sm">नीचे ही अपनी डीप क्लीनिंग की तारीख़ बुक करें। पेज न खुले या छोटा लगे तो बटन से नई विंडो में खोलें।</p>'
+   +'<p class="row"><a class="btn gold sm" href="'+BOOKURL+'" target="_blank" rel="noopener">नई विंडो में खोलें</a></p>'
+   +'<iframe class="bookfr" src="'+BOOKURL+'" title="ShinePro360 बुकिंग" loading="lazy"></iframe></section>';
 }
 function offOn(){return (S.wheel||[]).length>0||((S.offer&&S.offer.coupons)||[]).some(c=>!c.used&&!c.expired)}
 function vOffer(){
@@ -4068,7 +4077,7 @@ setInterval(async()=>{
   ui.pollN=(ui.pollN||0)+1;
   try{await loadAll(ui.pollN%20!==0)}catch(e){return}
   const sel=window.getSelection&&String(window.getSelection()||'');
-  if(sel||(r!=='gate'&&document.querySelector('.odash details[open],main details[open]'))||ui.newPin||ui.newGym||ui.newVen||ui.spinning||ui.cpDirty||ui.vDirty||ui.shipFor||ui.priv||(ui.imp&&(ui.imp.run||ui.imp.done.length)))return;
+  if(sel||(r!=='gate'&&document.querySelector('.odash details[open],main details[open]'))||ui.newPin||ui.newGym||ui.newVen||ui.spinning||ui.sub==='book'||ui.cpDirty||ui.vDirty||ui.shipFor||ui.priv||(ui.imp&&(ui.imp.run||ui.imp.done.length)))return;
   if(r==='gate'){const c=$('#gcount');if(c)c.textContent=insideOf(S.sess).length}else render();
 },15000);
 async function checkUpdate(){
