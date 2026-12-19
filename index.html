@@ -594,6 +594,22 @@ details.lvq>summary::-webkit-details-marker{display:none}
 
 .tdet .feed li{display:flex!important;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .tdet .feed .btn{width:auto;flex:0 0 auto}
+
+.wheelbox{display:flex;flex-direction:column;align-items:center;gap:12px;margin:8px 0 14px}
+.wheelwrap{position:relative;width:min(320px,86vw);aspect-ratio:1}
+.wheelwrap svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.wptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:26px solid #e03131;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));z-index:2}
+.wspin #wg,.wspin .wgp{animation:wrot 24s linear infinite;transform-origin:160px 160px}
+@keyframes wrot{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.wspin .wgp{animation:none}}
+.ores{border:2px dashed #f5b301;border-radius:14px;padding:14px;text-align:center;margin:10px 0}
+.ores .ocode{font-size:28px;letter-spacing:3px;font-weight:800;margin:6px 0}
+.cpn{border:1px dashed #f5b301;border-radius:12px;padding:10px 12px;margin:10px 0}
+.cpn .row{margin-top:6px}
+.oherop{border:2px solid #f5b301;border-radius:16px;padding:16px;margin-bottom:16px;text-align:center}
+.oherop h2{margin:0 0 4px}
+.ocl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ocl li{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid rgba(128,128,128,.3);border-radius:10px;padding:8px 10px}
 </style>
 </head>
 <body>
@@ -1756,6 +1772,10 @@ const EXTRA={
 "स्टोर वेंडर": "Store vendor",
 "जॉइन QR": "Join QR",
 "जुड़ने के अनुरोध": "Join requests",
+"ऑफ़र ज़ोन": "Offer Zone",
+"चक्का घुमाएँ, छूट जीतें": "Spin the wheel, win discounts",
+"मेरे ऑफ़र कोड": "My offer codes",
+"अभी ऑर्डर करें": "Order now",
 "क्लीनिंग और सपोर्ट": "Cleaning & Support",
 "सफ़ाई का सामान, सर्विस और मदद": "Cleaning supplies, service and help",
 "🟢 कनेक्टेड · ऑनलाइन": "🟢 Connected · online",
@@ -2094,7 +2114,7 @@ var _tp=null;
 function vOwner(){
   const g=gOwn();_tp=null;
   const subs=[['today','होम'],['backup','सेटिंग']];
-  const body=({today:vTodayN,members:()=>backL()+vMembersP(),door:()=>backL()+vGateDoor(),care:()=>backL()+vCare(),food:()=>backL()+vStore("owner","food"),trainers:()=>backL()+vTrainers(),diet:()=>backL()+vOwnerDiet(),swear:()=>backL()+vStore("owner","wear"),sequip:()=>backL()+vStore("owner","equipment"),sint:()=>backL()+vStore("owner","interior"),sother:()=>backL()+vStore("owner","other"),profile:()=>backL()+vGymProfile(),backup:()=>backL("backup")+vBackup()}[ui.sub]||vToday)();
+  const body=({today:vTodayN,members:()=>backL()+vMembersP(),door:()=>backL()+vGateDoor(),care:()=>backL()+vCare(),offer:()=>backL()+vOffer(),food:()=>backL()+vStore("owner","food"),trainers:()=>backL()+vTrainers(),diet:()=>backL()+vOwnerDiet(),swear:()=>backL()+vStore("owner","wear"),sequip:()=>backL()+vStore("owner","equipment"),sint:()=>backL()+vStore("owner","interior"),sother:()=>backL()+vStore("owner","other"),profile:()=>backL()+vGymProfile(),backup:()=>backL("backup")+vBackup()}[ui.sub]||vToday)();
   const side=(_tp&&ui.sub==='today')?'<div class="sidefill">'+_tp.crowd+_tp.inside+'</div>':'';
   return '<div class="ohead"><div><p class="eyebrow">जिम ओनर पैनल</p><h1>'+esc(g.name)+'</h1><p class="muted">'+esc(g.address)+' · ID '+esc(g.code)+' · <span class="pill '+svc(g).c+'">'+svc(g).t+'</span></p></div></div>'
    +'<div class="odash"><div class="oside"><div class="sub" role="group" aria-label="पैनल के हिस्से">'+subs.map(s=>'<button type="button" data-act="sub" data-v="'+s[0]+'" aria-pressed="'+(ui.sub===s[0]||(s[0]==='today'&&ui.sub!=='backup'))+'">'+s[1]+'</button>').join('')+'</div>'+side+'</div>'
@@ -2103,7 +2123,7 @@ function vOwner(){
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v51';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v52';
 const DEV_TEST=false;
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -2169,6 +2189,7 @@ async function loadAll(light){
     const par=[];
     par.push((async()=>{try{N.acare=(must(await sb.rpc('admin_care_list'))||[])}catch(e){N.acare=[]}})());
     par.push((async()=>{try{N.vendors=must(await sb.rpc('admin_vendors_list'))||[]}catch(e){N.vendors=[]}})());
+    par.push((async()=>{try{N.oprz=must(await sb.rpc('admin_offer_prizes'))||{prizes:[],recent:[]}}catch(e){N.oprz={prizes:[],recent:[]}}})());
     par.push((async()=>{try{N.gpay=must(await sb.rpc('admin_payments_list'))||[]}catch(e){N.gpay=[]}})());
     par.push(loadGate(N));
   par.push((async()=>{try{N.showcase=must(await sb.rpc('showcase_list'))||[]}catch(e){N.showcase=[]}})());
@@ -2198,6 +2219,8 @@ async function loadAll(light){
   par.push((async()=>{try{N.myemail=must(await sb.rpc('my_email'))||''}catch(e){N.myemail=''}})());
   par.push((async()=>{try{N.mypay=must(await sb.rpc('my_gym_payments'))||[]}catch(e){N.mypay=[]}})());
   if(N.role==='owner')par.push((async()=>{try{N.care=must(await sb.rpc('owner_care_list'))||[]}catch(e){N.care=[]}})());
+  if(N.role==='owner')par.push((async()=>{try{N.wheel=must(await sb.rpc('offer_wheel'))||[]}catch(e){N.wheel=[]}})());
+  if(N.role==='owner')par.push((async()=>{try{N.offer=must(await sb.rpc('owner_offer_state'))||{spins:0,coupons:[]}}catch(e){N.offer={spins:0,coupons:[]}}})());
   if(N.role==='owner'||N.role==='member')par.push(loadGate(N));
   if(N.role==='owner'||N.role==='member')par.push((async()=>{try{const r=must(await sb.rpc('gym_profile_get'));N.gprof=(r&&r[0])||{photos:[],links:[],about:''}}catch(e){N.gprof={photos:[],links:[],about:''}}})());
   par.push((async()=>{try{N.showcase=must(await sb.rpc('showcase_list'))||[]}catch(e){N.showcase=[]}})());
@@ -2607,6 +2630,7 @@ function vTodayN(){
     {ic:'🏢',t:'जिम इंटीरियर',s:'फ़्लोरिंग, मिरर, डिज़ाइन',tone:'ok',attr:'data-act="sub" data-v="sint"'},
     {ic:'📦',t:'अदर',s:'जिम का बाकी सामान',tone:'gold',attr:'data-act="sub" data-v="sother"'},
     {ic:'🥜',t:'ड्राई फ्रूट्स',s:'मखाना, घी, शहद, न्यूट्रिशन',tone:'warn',attr:'data-act="sub" data-v="food"'},
+    {ic:'🎡',t:'ऑफ़र ज़ोन',s:'चक्का घुमाएँ, छूट जीतें',tone:'gold',attr:'data-act="sub" data-v="offer"',n:(S.offer&&Number(S.offer.spins))||'',hot:true},
     {ic:'✨',t:'क्लीनिंग और सपोर्ट',s:'सफ़ाई का सामान, सर्विस और मदद',tone:'ok',attr:'data-act="sub" data-v="care"'},
     {ic:'🛡️🚪',t:'गेट सिक्योरिटी',s:(gdS===null?'जुड़ा है या नहीं, एंट्री सूची':(gdS.length?(gdS.some(x=>x.online)?'🟢 कनेक्टेड · ऑनलाइन':'🔴 कनेक्टेड · ऑफ़लाइन'):'⛔ नॉट कनेक्टेड')),tone:'info',attr:'data-act="sub" data-v="door"'},
     {ic:'🔗',t:'सोशल लिंक',s:'Instagram, Facebook वगैरह',tone:'gold',attr:'data-act="sub" data-v="profile"'}],'सारे सेक्शन');
@@ -2651,6 +2675,82 @@ function linesHTML(L){
 }
 function cartLines(){const c=ui.cart||{};return Object.keys(c).filter(k=>c[k]>0).map(k=>({pid:k,qty:c[k]}))}
 function pThumb(p,cls){return p.photo?'<img class="'+cls+'" src="'+p.photo+'" alt="'+esc(p.name)+'" loading="lazy">':'<span class="'+cls+' ph" aria-hidden="true">'+(CICON[p.cat]||'✨')+'</span>'}
+
+/* ---------- ShinePro360 ऑफ़र ज़ोन (स्पिन चक्का) ---------- */
+const WCOL=['#f5b301','#e8590c','#2f9e44','#1971c2','#9c36b5','#e03131','#0ca678','#f08c00'];
+const owait=ms=>new Promise(x=>setTimeout(x,ms));
+function wlab(p){const l=String(p.label||'');if(l.length<=14)return l;return p.kind==='freevac'?'फ़्री वैक्यूम':p.kind==='extra'?'+'+p.pct+'% एक्स्ट्रा':p.pct+'% छूट'}
+function wheelSVG(W,deg,spinCls){
+  const n=W.length;if(!n)return '';const R=150,cx=160,cy=160,st=360/n;let seg='';
+  W.forEach((p,i)=>{
+    const a0=(i*st-90)*Math.PI/180,a1=((i+1)*st-90)*Math.PI/180,mid=i*st+st/2;
+    const x0=(cx+R*Math.cos(a0)).toFixed(1),y0=(cy+R*Math.sin(a0)).toFixed(1),x1=(cx+R*Math.cos(a1)).toFixed(1),y1=(cy+R*Math.sin(a1)).toFixed(1);
+    seg+='<path d="M'+cx+','+cy+' L'+x0+','+y0+' A'+R+','+R+' 0 '+(st>180?1:0)+' 1 '+x1+','+y1+' Z" fill="'+WCOL[i%WCOL.length]+'" stroke="#fff" stroke-width="2"/>'
+      +'<text transform="rotate('+(mid-90)+' '+cx+' '+cy+')" x="'+(cx+R-20)+'" y="'+(cy+5)+'" text-anchor="end" font-size="'+(n>6||wlab(p).length>9?12:14)+'" font-weight="700" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width=".6" paint-order="stroke">'+esc(wlab(p))+'</text>';
+  });
+  return '<svg viewBox="0 0 320 320" role="img" aria-label="ऑफ़र चक्का"><g id="wg" class="wgp" style="transform-origin:160px 160px;transform:rotate('+(deg||0)+'deg)">'+seg+'</g>'
+    +'<circle cx="160" cy="160" r="150" fill="none" stroke="#fff" stroke-width="5"/><circle cx="160" cy="160" r="22" fill="#fff" stroke="#e03131" stroke-width="4"/><text x="160" y="165" text-anchor="middle" font-size="12" font-weight="800" fill="#e03131">SP</text></svg>';
+}
+function ensureOffer(){}
+function vOffer(){
+  const W=S.wheel||[],st=S.offer||{spins:0,coupons:[]},res=ui.ores,sp=Number(st.spins)||0;
+  const cps=st.coupons||[];
+  let h='<section class="panel"><h2>🎡 ShinePro360 ऑफ़र ज़ोन</h2><p class="muted sm">जिम क्लीनिंग प्रोडक्ट और सर्विस पर छूट जीतें। हर क्लीनिंग ऑर्डर पूरा होने पर 1 स्पिन मिलता है। जो मिलेगा वह 7 दिन तक चलेगा।</p>';
+  if(!W.length)h+='<p class="muted" style="margin-top:12px">अभी कोई ऑफ़र चालू नहीं है। जल्दी वापस आएँ।</p>';
+  else h+='<div class="wheelbox"><div class="wheelwrap"><span class="wptr" aria-hidden="true"></span>'+wheelSVG(W,ui.spinDeg||0)+'</div>'
+    +'<button class="btn gold" type="button" data-act="ospin"'+(sp<1||ui.spinning?' disabled':'')+'>'+(ui.spinning?'घूम रहा है…':sp>0?'🎡 चक्का घुमाएँ ('+sp+' स्पिन बाकी)':'अभी स्पिन नहीं बचा')+'</button>'
+    +(sp<1&&!ui.spinning?'<button class="btn alt sm" type="button" data-act="sub" data-v="care">क्लीनिंग ऑर्डर करें, स्पिन पाएँ</button>':'')+'</div>';
+  if(res&&!ui.spinning)h+='<div class="ores" role="status"><div>🎉 बधाई! आपको मिला</div><b style="font-size:20px">'+esc(res.label)+'</b><div class="ocode num">'+esc(res.code)+'</div><p class="sm muted">7 दिन में इस्तेमाल करें, सिर्फ़ क्लीनिंग प्रोडक्ट और सर्विस ऑर्डर पर।</p>'
+    +'<p class="row" style="justify-content:center"><button class="btn gold" type="button" data-act="ouse" data-code="'+esc(res.code)+'">अभी ऑर्डर करें</button><button class="btn alt" type="button" data-act="copy" data-t="'+esc(res.code)+'">कोड कॉपी</button></p></div>';
+  h+='</section>';
+  h+='<section class="panel" style="margin-top:16px"><h2>मेरे ऑफ़र कोड</h2>'+(cps.length?'<ul class="ocl">'+cps.map(c=>{const ok=!c.used&&!c.expired;
+    return '<li><span><b class="num">'+esc(c.code)+'</b> · '+esc(c.label)+'<br><span class="muted sm">'+(c.used?'इस्तेमाल हो चुका':c.expired?'समय पूरा':'चलेगा: '+fd(new Date(c.expires))+' तक')+'</span></span>'
+      +(ok?'<button class="btn gold sm" type="button" data-act="ouse" data-code="'+esc(c.code)+'">इस्तेमाल करें</button>':'<span class="pill">'+(c.used?'इस्तेमाल':'खत्म')+'</span>')+'</li>'}).join('')+'</ul>':'<p class="muted sm">अभी कोई कोड नहीं है।</p>')+'</section>';
+  return h;
+}
+function offerHero(){
+  const W=ui.pubWheel||[];
+  return '<section class="oherop" aria-label="ऑफ़र ज़ोन"><h2>🎡 ShinePro360 ऑफ़र ज़ोन</h2><p class="muted sm">जिम क्लीनिंग प्रोडक्ट और सर्विस पर छूट या फ़्री वैक्यूम सर्विस जीतें</p>'
+    +(W.length?'<div class="wheelbox wspin"><div class="wheelwrap"><span class="wptr" aria-hidden="true"></span>'+wheelSVG(W,0)+'</div></div>':'')
+    +'<button class="btn gold" type="button" data-act="offergo">🎡 चक्का घुमाने के लिए लॉगिन करें</button>'
+    +'<p class="sm muted" style="margin-top:8px">जिम ओनर हैं और खाता नहीं है? नीचे "नया खाता बनाएँ" दबाएँ। पहली बार आने पर 1 स्पिन मिलता है।</p></section>';
+}
+function couponBox(total){
+  const cp=ui.coupon,vc=((S.offer&&S.offer.coupons)||[]).filter(c=>!c.used&&!c.expired);
+  if(cp){
+    const dis=cp.kind==='freevac'?0:Math.round(total*cp.pct/100);
+    return '<div class="cpn"><b>🎟️ कोड <span class="num">'+esc(cp.code)+'</span> लगा है</b> · '+esc(cp.label)
+      +(cp.kind==='freevac'?'<p class="sm">फ़्री वैक्यूम सर्विस आपके ऑर्डर में जुड़ जाएगी।</p>':(total?'<p class="sm" style="text-align:right">छूट ('+cp.pct+'%): <b class="num">−'+inr(dis)+'</b></p><p class="sm" style="text-align:right"><b>भुगतान (अंदाज़न): <span class="num">'+inr(total-dis)+'</span></b></p>':'<p class="sm muted">प्रोडक्ट चुनते ही छूट दिखेगी।</p>'))
+      +'<button type="button" class="lnk sm" data-act="cprm">कोड हटाएँ</button></div>';
+  }
+  if(vc.length)return '<div class="cpn"><b>🎟️ आपके ऑफ़र कोड</b><div class="row">'+vc.map(c=>'<button type="button" class="btn alt sm" data-act="cpick" data-code="'+esc(c.code)+'">'+esc(c.code)+' · '+esc(c.label)+'</button>').join('')+'</div></div>';
+  return '<p class="sm muted" style="margin-top:8px"><button type="button" class="lnk" data-act="sub" data-v="offer">🎡 ऑफ़र ज़ोन में चक्का घुमाएँ</button></p>';
+}
+function offerAdmin(){
+  const O=S.oprz||{prizes:[],recent:[]},P=O.prizes||[],on=P.filter(p=>p.active&&p.weight>0),tot=on.reduce((a,p)=>a+Number(p.weight),0);
+  const ed=ui.oEdit?P.find(p=>p.id===ui.oEdit):null,v=ed||{label:'',kind:'pct',pct:10,weight:10,active:true};
+  const link=appUrl()+'?offer=1';
+  const KL={pct:'% छूट',extra:'एक्स्ट्रा छूट',freevac:'फ़्री सर्विस'};
+  let h='<section class="panel"><h2>🔗 पब्लिक लिंक (इंस्टा / फेसबुक)</h2><p class="muted sm">यह लिंक पोस्ट, रील, बायो या ऐड में लगाएँ। क्लिक करने पर चक्का वाला पेज खुलेगा, और घुमाने के लिए लॉगिन/रजिस्टर होगा।</p>'
+   +'<p class="num" style="word-break:break-all"><b>'+esc(link)+'</b></p><p class="row"><button class="btn gold sm" type="button" data-act="copy" data-t="'+esc(link)+'">लिंक कॉपी</button>'
+   +'<a class="btn alt sm" target="_blank" rel="noopener" href="'+wa('','🎡 ShinePro360 ऑफ़र ज़ोन: चक्का घुमाइए और जिम क्लीनिंग पर 20% तक छूट या फ़्री वैक्यूम सर्विस जीतिए! '+link)+'">WhatsApp पर भेजें</a></p></section>';
+  h+='<section class="panel" style="margin-top:16px"><h2>🎡 चक्के के ऑफ़र</h2><p class="muted sm">जिसका वज़न ज़्यादा, वह उतनी ज़्यादा बार आएगा। नतीजा हर बार सर्वर पर रैंडम तय होता है, इसलिए सबको एक जैसा नहीं मिलता। फ़्री सर्विस का वज़न कम रखें, क्योंकि उसका खर्च आपको उठाना पड़ेगा।</p>'
+   +(on.length<3?'<p class="err" role="alert">कम से कम 3 ऑफ़र चालू रखें, नहीं तो चक्का अच्छा नहीं दिखेगा।</p>':'')
+   +'<div class="tw"><table><thead><tr><th>ऑफ़र</th><th>तरह</th><th>वज़न</th><th>चांस</th><th></th></tr></thead><tbody>'
+   +(P.length?P.map(p=>'<tr'+(p.active?'':' style="opacity:.55"')+'><td><b>'+esc(p.label)+'</b></td><td>'+KL[p.kind]+(p.kind!=='freevac'?' ('+p.pct+'%)':'')+'</td><td class="num">'+p.weight+'</td><td class="num">'+(p.active&&p.weight>0&&tot?(100*p.weight/tot).toFixed(1)+'%':'बंद')+'</td>'
+     +'<td><div class="row"><button class="btn '+(p.active?'alt':'gold')+' sm" type="button" data-act="otog" data-id="'+p.id+'">'+(p.active?'बंद करें':'चालू करें')+'</button><button class="btn alt sm" type="button" data-act="oedit" data-id="'+p.id+'">बदलें</button><button class="btn alt sm" type="button" data-act="odel" data-id="'+p.id+'">हटाएँ</button></div></td></tr>').join(''):'<tr><td colspan="5" class="muted">अभी कोई ऑफ़र नहीं</td></tr>')
+   +'</tbody></table></div></section>';
+  h+='<section class="panel" style="margin-top:16px"><h2>'+(ed?'ऑफ़र बदलें':'नया ऑफ़र जोड़ें')+'</h2><form data-form="oprzsave" class="frm">'
+   +'<div><label for="op1">चक्के पर नाम</label><input id="op1" name="label" maxlength="60" value="'+esc(v.label)+'" required placeholder="जैसे: 15% छूट"></div>'
+   +'<div><label for="op2">तरह</label><select id="op2" name="kind">'+opt('pct','% छूट',v.kind==='pct')+opt('extra','अगली सर्विस पर एक्स्ट्रा छूट',v.kind==='extra')+opt('freevac','फ़्री वैक्यूम / फ़्री सर्विस',v.kind==='freevac')+'</select></div>'
+   +'<div><label for="op3">छूट कितने % (फ़्री सर्विस में 0)</label><input id="op3" name="pct" type="number" min="0" max="90" value="'+esc(v.pct)+'" required></div>'
+   +'<div><label for="op4">वज़न (1 से 1000)</label><input id="op4" name="weight" type="number" min="0" max="1000" value="'+esc(v.weight)+'" required></div>'
+   +'<div class="full"><label><input type="checkbox" name="active"'+(v.active?' checked':'')+'> चक्के पर चालू रखें</label></div>'
+   +'<div class="full row"><button class="btn gold" type="submit">'+(ed?'बदलाव सेव करें':'ऑफ़र जोड़ें')+'</button>'+(ed?'<button class="btn alt" type="button" data-act="ocancel">रद्द करें</button>':'')+'</div></form></section>';
+  const rc=O.recent||[];
+  h+='<section class="panel" style="margin-top:16px"><h2>हाल में जीते कोड</h2>'+(rc.length?'<ul class="ocl">'+rc.map(c=>'<li><span><b class="num">'+esc(c.code)+'</b> · '+esc(c.label)+'<br><span class="muted sm">'+esc(c.gym)+' · '+fd(new Date(c.at))+'</span></span><span class="pill '+(c.used?'ok':'')+'">'+(c.used?'इस्तेमाल हुआ':'बाकी')+'</span></li>').join('')+'</ul>':'<p class="muted sm">अभी किसी ने नहीं जीता।</p>')+'</section>';
+  return h;
+}
 function vCare(){return showcasePanel()+vCare0()}
 function vCare0(){
   ensureCP();
@@ -2672,7 +2772,7 @@ function vCare0(){
   return '<section class="panel carebox"><h2>✨ जिम क्लीनिंग प्रोडक्ट्स और सर्विस</h2><p class="muted sm" style="margin-bottom:12px">ShinePro360 से जिम की सफ़ाई का सामान और सर्विस मँगवाएँ। जो चाहिए उस पर टैप करें, प्रोडक्ट और मात्रा चुनें, फिर नीचे से भेजें। हम आपको कॉल करेंगे।</p>'
    +'<div class="carg">'+cards+'</div>'
    +'<form data-form="careorder" class="frm" style="margin-top:14px"><div class="full"><p class="sm"><b>चुने हुए: <span class="num">'+n+'</span></b></p>'
-   +(lines.length?'<ul class="cl">'+lines.map(l=>{const p=P.find(x=>x.id===l.pid);return p?'<li><span>'+esc(p.name)+' <span class="muted sm">('+sizeHTML(p.qty,p.unit)+')</span> × <b class="num">'+l.qty+'</b></span><b class="num">'+inr(Number(p.price)*l.qty)+'</b></li>':''}).join('')+'</ul><p class="sm" style="text-align:right"><b>कुल (अंदाज़न): <span class="num">'+inr(total)+'</span></b></p>':'')+'</div>'
+   +(lines.length?'<ul class="cl">'+lines.map(l=>{const p=P.find(x=>x.id===l.pid);return p?'<li><span>'+esc(p.name)+' <span class="muted sm">('+sizeHTML(p.qty,p.unit)+')</span> × <b class="num">'+l.qty+'</b></span><b class="num">'+inr(Number(p.price)*l.qty)+'</b></li>':''}).join('')+'</ul><p class="sm" style="text-align:right"><b>कुल (अंदाज़न): <span class="num">'+inr(total)+'</span></b></p>':'')+couponBox(total)+'</div>'
    +'<div><label for="co1">कब चाहिए (अगर ज़रूरी हो)</label><input id="co1" name="date" type="date" min="'+iso(T0())+'"></div>'
    +'<div><label for="co2">आपका मोबाइल नंबर</label><input id="co2" name="phone" inputmode="numeric" maxlength="10" value="'+esc(g.phone||'')+'" required></div>'
    +'<div class="full"><label for="co3">कोई बात (ऑप्शनल)</label><textarea id="co3" name="note" rows="2" maxlength="300" placeholder="जैसे: कितनी मात्रा, कौन सा दिन ठीक रहेगा"></textarea></div>'
@@ -2849,7 +2949,7 @@ function vLogin0(){
     hint='जिम ID और पासवर्ड डालें।';
   }
   const sg=ui.scanGym?'<div class="hintbox scanjoin" role="status"><span aria-hidden="true">👋</span><div><b>जिम का QR स्कैन किया?</b><p class="sm">अगर आप इस जिम के मेंबर नहीं हैं, तो यहीं से जुड़ने का अनुरोध भेजें। ओनर मंज़ूर करेगा।</p><p class="row"><button type="button" class="btn gold sm" data-act="joinhere">🙋 जुड़ने का अनुरोध भेजें</button></p></div></div>':'';
-  return '<div class="lgrid"><div class="lc lc1">'+sg+'<div class="panel lp" style="max-width:460px">'+'<div class="roles" role="group" aria-label="लॉगिन का प्रकार">'+tabs.map(t=>'<button type="button" class="rc rc-'+t[0]+'" data-act="lmode" data-v="'+t[0]+'" aria-pressed="'+(m===t[0])+'"><span class="ri">'+ROLEIC[t[0]]+'</span><span class="rt">'+t[1]+'</span><small class="rs">'+t[2]+'</small></button>').join('')+'</div>'
+  return '<div class="lgrid"><div class="lc lc1">'+(ui.offerPub?offerHero():'')+sg+'<div class="panel lp" style="max-width:460px">'+'<div class="roles" role="group" aria-label="लॉगिन का प्रकार">'+tabs.map(t=>'<button type="button" class="rc rc-'+t[0]+'" data-act="lmode" data-v="'+t[0]+'" aria-pressed="'+(m===t[0])+'"><span class="ri">'+ROLEIC[t[0]]+'</span><span class="rt">'+t[1]+'</span><small class="rs">'+t[2]+'</small></button>').join('')+'</div>'
    +'<h1 class="lh">लॉगिन करें</h1>'
    +'<p class="lhint">'+hint+'</p>'
    +'<form data-form="login-'+m+'" class="frm">'+f+(ui.err?'<p class="err full" role="alert">'+esc(ui.err)+'</p>':'')+'<div class="full"><button class="btn" type="submit">लॉगिन</button></div></form>'+forgotHTML(m)+'<div class="orline"><span>या</span></div><button class="btn alt wide" type="button" data-act="jopen">पहली बार? नया खाता बनाएँ</button></div>'
@@ -3195,11 +3295,11 @@ function vAdmin(){
   if(!ui.atab)ui.atab='home';
   const aq=ui.admQr?'<section class="panel noprint" style="margin-bottom:16px"><h2>QR स्टैंडी: '+esc(ui.admQr.name)+'</h2><p class="muted sm">नीचे वाला QR प्रिंट करके जिम ओनर को स्टैंडी या पोस्टर के लिए दे सकते हैं। यह छपा QR है, इसलिए ओनर को अपने ऐप में जिम की लोकेशन सेट करनी होगी।</p><p class="row" style="margin-top:10px"><button class="btn" type="button" data-act="print">🖨️ QR प्रिंट करें</button><button class="btn alt" type="button" data-act="admqrx">छिपाएँ</button></p></section><div class="printarea"><div class="pwrap"><p class="eyebrow">ShinePro360</p><h1>'+esc(ui.admQr.name)+'</h1><p class="pbig">स्कैन करके एंट्री करें</p><div class="qrbox" id="aqr" data-t=""></div><p class="sm muted" style="margin-top:8px">दोबारा स्कैन करने पर बाहर निकलना दर्ज होता है। फ़ोन की लोकेशन चालू रखें।</p></div></div>':'';
   const nw=(S.sorders||[]).filter(o=>o.status==='new').length;
-  const TB=[['home','🏠 होम',0],['gyms','🏋️ जुड़े जिम',S.gyms.length],['add','➕ नया जिम',0],['ven','🛍️ वेंडर',0],['ord','📦 ऑर्डर',nw],['food','🥜 ड्राई फ्रूट्स',0],['care','✨ क्लीनिंग ऑर्डर',0],['work','✨ हमारा काम',0],['gate','🚪 गेट डिवाइस',0],['diet','🥗 डाइट इंक्वायरी',open],['earn','💰 पेमेंट व कमाई',0]];
+  const TB=[['home','🏠 होम',0],['gyms','🏋️ जुड़े जिम',S.gyms.length],['add','➕ नया जिम',0],['ven','🛍️ वेंडर',0],['ord','📦 ऑर्डर',nw],['food','🥜 ड्राई फ्रूट्स',0],['care','✨ क्लीनिंग ऑर्डर',0],['offer','🎡 ऑफ़र ज़ोन',0],['work','✨ हमारा काम',0],['gate','🚪 गेट डिवाइस',0],['diet','🥗 डाइट इंक्वायरी',open],['earn','💰 पेमेंट व कमाई',0]];
   const bar='<div class="atabs" role="tablist">'+TB.map(t=>'<button type="button" role="tab" class="atab'+(ui.atab===t[0]?' on':'')+'" aria-selected="'+(ui.atab===t[0])+'" data-act="atab" data-v="'+t[0]+'">'+t[1]+(t[2]?' <span class="atb'+(t[0]==='ord'||t[0]==='diet'?' hot':'')+'">'+t[2]+'</span>':'')+'</button>').join('')+'</div>';
-  const pg={home:()=>reqPanel()+jvPanel()+rrPanel()+canPanel()+'',gyms:()=>aq+'<div class="'+(ui.admQr?'noprint':'')+'">'+gymT+'</div>',add:()=>addG,ven:storeVendors,food:foodAdmin,ord:storeOrders,care:()=>carePanel()+cpPanel(),work:showAdminPanel,gate:vAdminGate,diet:()=>dietT,earn:()=>earn}[ui.atab]||(()=>'');
+  const pg={home:()=>reqPanel()+jvPanel()+rrPanel()+canPanel()+'',gyms:()=>aq+'<div class="'+(ui.admQr?'noprint':'')+'">'+gymT+'</div>',add:()=>addG,ven:storeVendors,food:foodAdmin,ord:storeOrders,care:()=>carePanel()+cpPanel(),offer:offerAdmin,work:showAdminPanel,gate:vAdminGate,diet:()=>dietT,earn:()=>earn}[ui.atab]||(()=>'');
   const hi=hd.indexOf('<div class="strip">');
-  const ATS={gyms:['सभी जिम की सूची और QR','blue'],add:['नए जिम का ID-पासवर्ड बनाएँ','gold'],ven:['स्टोर वेंडर और उनका सामान','vio'],ord:['स्टोर के ऑर्डर और कूरियर','warn'],food:['ड्राई फ्रूट्स और नैचुरल फ़ूड','ok'],care:['जिम क्लीनिंग के ऑर्डर','info'],work:['वेबसाइट पर दिखने वाला काम','gold'],gate:['गेट डिवाइस और स्टॉक','info'],diet:['मेंबर की डाइट इंक्वायरी','ok'],earn:['भुगतान और कमाई का हिसाब','gold']};
+  const ATS={gyms:['सभी जिम की सूची और QR','blue'],add:['नए जिम का ID-पासवर्ड बनाएँ','gold'],ven:['स्टोर वेंडर और उनका सामान','vio'],ord:['स्टोर के ऑर्डर और कूरियर','warn'],food:['ड्राई फ्रूट्स और नैचुरल फ़ूड','ok'],care:['जिम क्लीनिंग के ऑर्डर','info'],offer:['चक्के के ऑफ़र और पब्लिक लिंक','gold'],work:['वेबसाइट पर दिखने वाला काम','gold'],gate:['गेट डिवाइस और स्टॉक','info'],diet:['मेंबर की डाइट इंक्वायरी','ok'],earn:['भुगतान और कमाई का हिसाब','gold']};
   const atiles='<div class="tgrid atiles" role="tablist" aria-label="एडमिन के विकल्प">'+TB.filter(t=>t[0]!=='home').map(t=>{const a=ATS[t[0]]||['',''],sp=t[1].indexOf(' ');
     return tile({ic:t[1].slice(0,sp),t:t[1].slice(sp+1),s:a[0],tone:a[1],n:t[2]||'',hot:t[0]==='ord'||t[0]==='diet',cls:'atab',attr:'role="tab" aria-selected="false" data-act="atab" data-v="'+t[0]+'"'})}).join('')
     +tile({ic:'🙋',t:'जॉइन QR',s:'सबके लिए रजिस्ट्रेशन QR',tone:'ok',href:'#joinqr'})+'</div>';
@@ -3588,6 +3688,27 @@ const ACT={
   admqr:async b=>{const g=gym(b.dataset.id);if(!g)return;try{const t=must(await sb.rpc('admin_static_token',{p_gym:g.id}));ui.admQr={id:g.id,name:g.name,code:g.code,tok:t};render();window.scrollTo(0,0)}catch(e){toast('QR नहीं बन सका। migration 21 चलाई है?')}},
   admqrx:()=>{ui.admQr=null;render()},
   atab:b=>{ui.atab=b.dataset.v;render();window.scrollTo(0,0)},
+  ospin:async b=>{if(ui.spinning)return;const W=S.wheel||[];if(!W.length)return;
+    ui.spinning=1;ui.ores=null;render();
+    let r;try{r=must(await sb.rpc('owner_offer_spin'))}catch(e){ui.spinning=0;render();throw e}
+    if(!r||r.result!=='ok'){ui.spinning=0;await loadAll();render();toast(r&&r.result==='nospin'?'अभी स्पिन नहीं बचा। क्लीनिंग ऑर्डर पूरा होने पर 1 स्पिन मिलेगा':'अभी चक्का उपलब्ध नहीं है');return}
+    const n=W.length,i=Math.max(0,W.findIndex(x=>x.id===r.prize_id)),st=360/n,mid=i*st+st/2,jit=(Math.random()-.5)*st*.5;
+    const D=(Math.floor((ui.spinDeg||0)/360)+7)*360-mid+jit,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const g=$('#wg');if(g){g.style.transition=rm?'none':'transform 5s cubic-bezier(.12,.6,.1,1)';g.style.transform='rotate('+D+'deg)'}
+    await owait(rm?200:5200);
+    ui.spinDeg=D;ui.spinning=0;ui.ores=r;try{await loadAll()}catch(e){}render()},
+  ouse:b=>{const c=((S.offer&&S.offer.coupons)||[]).find(x=>x.code===b.dataset.code)||(ui.ores&&ui.ores.code===b.dataset.code?ui.ores:null);if(!c)return;
+    ui.coupon={code:c.code,kind:c.kind,pct:Number(c.pct)||0,label:c.label};ui.sub='care';render();window.scrollTo(0,0);toast('कोड लग गया। अब प्रोडक्ट चुनकर ऑर्डर भेजें')},
+  cpick:b=>{const c=((S.offer&&S.offer.coupons)||[]).find(x=>x.code===b.dataset.code);if(!c)return;ui.coupon={code:c.code,kind:c.kind,pct:Number(c.pct)||0,label:c.label};render()},
+  cprm:()=>{ui.coupon=null;render()},
+  offergo:()=>{ui.lmode='owner';ui.err='';render();const e=$('#lid');if(e){e.scrollIntoView({block:'center'});e.focus()}},
+  oedit:b=>{ui.oEdit=b.dataset.id;render();window.scrollTo(0,document.body.scrollHeight)},
+  ocancel:()=>{ui.oEdit=null;render()},
+  otog:async b=>{const p=((S.oprz&&S.oprz.prizes)||[]).find(x=>x.id===b.dataset.id);if(!p)return;
+    must(await sb.rpc('admin_offer_save',{p_id:p.id,p_label:p.label,p_kind:p.kind,p_pct:p.pct,p_weight:p.weight,p_active:!p.active}));await loadAll();render();toast(p.active?'ऑफ़र बंद किया':'ऑफ़र चालू किया')},
+  odel:async b=>{const p=((S.oprz&&S.oprz.prizes)||[]).find(x=>x.id===b.dataset.id);if(!p||!confirm('"'+p.label+'" ऑफ़र हटाएँ?'))return;
+    must(await sb.rpc('admin_offer_delete',{p_id:p.id}));await loadAll();render();toast('हटा दिया')},
+
   calday:b=>{ui.calDay=ui.calDay===b.dataset.v?null:b.dataset.v;render()},
   forgot:()=>{ui.forgot=ui.lmode;ui.forgotDone=null;render()},
   stopopen:()=>{ui.stopOpen=!ui.stopOpen;render()},
@@ -3619,7 +3740,9 @@ const ACT={
   cptog:async b=>{const p=(ui.cp||[]).find(x=>x.id===b.dataset.id);if(!p)return;must(await sb.rpc('admin_care_product_toggle',{p_id:p.id,p_active:!p.active}));await loadCP(true);render()},
   cpdel:async b=>{if(!confirm('इस प्रोडक्ट को हटाना है?'))return;must(await sb.rpc('admin_care_product_delete',{p_id:b.dataset.id}));await loadCP(true);render();toast('हटा दिया')},
   caretog:b=>{ui.careSel=ui.careSel||{};ui.careSel[b.dataset.v]=!ui.careSel[b.dataset.v];render()},
-  careset:async b=>{must(await sb.rpc('admin_care_set',{p_id:b.dataset.id,p_status:b.dataset.v}));await loadAll();render();toast('अपडेट हो गया')},
+  careset:async b=>{must(await sb.rpc('admin_care_set',{p_id:b.dataset.id,p_status:b.dataset.v}));let gr=0;
+    if(b.dataset.v==='done'){const o=(S.acare||[]).find(x=>String(x.id)===String(b.dataset.id));if(o&&o.gym_code)try{const q=must(await sb.rpc('admin_offer_grant',{p_code:o.gym_code,p_ref:String(o.id)}));gr=q&&q.result==='ok'?1:0}catch(e){}}
+    await loadAll();render();toast(gr?'अपडेट हो गया। ओनर को 1 ऑफ़र स्पिन मिला':'अपडेट हो गया')},
   fitrange:b=>{ui.fitRange=b.dataset.v;render()},
   newgoal:()=>{ui.award=null;ui.openGoal=true;render();const e=$('details.dt');if(e)e.scrollIntoView({block:'center'})},
   awardok:()=>{ui.award=null;render()},
@@ -3788,12 +3911,22 @@ const FORMS={
     if(!ui.cpEdit&&!ui.cpPhoto&&!confirm('फ़ोटो के बिना जोड़ें?'))return;
     must(await sb.rpc('admin_care_product_save',{p_id:ui.cpEdit||null,p_cat:String(d.get('cat')),p_name:String(d.get('name')).trim(),p_qty:n('qty'),p_unit:String(d.get('unit')),p_price:n('price'),p_photo:ui.cpPhoto||null,p_active:true}));
     ui.cpEdit=null;ui.cpPhoto=null;ui.cpDirty=false;await loadCP(true);render();toast('प्रोडक्ट सेव हो गया')},
-  careorder:async f=>{const d=new FormData(f),items=Object.keys(ui.careSel||{}).filter(k=>ui.careSel[k]),lines=cartLines();
+  careorder:async f=>{const d=new FormData(f);let items=Object.keys(ui.careSel||{}).filter(k=>ui.careSel[k]);const lines=cartLines(),cp=ui.coupon;
+    if(cp&&cp.kind==='freevac'&&!items.length&&!lines.length)items=['service'];
     if(!items.length&&!lines.length){toast('ऊपर से कम से कम एक चुनें');return}
-    const r=must(await sb.rpc('owner_care_order',{p_lines:lines,p_items:items,p_note:String(d.get('note')||''),p_date:d.get('date')||null,p_phone:String(d.get('phone')||'').trim()}));
-    if(r&&r.result==='ok'){ui.careSel={};ui.cart={};ui.careOpen=null;await loadAll();render();toast('भेज दिया। हम जल्दी कॉल करेंगे')}
-    else if(r&&r.result==='busy')toast('आपकी 5 पूछताछ अभी बाकी हैं। पहले उन पर बात हो जाने दें')
-    else toast('जानकारी जाँचें: मोबाइल 10 अंक का हो')},
+    let note=String(d.get('note')||'');
+    if(cp){const rr=must(await sb.rpc('owner_offer_redeem',{p_code:cp.code}));
+      if(!rr||rr.result!=='ok'){ui.coupon=null;await loadAll();render();toast('यह कोड अब काम नहीं करता (इस्तेमाल हो चुका या 7 दिन पूरे)');return}
+      note=('[ऑफ़र कोड '+cp.code+': '+cp.label+(cp.kind==='freevac'?' · फ़्री वैक्यूम सर्विस जोड़ें':cp.kind==='extra'?' · '+cp.pct+'% एक्स्ट्रा छूट':'')+'] '+note).slice(0,300)}
+    let r;try{r=must(await sb.rpc('owner_care_order',{p_lines:lines,p_items:items,p_note:note,p_date:d.get('date')||null,p_phone:String(d.get('phone')||'').trim()}))}
+    catch(e){if(cp)try{await sb.rpc('owner_offer_release',{p_code:cp.code})}catch(_){}throw e}
+    if(r&&r.result==='ok'){ui.careSel={};ui.cart={};ui.careOpen=null;ui.coupon=null;await loadAll();render();toast(cp?'ऑर्डर और ऑफ़र कोड भेज दिया। हम जल्दी कॉल करेंगे':'भेज दिया। हम जल्दी कॉल करेंगे')}
+    else{if(cp)try{await sb.rpc('owner_offer_release',{p_code:cp.code})}catch(_){}
+      if(r&&r.result==='busy')toast('आपकी 5 पूछताछ अभी बाकी हैं। पहले उन पर बात हो जाने दें')
+      else toast('जानकारी जाँचें: मोबाइल 10 अंक का हो')}},
+  oprzsave:async f=>{const d=new FormData(f),n=k=>{const v=parseInt(d.get(k),10);return isFinite(v)?v:0};
+    must(await sb.rpc('admin_offer_save',{p_id:ui.oEdit||null,p_label:String(d.get('label')||''),p_kind:String(d.get('kind')||'pct'),p_pct:String(d.get('kind'))==='freevac'?0:n('pct'),p_weight:n('weight'),p_active:d.get('active')==='on'}));
+    ui.oEdit=null;await loadAll();render();toast('ऑफ़र सेव हो गया')},
   savegoal:async f=>{const d=new FormData(f),n=k=>{const v=parseFloat(d.get(k));return isFinite(v)?v:null};
     must(await sb.rpc('save_goal',{p_goal:String(d.get('goal')),p_target:n('target'),p_days:null,p_weight:n('weight')}));
     try{must(await sb.rpc('save_profile',{p_gender:String(d.get('gender')),p_daily:n('daily')}))}catch(e){toast('पहले migration 11 चलाएँ');return}await reloadFit();render();toast('लक्ष्य सेव हो गया')},
@@ -3902,7 +4035,7 @@ async function enter(){
   if(au.error||!au.data){try{await sb.auth.signOut()}catch(e){}S=BLANK();ui.loading=false;ui.err='आपके खाते को कोई भूमिका नहीं मिली। ShinePro360 से संपर्क करें।';render();return}
   S=BLANK();S.role=au.data.role;S.sess=au.data.gym_id||'';S.me=au.data.member_id||'';
   try{await loadAll()}catch(e){S=BLANK();ui.loading=false;ui.err=errH(e&&e.message);render();return}
-  ui.loading=false;ui.sub='today';
+  ui.loading=false;ui.sub=(S.role==='owner'&&lsGet('sp360-offer'))?'offer':'today';lsSet('sp360-offer','');ui.offerPub=0;
   if(location.hash!=='#'+HOME[S.role])history.replaceState(null,'',location.pathname+'#'+HOME[S.role]);
   render();
   if(pending){const t=pending;pending='';if(S.role==='member')await doScan(t).catch(e=>toast(errH(e&&e.message)))}
@@ -3929,7 +4062,7 @@ setInterval(async()=>{
   ui.pollN=(ui.pollN||0)+1;
   try{await loadAll(ui.pollN%20!==0)}catch(e){return}
   const sel=window.getSelection&&String(window.getSelection()||'');
-  if(sel||(r!=='gate'&&document.querySelector('.odash details[open],main details[open]'))||ui.newPin||ui.newGym||ui.newVen||ui.cpDirty||ui.vDirty||ui.shipFor||ui.priv||(ui.imp&&(ui.imp.run||ui.imp.done.length)))return;
+  if(sel||(r!=='gate'&&document.querySelector('.odash details[open],main details[open]'))||ui.newPin||ui.newGym||ui.newVen||ui.spinning||ui.cpDirty||ui.vDirty||ui.shipFor||ui.priv||(ui.imp&&(ui.imp.run||ui.imp.done.length)))return;
   if(r==='gate'){const c=$('#gcount');if(c)c.textContent=insideOf(S.sess).length}else render();
 },15000);
 async function checkUpdate(){
@@ -3945,6 +4078,7 @@ async function init(){
   (async()=>{try{ui.pubShow=must(await sb.rpc('showcase_list'))||[];if(!S.role)render()}catch(e){}})();
   const qs=new URLSearchParams(location.search),t=qs.get('t'),g=qs.get('g');
   if(g){lsSet('sp360-gym',g);ui.lmode='member';ui.scanGym=String(g).trim()}
+  if(qs.get('offer')){ui.offerPub=1;lsSet('sp360-offer','1');ui.lmode='owner';(async()=>{try{ui.pubWheel=must(await sb.rpc('offer_wheel'))||[];if(!S.role)render()}catch(e){}})()}
   const rpq=qs.get('rp');if(rpq){ui.rp={token:rpq.trim()};try{await sb.auth.signOut()}catch(e){}}
   const jq=qs.get('j');if(jq)ui.join=jq.toLowerCase()==='all'?{kind:''}:{kind:'member',fixed:true,code:jq.trim()};
   if(t){pending=t;ui.lmode='member'}
