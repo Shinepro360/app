@@ -2125,7 +2125,7 @@ function vOwner(){
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v54';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v55';
 const DEV_TEST=false;
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -2260,6 +2260,7 @@ async function refresh(){await loadAll();render()}
 /* ---------- gym store (vendors: gym wear, equipment, interior) ---------- */
 const SKIND=[['wear','👕','जिम वेयर','लड़कों और लड़कियों के कपड़े'],['equipment','🏋️','जिम इक्विपमेंट','डंबल, मशीन, रॉड, प्लेट'],['interior','🏢','जिम इंटीरियर','फ़्लोरिंग, मिरर, डिज़ाइन'],['food','🥜','न्यूट्रिशन व नैचुरल फ़ूड','ड्राई फ्रूट्स, मखाना, घी, शहद'],['other','📦','अन्य','जिम का बाकी सामान']];
 const SGEN={boys:'लड़के',girls:'लड़कियाँ',unisex:'सबके लिए',na:''};
+const CAN_DAYS=30;
 const SST={new:['नया','warn'],confirmed:['पक्का हुआ','info'],packed:['पैक हुआ','info'],shipped:['कूरियर से भेजा','info'],done:['पहुँच गया','ok'],cancelled:['रद्द','bad']};
 const STEPS=[['new','ऑर्डर मिला'],['confirmed','पक्का हुआ'],['packed','पैक हुआ'],['shipped','भेजा गया'],['done','पहुँच गया']];
 const COURIERS=[['India Post (स्पीड पोस्ट)','https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx'],['Delhivery','https://www.delhivery.com/track/package/{n}'],['DTDC','https://www.dtdc.in/tracking.asp'],['Blue Dart','https://www.bluedart.com/tracking'],['Ecom Express','https://ecomexpress.in/tracking/'],['Xpress Bees','https://www.xpressbees.com/shipment/tracking'],['Ekart','https://ekartlogistics.com/shipmenttrack/{n}'],['Shiprocket','https://www.shiprocket.in/shipment-tracking/'],['दूसरा कूरियर / ख़ुद पहुँचाया','']];
@@ -2345,7 +2346,7 @@ function vStore(role,sec){
      +'<div class="full"><label for="so3">डिलीवरी का पता</label><textarea id="so3" name="addr" rows="2" maxlength="300" required></textarea></div>'
      +'<div class="full"><label for="so4">कोई बात (ऑप्शनल)</label><input id="so4" name="note" maxlength="300"></div>'
      +'<div class="full"><button class="btn gold" type="submit">ऑर्डर भेजें</button><p class="muted sm" style="margin-top:6px">वेंडर आपको फ़ोन या WhatsApp पर बात करके रेट और डिलीवरी पक्की करेगा। पैसे सीधे वेंडर को देने हैं।</p></div></form></div>':'')
-   +(mine.length?'<h3 style="margin-top:16px">मेरे ऑर्डर</h3><ul class="feed">'+mine.map(o=>'<li style="grid-template-columns:minmax(0,1fr)"><span><b>'+esc(o.vendor_name)+'</b> <span class="pill '+SST[o.status][1]+'">'+SST[o.status][0]+'</span>'+orderLines(o.lines)+'<span class="sm"><b>कुल: <span class="num">'+inr(o.total)+'</span></b> · <span class="muted num">'+fd(new Date(o.created_at))+'</span></span>'+ordTrack(o)+'<span class="row" style="margin-top:8px"><a class="btn alt sm" href="tel:'+esc(o.vendor_phone)+'">वेंडर को कॉल करें</a>'+(['new','confirmed'].includes(o.status)?'<button type="button" class="btn alt sm" data-act="bcancel" data-id="'+o.id+'">ऑर्डर रद्द करें</button>':'')+'</span></span></li>').join('')+'</ul>':'')
+   +(mine.length?(()=>{const card=(o=>'<li style="grid-template-columns:minmax(0,1fr)"><span><b>'+esc(o.vendor_name)+'</b> <span class="pill '+SST[o.status][1]+'">'+SST[o.status][0]+'</span>'+orderLines(o.lines)+'<span class="sm"><b>कुल: <span class="num">'+inr(o.total)+'</span></b> · <span class="muted num">'+fd(new Date(o.created_at))+'</span></span>'+ordTrack(o)+'<span class="row" style="margin-top:8px">'+(o.status==='cancelled'?'':'<a class="btn alt sm" href="tel:'+esc(o.vendor_phone)+'">वेंडर को कॉल करें</a>')+(['new','confirmed'].includes(o.status)?'<button type="button" class="btn alt sm" data-act="bcancel" data-id="'+o.id+'">ऑर्डर रद्द करें</button>':'')+'</span></span></li>'),act=mine.filter(o=>o.status!=='cancelled'),can=mine.filter(o=>o.status==='cancelled'&&Date.now()-new Date(o.created_at).getTime()<CAN_DAYS*864e5);return (act.length?'<h3 style="margin-top:16px">मेरे ऑर्डर</h3><ul class="feed">'+act.map(card).join('')+'</ul>':'')+(can.length?'<details class="spdet" style="margin-top:16px"><summary>रद्द किए ऑर्डर <span class="num">('+can.length+')</span></summary><ul class="feed">'+can.map(card).join('')+'</ul><p class="muted sm">रद्द ऑर्डर '+CAN_DAYS+' दिन बाद यहाँ से हट जाते हैं।</p></details>':'')})():'')
    +'</section>';
 }
 function storeBox(){
@@ -2360,7 +2361,7 @@ function vendOrderCard(o,adm){
    +orderLines(o.lines)+'<span class="sm"><b>कुल: <span class="num">'+inr(o.total)+'</span></b></span><br><span class="sm">📍 '+esc(o.address)+'</span>'+(o.note?'<br><span class="sm muted">'+esc(o.note)+'</span>':'')+'<br><span class="muted sm num">'+esc(o.buyer_phone)+' · '+fd(new Date(o.created_at))+'</span>'
    +ordTrack(o)
    +'<span class="row" style="margin-top:8px">'+(NX?'<button type="button" class="btn gold sm" data-act="'+(NX[1]==='ship'?'oship':'ostep')+'" data-id="'+o.id+'" data-v="'+NX[1]+'">'+NX[0]+'</button>':'')
-   +'<a class="btn sm" href="tel:'+esc(o.buyer_phone)+'">कॉल</a><a class="btn alt sm" target="_blank" rel="noopener" href="'+wa(o.buyer_phone,'नमस्ते '+o.buyer_name+' जी, आपका जिम स्टोर ऑर्डर मिला है। रेट और डिलीवरी की बात करनी थी।')+'">WhatsApp</a>'
+   +(o.status==='cancelled'?'':'<a class="btn sm" href="tel:'+esc(o.buyer_phone)+'">कॉल</a><a class="btn alt sm" target="_blank" rel="noopener" href="'+wa(o.buyer_phone,'नमस्ते '+o.buyer_name+' जी, आपका जिम स्टोर ऑर्डर मिला है। रेट और डिलीवरी की बात करनी थी।')+'">WhatsApp</a>')
    +(can?'<button type="button" class="btn alt sm" data-act="ocancel" data-id="'+o.id+'">रद्द करें</button>':'')+'</span>'+shipF+'</span></li>';
 }
 function vVendor(){return vVendor0()+myLinksPanel()+acctPanel()}
