@@ -611,6 +611,77 @@ details.lvq>summary::-webkit-details-marker{display:none}
 .ocl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .ocl li{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid rgba(128,128,128,.3);border-radius:10px;padding:8px 10px}
 .bookfr{width:100%;height:78vh;min-height:520px;border:1px solid rgba(128,128,128,.35);border-radius:12px;background:#fff;margin-top:8px}
+.bkp{--bg:#f3f6f7;--card:#ffffff;--ink:#12262e;--muted:#5b707a;--line:#d5dfe3;--brand:#0b6b75;--brand-ink:#ffffff;--accent:#f2b134;--danger:#b3261e;--ok:#17794a;--booked:#e3e8ea;--booked-ink:#8a9aa2;--sel:#0b6b75;max-width:520px;margin:0 auto;color:var(--ink);font-size:17px;line-height:1.5}
+.bkp .bk-card{color:var(--ink)}
+.bkp *{box-sizing:border-box}
+.bkp [hidden]{display:none!important}
+.bkp .bk-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 14px}
+.bkp .bk-tabs button{font:inherit;font-weight:600;font-size:15px;line-height:1.2;min-height:48px;padding:6px 4px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.bkp .bk-tabs button.bk-on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+@media (max-width:460px){.bkp .bk-tabs{grid-template-columns:repeat(2,1fr)}}
+.bkp .bk-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:18px}
+.bkp h2.bk-t{margin:0;font-family:inherit;font-size:22px}
+.bkp label,.bkp .bk-lbl{display:block;font-weight:600;margin-bottom:6px}
+.bkp .bk-hint{font-weight:400;color:var(--muted);font-size:14px}
+.bkp input[type=text],.bkp input[type=tel],.bkp input[type=number],.bkp select,.bkp textarea{
+  width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);
+  border-radius:10px;padding:12px 14px;min-height:48px}
+.bkp textarea{min-height:84px;resize:vertical}
+.bkp input:focus,.bkp select:focus,.bkp textarea:focus,.bkp button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.bkp .bk-err{color:var(--danger);font-size:14px;margin-top:4px}
+.bkp .bk-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.bkp .bk-cal{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.bkp .bk-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.bkp .bk-cal-head b{font-family:inherit;font-size:19px}
+.bkp .bk-nav{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.bkp .bk-nav:disabled{opacity:.35;cursor:default}
+.bkp .bk-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.bkp .bk-dow{font-size:13px;color:var(--muted);padding:4px 0}
+.bkp .bk-day{height:48px;border-radius:9px;border:0;font:inherit;font-weight:500;background:var(--card);color:var(--ink);cursor:pointer;padding:0;line-height:1.1}
+.bkp .bk-day small{display:block;font-size:10px;line-height:1;font-weight:700;color:var(--ok);margin-top:2px}
+.bkp .bk-day.bk-off{background:transparent;color:var(--booked-ink);cursor:default;opacity:.55}
+.bkp .bk-day.bk-booked{background:var(--booked);color:var(--booked-ink);text-decoration:line-through;cursor:not-allowed}
+.bkp .bk-day.bk-hot{box-shadow:inset 0 0 0 2px var(--accent)}
+.bkp .bk-day.bk-sel{background:var(--sel);color:var(--brand-ink);font-weight:700}
+.bkp .bk-day.bk-sel small{color:var(--brand-ink)}
+.bkp .bk-day.bk-blank{background:transparent;cursor:default}
+.bkp .bk-legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:10px}
+.bkp .bk-legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.bkp .bk-picked{margin-top:8px;font-weight:600;color:var(--brand)}
+.bkp .bk-note{font-size:14px;color:var(--muted)}
+.bkp .bk-est{background:var(--bg);border:1.5px dashed var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
+.bkp .bk-est .bk-r{display:flex;justify-content:space-between;gap:10px}
+.bkp .bk-est .bk-r b{font-variant-numeric:tabular-nums}
+.bkp .bk-est .bk-f{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;font-size:17px}
+.bkp .bk-est .bk-g{color:var(--ok)}
+.bkp .bk-terms{background:var(--bg);border-radius:10px;padding:14px 16px;font-size:15px}
+.bkp .bk-terms ul{margin:6px 0 0;padding-left:20px}
+.bkp .bk-terms li{margin:4px 0}
+.bkp .bk-chk{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.bkp .bk-chk input{width:24px;height:24px;margin-top:3px;flex:none}
+.bkp .bk-addons{display:flex;flex-direction:column;gap:12px}
+.bkp .bk-plan{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);font-weight:400;margin:0;cursor:pointer}
+.bkp .bk-plan input{width:22px;height:22px;margin-top:3px;flex:none}
+.bkp .bk-plan b{font-size:18px}
+.bkp .bk-plan .bk-pr{font-family:inherit;font-weight:800;color:var(--brand);font-size:19px;white-space:nowrap}
+.bkp .bk-plan .bk-d{font-size:14px;color:var(--muted)}
+.bkp .bk-plan .bk-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.bkp .bk-plan .bk-body{flex:1;min-width:0}
+.bkp .bk-prod{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg);font-weight:500;margin:0}
+.bkp .bk-prod input[type=checkbox]{width:22px;height:22px;flex:none}
+.bkp .bk-prod span{flex:1;min-width:0}
+.bkp .bk-prod input[type=number]{width:84px;min-height:42px;flex:none}
+.bkp .bk-btn{font:inherit;font-weight:700;font-size:18px;min-height:54px;border:0;border-radius:12px;background:var(--brand);color:var(--brand-ink);cursor:pointer;width:100%}
+.bkp .bk-btn.bk-sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.bkp .bk-btn:disabled{opacity:.6;cursor:wait}
+.bkp .bk-banner{border-radius:10px;padding:12px 14px;font-size:15px}
+.bkp .bk-banner.bk-bad{background:color-mix(in srgb,var(--danger) 14%,transparent);color:var(--danger);border:1px solid var(--danger)}
+.bkp .bk-done{text-align:center;gap:14px;align-items:center}
+.bkp .bk-ref{font-family:inherit;font-size:34px;font-weight:800;letter-spacing:3px;color:var(--brand);background:var(--bg);border-radius:12px;padding:8px 18px}
+.bkp .bk-tick{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:34px}
+.bkp footer{margin-top:18px;text-align:center;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:no-preference){.bkp .bk-day,.bkp .bk-btn,.bkp .bk-tabs button{transition:background .15s}}
+.bkadm{display:grid;grid-template-columns:110px 1fr;gap:2px 8px;font-size:15px;margin:6px 0}.bkadm b{color:var(--muted,#666);font-weight:500}
 </style>
 </head>
 <body>
@@ -1931,6 +2002,9 @@ const EXTRA={
 "गेट डिवाइस": "Gate devices"
 };
 Object.assign(DICT,EXTRA);
+Object.assign(DICT,{"वेंडर के विकल्प": "Vendor options", "आज के ऑर्डर": "Today's orders", "आज आए ऑर्डर": "Orders received today", "सभी ऑर्डर": "All orders", "नए, चालू, पूरे — ट्रैकिंग ID भी यहीं": "New, active, done — tracking ID here too", "रद्द ऑर्डर": "Cancelled orders", "रद्द हुए ऑर्डर देखें": "View cancelled orders", "मेरे प्रोडक्ट": "My products", "लिस्ट देखें, बदलें, बंद करें": "View, edit, switch off", "नया प्रोडक्ट जोड़ें": "Add new product", "फ़ोटो, साइज़ और रेट": "Photos, sizes and rates", "सोशल / वीडियो लिंक": "Social / video links", "मेरा खाता": "My account", "ईमेल और पासवर्ड": "Email and password", "आज अभी कोई ऑर्डर नहीं आया।": "No order has come today yet.", "जो ऑर्डर रद्द हुए वो यहाँ देख सकते हैं।": "You can see cancelled orders here.", "कोई रद्द ऑर्डर नहीं है।": "No cancelled orders.", "प्रोडक्ट बदलें": "Edit product", "✏️ ट्रैकिंग ID / लिंक बदलें": "✏️ Change tracking ID / link", " नया ऑर्डर आया है — \"आज के ऑर्डर\" खोलें।": " new order received — open \"Today's orders\"."});
+Object.assign(DICT,{"Instagram, YouTube वगैरह":"Instagram, YouTube etc."});
+Object.assign(DICT,{"बुकिंग": "Bookings", "📅 बुकिंग": "📅 Bookings", "बुकिंग, AMC, पूछताछ, ऑफ़र और दाम": "Bookings, AMC, enquiries, offers and prices", "🔗 पब्लिक बुकिंग लिंक": "🔗 Public booking link", "इस लिंक पर ग्राहक बिना लॉगिन बुकिंग कर सकते हैं। नई बुकिंग आते ही Telegram पर मैसेज जाता है।": "Customers can book on this link without logging in. A Telegram message is sent as soon as a new booking arrives.", "पूछताछ / AMC / प्रोडक्ट": "Enquiries / AMC / Products", "ऑफ़र और दाम": "Offers and prices", "ऑफ़र और दाम की सेटिंग": "Offer and price settings", "इंतज़ार में": "Waiting", "पक्की": "Confirmed", "सब": "All", "समय खत्म": "Expired", "फ़ोन": "Phone", "शहर/पता": "City / address", "तारीख": "Date", "अनुमान": "Estimate", "नोट": "Note", "एडवांस": "Advance", "होल्ड (तक)": "Hold until", "मिला एडवांस (₹)": "Advance received (₹)", "एडवांस मिला · पक्की करें": "Advance received · Confirm", "बुकिंग के हिस्से": "Booking sections", "कोई बुकिंग नहीं।": "No bookings.", "वापस की रकम (₹, 0 भी चलेगा)": "Refund amount (₹, 0 is fine)", "नियम: एडवांस का 20% कटता है, यानी 80% वापस।": "Rule: 20% of the advance is deducted, so 80% is refunded.", "हाँ, रद्द कर दो": "Yes, cancel it", "वापसी": "Refund", "नई": "New", "हो गया": "Done", "क्षेत्रफल": "Area", "विवरण": "Details", "समय": "Time", "कॉल हो गई · हो गया": "Call done · Mark done", "फिर से नई करें": "Mark new again", "कोई जानकारी नहीं।": "Nothing here.", "कॉल पर तय करें": "To be decided on call", "% छूट के बाद)": "% discount applied)", "प्राप्त नहीं": "Not received", "प्राप्त ": "Received ", "यहाँ बदलकर सेव करने पर ग्राहक के पेज पर नया दाम और % तुरंत दिखेगा। छूट 0 से 20 के बीच रखें। खाली या 0 हो तो उस दिन ख़ास छूट नहीं।": "Save changes here and the new price and % show on the customer page right away. Keep discounts between 0 and 20. If empty or 0, there is no special discount that day.", "हर दिन की आम छूट (%)": "Everyday discount (%)", "आम छूट इस तारीख़ तक (खाली = हमेशा)": "Everyday discount until this date (empty = always)", "ख़ास दिनों की छूट (%): आम छूट से ज़्यादा हो तभी लगेगी": "Special day discounts (%): applied only if higher than the everyday discount", "दाम (₹)": "Prices (₹)", "Floor Care (₹ प्रति वर्ग फ़ुट)": "Floor Care (₹ per sq ft)", "Full Deep Cleaning (₹ प्रति वर्ग फ़ुट)": "Full Deep Cleaning (₹ per sq ft)", "Mirror/Glass (₹ प्रति वर्ग फ़ुट)": "Mirror/Glass (₹ per sq ft)", "Dumbbell/Plates सफ़ाई (₹)": "Dumbbell/Plates cleaning (₹)", "रविवार": "Sunday", "सोमवार": "Monday", "मंगलवार": "Tuesday", "बुधवार": "Wednesday", "गुरुवार": "Thursday", "शुक्रवार": "Friday", "शनिवार": "Saturday", "‹ लॉगिन पर वापस": "‹ Back to login"});
 Object.assign(DICT,{"% छूट": "% off", "% एक्स्ट्रा": "% extra", "एक्स्ट्रा छूट": "Extra discount", "अगली सर्विस पर एक्स्ट्रा छूट": "Extra discount on next service", "फ़्री वैक्यूम सर्विस": "Free vacuum service", "फ़्री वैक्यूम": "Free vacuum", "फ़्री सर्विस": "Free service", "फ़्री वैक्यूम / फ़्री सर्विस": "Free vacuum / free service", "जैसे: ": "e.g. ", "ऑफ़र": "Offer", "जिम क्लीनिंग प्रोडक्ट और सर्विस पर छूट जीतें। हर क्लीनिंग ऑर्डर पूरा होने पर 1 स्पिन मिलता है। जो मिलेगा वह 7 दिन तक चलेगा।": "Win discounts on gym cleaning products and services. You get 1 spin when each cleaning order is completed. What you win stays valid for 7 days.", "अभी कोई ऑफ़र चालू नहीं है। जल्दी वापस आएँ।": "No offer is running right now. Please come back soon.", "चक्का घुमाएँ (": "Spin the wheel (", " स्पिन बाकी)": " spin(s) left)", "घूम रहा है…": "Spinning…", "अभी स्पिन नहीं बचा": "No spins left right now", "क्लीनिंग ऑर्डर करें, स्पिन पाएँ": "Place a cleaning order to get a spin", "🎉 बधाई! आपको मिला": "🎉 Congratulations! You won", "7 दिन में इस्तेमाल करें, सिर्फ़ क्लीनिंग प्रोडक्ट और सर्विस ऑर्डर पर।": "Use within 7 days, only on cleaning product and service orders.", "अभी ऑर्डर करें": "Order now", "कोड कॉपी": "Copy code", "मेरे ऑफ़र कोड": "My offer codes", "अभी कोई कोड नहीं है।": "No codes yet.", "इस्तेमाल हो चुका": "Already used", "समय पूरा": "Expired", "खत्म": "Ended", "इस्तेमाल करें": "Use", "इस्तेमाल": "Used", "वैधता: ": "Valid till: ", "ऑफ़र चक्का": "Offer wheel", "🎟️ कोड ": "🎟️ Code ", "लगा है": "applied", "फ़्री वैक्यूम सर्विस आपके ऑर्डर में जुड़ जाएगी।": "The free vacuum service will be added to your order.", "प्रोडक्ट चुनते ही छूट दिखेगी।": "The discount will show once you pick a product.", "कोड हटाएँ": "Remove code", "🎟️ आपके ऑफ़र कोड": "🎟️ Your offer codes", "छूट (": "Discount (", "भुगतान (अंदाज़न):": "To pay (approx.):", "🎡 ऑफ़र ज़ोन में चक्का घुमाएँ": "🎡 Spin the wheel in Offer Zone", "🎡 चक्का घुमाने के लिए लॉगिन करें": "🎡 Log in to spin the wheel", "जिम क्लीनिंग प्रोडक्ट और सर्विस पर छूट या फ़्री वैक्यूम सर्विस जीतें": "Win a discount or a free vacuum service on gym cleaning products and services", "जिम ओनर हैं और खाता नहीं है? नीचे \"नया खाता बनाएँ\" दबाएँ। पहली बार आने पर 1 स्पिन मिलता है।": "Gym owner without an account? Tap \"Create new account\" below. You get 1 spin on your first visit.", "ऑफ़र ज़ोन अभी बंद है। जल्दी ही नया ऑफ़र आएगा, तब फिर आइए।": "Offer Zone is closed right now. A new offer is coming soon, please visit again.", "नीचे ही अपनी डीप क्लीनिंग की तारीख़ बुक करें। पेज न खुले या छोटा लगे तो बटन से नई विंडो में खोलें।": "Book your deep cleaning date right below. If the page does not open or looks small, use the button to open it in a new window.", "नई विंडो में खोलें": "Open in new window", "जिम की डीप क्लीनिंग की बुकिंग": "Booking for your gym's deep cleaning", "ShinePro360 बुकिंग": "ShinePro360 Booking", "रद्द किए ऑर्डर": "Cancelled orders", "रद्द ऑर्डर यहाँ से ": "Cancelled orders disappear from here after ", " दिन बाद हट जाते हैं।": " days.", "🎡 कंपनी चक्का: ": "🎡 Company wheel: ", "🟢 चालू है": "🟢 ON", "🔴 बंद है": "🔴 OFF", "अभी जिम ओनर को ऑफ़र ज़ोन दिख रहा है और पब्लिक लिंक पर चक्का चल रहा है।": "Gym owners can see Offer Zone right now and the wheel is running on the public link.", "बंद होने पर ओनर को ऑफ़र ज़ोन नहीं दिखता और पब्लिक लिंक पर \"ऑफ़र अभी बंद है\" लिखा आता है। पहले से जीते कोड चलते रहेंगे।": "When OFF, owners do not see Offer Zone and the public link shows \"Offer is closed right now\". Codes already won keep working.", "चक्का चालू करें": "Turn the wheel on", "चक्का बंद करें": "Turn the wheel off", "🔗 पब्लिक लिंक (इंस्टा / फेसबुक)": "🔗 Public link (Instagram / Facebook)", "यह लिंक पोस्ट, रील, बायो या ऐड में लगाएँ। क्लिक करने पर चक्का वाला पेज खुलेगा, और घुमाने के लिए लॉगिन/रजिस्टर होगा।": "Put this link in posts, reels, bio or ads. Clicking opens the wheel page, and people log in or register to spin.", "लिंक कॉपी": "Copy link", "WhatsApp पर भेजें": "Send on WhatsApp", "🎡 चक्के के ऑफ़र": "🎡 Wheel offers", "जिसका वज़न ज़्यादा, वह उतनी ज़्यादा बार आएगा। नतीजा हर बार सर्वर पर रैंडम तय होता है, इसलिए सबको एक जैसा नहीं मिलता। फ़्री सर्विस का वज़न कम रखें, क्योंकि उसका खर्च आपको उठाना पड़ेगा।": "A higher weight makes an offer come up more often. The result is decided randomly on the server every time, so not everyone gets the same. Keep the weight of the free service low, because you will bear its cost.", "कम से कम 3 ऑफ़र चालू रखें, नहीं तो चक्का अच्छा नहीं दिखेगा।": "Keep at least 3 offers ON, otherwise the wheel will not look good.", "तरह": "Type", "चांस": "Chance", "नया ऑफ़र जोड़ें": "Add new offer", "ऑफ़र बदलें": "Edit offer", "चक्के पर नाम": "Name on the wheel", "छूट कितने % (फ़्री सर्विस में 0)": "Discount % (0 for free service)", "वज़न (1 से 1000)": "Weight (1 to 1000)", "चक्के पर चालू रखें": "Keep ON on the wheel", "ऑफ़र जोड़ें": "Add offer", "हाल में जीते कोड": "Recently won codes", "अभी किसी ने नहीं जीता।": "Nobody has won yet.", "इस्तेमाल हुआ": "Used", "बाकी": "Unused", "चक्के के ऑफ़र और पब्लिक लिंक": "Wheel offers and public link", "लड़कों और लड़कियों के कपड़े। फ़ोटो देखें और ऑर्डर या पूछताछ भेजें।": "Clothes for boys and girls. View photos and send an order or enquiry."});
 const DN={};Object.keys(DICT).forEach(k=>{DN[k.normalize('NFC')]=DICT[k]});
 const RE=new RegExp(Object.keys(DN).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
@@ -2117,7 +2191,7 @@ var _tp=null;
 function vOwner(){
   const g=gOwn();_tp=null;
   const subs=[['today','होम'],['backup','सेटिंग']];
-  const body=({today:vTodayN,members:()=>backL()+vMembersP(),door:()=>backL()+vGateDoor(),care:()=>backL()+vCare(),offer:()=>backL()+vOffer(),book:()=>backL()+vBook(),food:()=>backL()+vStore("owner","food"),trainers:()=>backL()+vTrainers(),diet:()=>backL()+vOwnerDiet(),swear:()=>backL()+vStore("owner","wear"),sequip:()=>backL()+vStore("owner","equipment"),sint:()=>backL()+vStore("owner","interior"),sother:()=>backL()+vStore("owner","other"),profile:()=>backL()+vGymProfile(),backup:()=>backL("backup")+vBackup()}[ui.sub]||vToday)();
+  const body=({today:vTodayN,members:()=>backL()+vMembersP(),door:()=>backL()+vGateDoor(),care:()=>backL()+vCare(),offer:()=>backL()+vOffer(),book:()=>backL()+vBookOwner(),food:()=>backL()+vStore("owner","food"),trainers:()=>backL()+vTrainers(),diet:()=>backL()+vOwnerDiet(),swear:()=>backL()+vStore("owner","wear"),sequip:()=>backL()+vStore("owner","equipment"),sint:()=>backL()+vStore("owner","interior"),sother:()=>backL()+vStore("owner","other"),profile:()=>backL()+vGymProfile(),backup:()=>backL("backup")+vBackup()}[ui.sub]||vToday)();
   const side=(_tp&&ui.sub==='today')?'<div class="sidefill">'+_tp.crowd+_tp.inside+'</div>':'';
   return '<div class="ohead"><div><p class="eyebrow">जिम ओनर पैनल</p><h1>'+esc(g.name)+'</h1><p class="muted">'+esc(g.address)+' · ID '+esc(g.code)+' · <span class="pill '+svc(g).c+'">'+svc(g).t+'</span></p></div></div>'
    +'<div class="odash"><div class="oside"><div class="sub" role="group" aria-label="पैनल के हिस्से">'+subs.map(s=>'<button type="button" data-act="sub" data-v="'+s[0]+'" aria-pressed="'+(ui.sub===s[0]||(s[0]==='today'&&ui.sub!=='backup'))+'">'+s[1]+'</button>').join('')+'</div>'+side+'</div>'
@@ -2126,7 +2200,7 @@ function vOwner(){
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v56';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v58';
 const DEV_TEST=false;
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -2192,6 +2266,7 @@ async function loadAll(light){
     const par=[];
     par.push((async()=>{try{N.acare=(must(await sb.rpc('admin_care_list'))||[])}catch(e){N.acare=[]}})());
     par.push((async()=>{try{N.vendors=must(await sb.rpc('admin_vendors_list'))||[]}catch(e){N.vendors=[]}})());
+    par.push((async()=>{try{N.abk=must(await sb.rpc('admin_book_list'))||{bookings:[],leads:[]}}catch(e){N.abk={bookings:[],leads:[]}}})());
     par.push((async()=>{try{N.oprz=must(await sb.rpc('admin_offer_prizes'))||{prizes:[],recent:[]}}catch(e){N.oprz={prizes:[],recent:[]}}})());
     par.push((async()=>{try{N.gpay=must(await sb.rpc('admin_payments_list'))||[]}catch(e){N.gpay=[]}})());
     par.push(loadGate(N));
@@ -2363,12 +2438,43 @@ function vendOrderCard(o,adm){
    +ordTrack(o)
    +'<span class="row" style="margin-top:8px">'+(NX?'<button type="button" class="btn gold sm" data-act="'+(NX[1]==='ship'?'oship':'ostep')+'" data-id="'+o.id+'" data-v="'+NX[1]+'">'+NX[0]+'</button>':'')
    +(o.status==='cancelled'?'':'<a class="btn sm" href="tel:'+esc(o.buyer_phone)+'">कॉल</a><a class="btn alt sm" target="_blank" rel="noopener" href="'+wa(o.buyer_phone,'नमस्ते '+o.buyer_name+' जी, आपका जिम स्टोर ऑर्डर मिला है। रेट और डिलीवरी की बात करनी थी।')+'">WhatsApp</a>')
-   +(can?'<button type="button" class="btn alt sm" data-act="ocancel" data-id="'+o.id+'">रद्द करें</button>':'')+'</span>'+shipF+'</span></li>';
+   +(o.status==='shipped'?'<button type="button" class="btn alt sm" data-act="oship" data-id="'+o.id+'">✏️ ट्रैकिंग ID / लिंक बदलें</button>':'')+(can?'<button type="button" class="btn alt sm" data-act="ocancel" data-id="'+o.id+'">रद्द करें</button>':'')+'</span>'+shipF+'</span></li>';
 }
-function vVendor(){return vVendor0()+myLinksPanel()+acctPanel()}
-function vVendor0(){
-  const v=S.vend||{name:'',code:'',kind:'wear'},k=skind(v.kind),P=(stS().list||[]),ed=ui.vEdit?P.find(p=>p.id===ui.vEdit):null,O=S.sorders||[],nw=O.filter(o=>o.status==='new').length;
-  ensureStore();
+function vBackV(){return '<p class="backl"><button type="button" class="lnk" data-act="vsub" data-v="vhome">‹ वापस</button></p>'}
+function vVendor(){
+  const v=S.vend||{name:'',code:'',kind:'wear'},k=skind(v.kind);ensureStore();
+  const O=S.sorders||[],P=stS().list||[],isT=o=>{const d=new Date(o.created_at),n=new Date();return d.toDateString()===n.toDateString()};
+  const nw=O.filter(o=>o.status==='new').length,td=O.filter(isT).length,cn=O.filter(o=>o.status==='cancelled').length,act=O.filter(o=>['confirmed','packed','shipped'].includes(o.status)).length;
+  const V=ui.vsub||'vhome';
+  const head='<div class="ohead"><div><p class="eyebrow">वेंडर पैनल</p><h1>'+esc(v.name)+'</h1><p class="muted"><span class="num">'+esc(v.code)+'</span> · '+k[1]+' '+k[2]+'</p></div></div>';
+  const olist=(L,emp)=>L.length?'<ul class="feed">'+L.map(o=>vendOrderCard(o,false)).join('')+'</ul>':'<p class="muted sm" style="margin:12px 0">'+emp+'</p>';
+  const pg=t=>vBackV()+'<h2 style="margin-bottom:12px">'+t+'</h2>';
+  let body;
+  if(V==='vtoday')body=pg('📅 आज के ऑर्डर')+olist(O.filter(isT),'आज अभी कोई ऑर्डर नहीं आया।');
+  else if(V==='vall')body=pg('📦 सभी ऑर्डर')+(O.length?ordersPanel(O,false):'<p class="muted sm">अभी कोई ऑर्डर नहीं आया।</p>');
+  else if(V==='vcan')body=pg('❌ रद्द ऑर्डर')+'<p class="muted sm" style="margin-bottom:8px">जो ऑर्डर रद्द हुए वो यहाँ देख सकते हैं।</p>'+olist(O.filter(o=>o.status==='cancelled'),'कोई रद्द ऑर्डर नहीं है।');
+  else if(V==='vprod')body=pg('🛍️ मेरे प्रोडक्ट')+vVendorList(P);
+  else if(V==='vnew')body=pg(ui.vEdit?'✏️ प्रोडक्ट बदलें':'➕ नया प्रोडक्ट जोड़ें')+vVendorForm(v);
+  else if(V==='vlinks')body=vBackV()+myLinksPanel();
+  else if(V==='vacct')body=vBackV()+acctPanel();
+  else{
+    const T=[
+     {ic:'📅',t:'आज के ऑर्डर',s:'आज आए ऑर्डर',n:td||'',hot:!!nw,tone:'warn',attr:' data-act="vsub" data-v="vtoday"'},
+     {ic:'📦',t:'सभी ऑर्डर',s:'नए, चालू, पूरे — ट्रैकिंग ID भी यहीं',n:act+nw||'',tone:'info',attr:' data-act="vsub" data-v="vall"'},
+     {ic:'❌',t:'रद्द ऑर्डर',s:'रद्द हुए ऑर्डर देखें',n:cn||'',tone:'bad',attr:' data-act="vsub" data-v="vcan"'},
+     {ic:'🛍️',t:'मेरे प्रोडक्ट',s:'लिस्ट देखें, बदलें, बंद करें',n:P.length||'',tone:'ok',attr:' data-act="vsub" data-v="vprod"'},
+     {ic:'➕',t:'नया प्रोडक्ट जोड़ें',s:'फ़ोटो, साइज़ और रेट',tone:'gold',attr:' data-act="vnewp"'},
+     {ic:'🔗',t:'सोशल / वीडियो लिंक',s:'Instagram, YouTube वगैरह',tone:'vio',attr:' data-act="vsub" data-v="vlinks"'},
+     {ic:'⚙️',t:'मेरा खाता',s:'ईमेल और पासवर्ड',tone:'info',attr:' data-act="vsub" data-v="vacct"'}];
+    body=(nw?'<p class="noticebar" role="status" style="margin-bottom:12px"><span aria-hidden="true">🔔</span><span class="nbt">'+nw+' नया ऑर्डर आया है — "आज के ऑर्डर" खोलें।</span></p>':'')+tiles(T,'वेंडर के विकल्प');
+  }
+  return head+'<div class="obody">'+body+'</div>';
+}
+function vVendorList(P){
+  return P.length?'<ul class="feed">'+P.map(p=>'<li style="grid-template-columns:minmax(0,1fr)"><span class="cprod" style="border:0;padding:0">'+spThumb(p,'cpt')+'<span class="cpi"><b>'+esc(p.name)+'</b> '+(p.active?'':'<span class="pill mute">बंद</span>')+'<span class="muted sm">'+esc(varsText(p))+'</span></span></span><span class="row" style="margin-top:6px"><button class="btn alt sm" type="button" data-act="vedit" data-id="'+p.id+'">बदलें</button><button class="btn alt sm" type="button" data-act="vtog" data-id="'+p.id+'">'+(p.active?'बंद करें':'चालू करें')+'</button><button class="btn alt sm" type="button" data-act="vdel" data-id="'+p.id+'">हटाएँ</button></span></li>').join('')+'</ul>':'<p class="muted sm">अभी कोई प्रोडक्ट नहीं जोड़ा।</p>';
+}
+function vVendorForm(v){
+  const P=(stS().list||[]),ed=ui.vEdit?P.find(p=>p.id===ui.vEdit):null;
   const wear=v.kind==='wear',f=Object.assign({},ed||{name:'',descr:'',gender:'unisex',variants:[]},ui.vF||{});
   const ph=ui.vPhotos||[];
   const SZ=ui.vSz||{},szs=Object.keys(SZ);
@@ -2383,11 +2489,7 @@ function vVendor0(){
    +'<div class="szr" style="margin-top:8px"><input id="vnew" maxlength="24" placeholder="'+(wear?'दूसरा साइज़ जोड़ें':'विकल्प का नाम, जैसे 10 kg जोड़ी')+'" aria-label="नया विकल्प"><button type="button" class="btn alt sm" data-act="vsadd">+ जोड़ें</button></div>'
    +(szs.length?'<div class="szl">'+prow+'</div><div class="szr" style="margin-top:6px"><span class="muted sm">सबका एक रेट:</span><span class="muted">₹</span><input id="vall" inputmode="numeric" maxlength="7" placeholder="रेट" aria-label="सबका एक रेट"><button type="button" class="btn alt sm" data-act="vsall">सब में भरें</button></div>':'<p class="muted sm" style="margin-top:6px">ऊपर से साइज़ चुनें।</p>')+'</div>'
    +'<div class="row"><button class="btn gold" type="submit">'+(ed?'बदलाव सेव करें':'प्रोडक्ट जोड़ें')+'</button>'+(ed?'<button class="btn alt" type="button" data-act="vcancel">रद्द करें</button>':'')+'</div></form>';
-  const list=P.length?'<ul class="feed">'+P.map(p=>'<li style="grid-template-columns:minmax(0,1fr)"><span class="cprod" style="border:0;padding:0">'+spThumb(p,'cpt')+'<span class="cpi"><b>'+esc(p.name)+'</b> '+(p.active?'':'<span class="pill mute">बंद</span>')+'<span class="muted sm">'+esc(varsText(p))+'</span></span></span><span class="row" style="margin-top:6px"><button class="btn alt sm" type="button" data-act="vedit" data-id="'+p.id+'">बदलें</button><button class="btn alt sm" type="button" data-act="vtog" data-id="'+p.id+'">'+(p.active?'बंद करें':'चालू करें')+'</button><button class="btn alt sm" type="button" data-act="vdel" data-id="'+p.id+'">हटाएँ</button></span></li>').join('')+'</ul>':'<p class="muted sm">अभी कोई प्रोडक्ट नहीं जोड़ा।</p>';
-  return '<div class="ohead"><div><p class="eyebrow">वेंडर पैनल</p><h1>'+esc(v.name)+'</h1><p class="muted"><span class="num">'+esc(v.code)+'</span> · '+k[1]+' '+k[2]+'</p></div></div>'
-   +'<div class="cols"><div class="stack"><section class="panel"><h2>'+(ed?'प्रोडक्ट बदलें':'नया प्रोडक्ट जोड़ें')+'</h2><p class="muted sm" style="margin-bottom:10px">आपके प्रोडक्ट जिम ओनर'+(wear?', मेंबर':'')+' और एडमिन सबको फ़ोटो के साथ दिखेंगे।</p>'+form+'</section>'
-   +'<section class="panel"><h2>मेरे प्रोडक्ट</h2>'+list+'</section></div>'
-   +'<div class="stack"><section class="panel"><h2>ऑर्डर '+(nw?'<span class="livetag">'+nw+' नए</span>':'')+'</h2>'+(O.length?ordersPanel(O,false):'<p class="muted sm">अभी कोई ऑर्डर नहीं आया।</p>')+'</section></div></div>';
+  return '<p class="muted sm" style="margin-bottom:10px">आपके प्रोडक्ट जिम ओनर'+(wear?', मेंबर':'')+' और एडमिन सबको फ़ोटो के साथ दिखेंगे।</p>'+form;
 }
 /* ----- admin: vendors ----- */
 function storeVendors(){
@@ -2696,12 +2798,6 @@ function wheelSVG(W,deg,spinCls){
   return '<svg viewBox="0 0 320 320" role="img" aria-label="ऑफ़र चक्का"><g id="wg" class="wgp" style="transform-origin:160px 160px;transform:rotate('+(deg||0)+'deg)">'+seg+'</g>'
     +'<circle cx="160" cy="160" r="150" fill="none" stroke="#fff" stroke-width="5"/><circle cx="160" cy="160" r="22" fill="#fff" stroke="#e03131" stroke-width="4"/><text x="160" y="165" text-anchor="middle" font-size="12" font-weight="800" fill="#e03131">SP</text></svg>';
 }
-const BOOKURL='https://shinepro360.github.io/Booking/';
-function vBook(){
-  return '<section class="panel"><h2>📅 बुक डीप क्लीनिंग सर्विस</h2><p class="muted sm">नीचे ही अपनी डीप क्लीनिंग की तारीख़ बुक करें। पेज न खुले या छोटा लगे तो बटन से नई विंडो में खोलें।</p>'
-   +'<p class="row"><a class="btn gold sm" href="'+BOOKURL+'" target="_blank" rel="noopener">नई विंडो में खोलें</a></p>'
-   +'<iframe class="bookfr" src="'+BOOKURL+'" title="ShinePro360 बुकिंग" loading="lazy"></iframe></section>';
-}
 function offOn(){return (S.wheel||[]).length>0||((S.offer&&S.offer.coupons)||[]).some(c=>!c.used&&!c.expired)}
 function vOffer(){
   const W=S.wheel||[],st=S.offer||{spins:0,coupons:[]},res=ui.ores,sp=Number(st.spins)||0;
@@ -2764,6 +2860,559 @@ function offerAdmin(){
    +'<div class="full row"><button class="btn gold" type="submit">'+(ed?'बदलाव सेव करें':'ऑफ़र जोड़ें')+'</button>'+(ed?'<button class="btn alt" type="button" data-act="ocancel">रद्द करें</button>':'')+'</div></form></section>';
   const rc=O.recent||[];
   h+='<section class="panel" style="margin-top:16px"><h2>हाल में जीते कोड</h2>'+(rc.length?'<ul class="ocl">'+rc.map(c=>'<li><span><b class="num">'+esc(c.code)+'</b> · '+esc(c.label)+'<br><span class="muted sm">'+esc(c.gym)+' · '+fd(new Date(c.at))+'</span></span><span class="pill '+(c.used?'ok':'')+'">'+(c.used?'इस्तेमाल हुआ':'बाकी')+'</span></li>').join('')+'</ul>':'<p class="muted sm">अभी किसी ने नहीं जीता।</p>')+'</section>';
+  return h;
+}
+
+/* ---------- ShinePro360 बुकिंग (ऐप के अंदर) ---------- */
+const BK={vals:{},tab:'book',sel:'',view:0,info:null,pre:null,pf:0};
+const BK_TPL="<p class=\"bk-note\" data-i18n=\"tagline\">x</p><nav class=\"bk-tabs\" aria-label=\"Sections\">\n  <button type=\"button\" data-tab=\"book\" data-i18n=\"tab_book\">x</button>\n  <button type=\"button\" data-tab=\"amc\" data-i18n=\"tab_amc\">x</button>\n  <button type=\"button\" data-tab=\"products\" data-i18n=\"tab_prod\">x</button>\n  <button type=\"button\" data-tab=\"enquiry\" data-i18n=\"tab_enq\">x</button>\n</nav>\n\n\n<section id=\"bk_tab-book\">\n<form id=\"bk_form\" class=\"bk-card\" novalidate>\n  <div id=\"bk_topErr\" class=\"bk-banner bk-bad\" hidden></div>\n  <div><label for=\"bk_customer_name\" data-i18n=\"l_name\">x</label>\n    <input type=\"text\" id=\"bk_customer_name\" maxlength=\"100\" autocomplete=\"name\"><div class=\"bk-err\" data-for=\"bk_customer_name\"></div></div>\n  <div><label for=\"bk_gym_name\" data-i18n=\"l_gym\">x</label>\n    <input type=\"text\" id=\"bk_gym_name\" maxlength=\"150\"><div class=\"bk-err\" data-for=\"bk_gym_name\"></div></div>\n  <div><label for=\"bk_phone\"><span data-i18n=\"l_phone\">x</span> <span class=\"bk-hint\" data-i18n=\"h_phone\">x</span></label>\n    <input type=\"tel\" id=\"bk_phone\" inputmode=\"numeric\" maxlength=\"14\" autocomplete=\"tel\"><div class=\"bk-err\" data-for=\"bk_phone\"></div></div>\n  <div><label for=\"bk_city\" data-i18n=\"l_city\">x</label>\n    <input type=\"text\" id=\"bk_city\" maxlength=\"80\" value=\"Kanpur\"><div class=\"bk-err\" data-for=\"bk_city\"></div></div>\n  <div><label for=\"bk_address\" data-i18n=\"l_addr\">x</label>\n    <textarea id=\"bk_address\" maxlength=\"300\"></textarea><div class=\"bk-err\" data-for=\"bk_address\"></div></div>\n  <div><label for=\"bk_service\" data-i18n=\"l_service\">x</label>\n    <select id=\"bk_service\">\n      <option value=\"\" data-i18n=\"choose\">x</option>\n      <option value=\"Floor Care Service\">Floor Care Service (₹3 / sq ft)</option>\n      <option value=\"Full Deep Cleaning\">Full Deep Cleaning (₹5 / sq ft)</option>\n    </select><div class=\"bk-err\" data-for=\"bk_service\"></div></div>\n\n  <div id=\"bk_areaBox\" hidden>\n    <label for=\"bk_area_sqft\"><span data-i18n=\"l_area\">x</span> <span class=\"bk-hint\" data-i18n=\"h_area\">x</span></label>\n    <input type=\"number\" id=\"bk_area_sqft\" inputmode=\"numeric\" min=\"1\" max=\"1000000\" step=\"1\">\n    <div class=\"bk-err\" data-for=\"bk_area_sqft\"></div>\n  </div>\n\n  <div id=\"bk_addons\" class=\"bk-addons\" hidden>\n    <span class=\"bk-lbl\" style=\"margin:0\" data-i18n=\"l_addons\">x</span>\n    <label class=\"bk-chk\" for=\"bk_ad_dumb\" style=\"margin:0\"><input type=\"checkbox\" id=\"bk_ad_dumb\"><span data-i18n=\"ad_dumb\">x</span></label>\n    <div id=\"bk_mirrorBox\" class=\"bk-addons\">\n      <label class=\"bk-chk\" for=\"bk_ad_mirror\" style=\"margin:0\"><input type=\"checkbox\" id=\"bk_ad_mirror\"><span data-i18n=\"ad_mirror\">x</span></label>\n      <div id=\"bk_mirrorArea\" hidden>\n        <label for=\"bk_mirror_sqft\" data-i18n=\"l_mirror_area\">x</label>\n        <input type=\"number\" id=\"bk_mirror_sqft\" inputmode=\"numeric\" min=\"1\" max=\"100000\" step=\"1\">\n        <div class=\"bk-err\" data-for=\"bk_mirror_sqft\"></div>\n      </div>\n    </div>\n  </div>\n  <div id=\"bk_deepNote\" class=\"bk-note\" hidden data-i18n=\"deepNote\">x</div>\n\n  <div id=\"bk_est\" class=\"bk-est\" hidden></div>\n\n  <div>\n    <span class=\"bk-lbl\" data-i18n=\"l_date\">x</span>\n    <div class=\"bk-cal\" id=\"bk_cal\">\n      <div class=\"bk-cal-head\">\n        <button type=\"button\" class=\"bk-nav\" id=\"bk_prev\" aria-label=\"Previous month\">‹</button>\n        <b id=\"bk_monthName\"></b>\n        <button type=\"button\" class=\"bk-nav\" id=\"bk_next\" aria-label=\"Next month\">›</button>\n      </div>\n      <div class=\"bk-grid\" id=\"bk_dows\"></div>\n      <div class=\"bk-grid\" id=\"bk_days\"></div>\n      <div class=\"bk-legend\">\n        <span><i style=\"background:var(--card);border:1px solid var(--line)\"></i><span data-i18n=\"lg_free\">x</span></span>\n        <span><i style=\"background:var(--booked)\"></i><span data-i18n=\"lg_booked\">x</span></span>\n        <span><i style=\"background:var(--sel)\"></i><span data-i18n=\"lg_sel\">x</span></span>\n        <span><i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i><span data-i18n=\"lg_hot\">x</span></span>\n      </div>\n      <div class=\"bk-note\" style=\"margin-top:8px\" id=\"bk_offerInfo\"></div>\n    </div>\n    <div class=\"bk-picked\" id=\"bk_picked\"></div>\n    <div class=\"bk-note\" id=\"bk_twoDay\" hidden data-i18n=\"twoDay\">x</div>\n    <div class=\"bk-err\" data-for=\"bk_preferred_date\"></div>\n    <div id=\"bk_calErr\" class=\"bk-note\" hidden data-i18n=\"calErr\">x</div>\n  </div>\n\n  <div><label for=\"bk_notes\" data-i18n=\"l_notes\">x</label>\n    <textarea id=\"bk_notes\" maxlength=\"500\"></textarea></div>\n\n  <div class=\"bk-terms\">\n    <b data-i18n=\"t_title\">x</b>\n    <ul>\n      <li data-i18n-html=\"t1\">x</li>\n      <li data-i18n-html=\"t2\">x</li>\n      <li data-i18n-html=\"t3\">x</li>\n    </ul>\n  </div>\n  <div class=\"bk-hp\" aria-hidden=\"true\"><label for=\"bk_website\">Website</label><input type=\"text\" id=\"bk_website\" name=\"website\" tabindex=\"-1\" autocomplete=\"off\"></div>\n  <label class=\"bk-chk\" for=\"bk_agree\"><input type=\"checkbox\" id=\"bk_agree\"><span data-i18n=\"agree\">x</span></label>\n  <div class=\"bk-err\" data-for=\"bk_agree\"></div>\n  <button class=\"bk-btn\" id=\"bk_submit\" type=\"submit\" data-i18n=\"send\">x</button>\n</form>\n\n<section id=\"bk_success\" class=\"bk-card bk-done\" hidden>\n  <div class=\"bk-tick\" aria-hidden=\"true\">✓</div>\n  <h2 style=\"margin:0;font-family:var(--font-display)\" data-i18n=\"ok_title\">x</h2>\n  <div data-i18n=\"ok_ref\">x</div>\n  <div class=\"bk-ref\" id=\"bk_refCode\"></div>\n  <p style=\"margin:0\" data-i18n-html=\"ok_p1\">x</p>\n  <p class=\"bk-note\" style=\"margin:0\" data-i18n=\"ok_p2\">x</p>\n</section>\n</section>\n\n\n<section id=\"bk_tab-amc\" hidden>\n<form id=\"bk_amcForm\" class=\"bk-card\" novalidate data-kind=\"amc\">\n  <h2 class=\"bk-t\" data-i18n=\"amc_title\">x</h2>\n  <div class=\"bk-note\" data-i18n=\"amc_note\">x</div>\n  <div id=\"bk_amc_top\" class=\"bk-banner bk-bad\" hidden></div>\n  <div>\n    <span class=\"bk-lbl\" data-i18n=\"l_plan\">x</span>\n    <div style=\"display:flex;flex-direction:column;gap:10px\">\n      <label class=\"bk-plan\" for=\"bk_plan_e\"><input type=\"radio\" name=\"plan\" id=\"bk_plan_e\" value=\"Essential Care\"><div class=\"bk-body\"><div class=\"bk-h\"><b>Essential Care</b><span class=\"bk-pr\">₹3,000<span class=\"bk-hint\" data-i18n=\"per_month\">x</span></span></div><div class=\"bk-d\" data-i18n=\"pl_e\">x</div></div></label>\n      <label class=\"bk-plan\" for=\"bk_plan_a\"><input type=\"radio\" name=\"plan\" id=\"bk_plan_a\" value=\"Advanced Care\"><div class=\"bk-body\"><div class=\"bk-h\"><b>Advanced Care</b><span class=\"bk-pr\">₹4,500<span class=\"bk-hint\" data-i18n=\"per_month\">x</span></span></div><div class=\"bk-d\" data-i18n=\"pl_a\">x</div></div></label>\n      <label class=\"bk-plan\" for=\"bk_plan_c\"><input type=\"radio\" name=\"plan\" id=\"bk_plan_c\" value=\"Complete Care\"><div class=\"bk-body\"><div class=\"bk-h\"><b>Complete Care</b><span class=\"bk-pr\">₹5,000<span class=\"bk-hint\" data-i18n=\"per_month\">x</span></span></div><div class=\"bk-d\" data-i18n=\"pl_c\">x</div></div></label>\n    </div>\n    <div class=\"bk-err\" data-for=\"bk_amc_plan\"></div>\n  </div>\n  <div><label for=\"bk_amc_area\"><span data-i18n=\"l_area\">x</span> <span class=\"bk-hint\" data-i18n=\"h_area\">x</span></label>\n    <input type=\"number\" id=\"bk_amc_area\" inputmode=\"numeric\" min=\"1\" max=\"1000000\" step=\"1\"><div class=\"bk-err\" data-for=\"bk_amc_area\"></div>\n    <div id=\"bk_amc_est\" class=\"bk-note\" style=\"margin-top:6px\" hidden></div></div>\n  <div class=\"bk-common\" data-p=\"amc\"></div>\n  <div><label for=\"bk_amc_details\"><span data-i18n=\"l_notes\">x</span></label><textarea id=\"bk_amc_details\" maxlength=\"800\"></textarea></div>\n  <button class=\"bk-btn\" type=\"submit\" data-i18n=\"send_lead\">x</button>\n</form>\n</section>\n\n\n<section id=\"bk_tab-products\" hidden>\n<form id=\"bk_prodForm\" class=\"bk-card\" novalidate data-kind=\"product\">\n  <h2 class=\"bk-t\" data-i18n=\"prod_title\">x</h2>\n  <div class=\"bk-note\" data-i18n=\"prod_note\">x</div>\n  <div id=\"bk_prod_top\" class=\"bk-banner bk-bad\" hidden></div>\n  <div style=\"display:flex;flex-direction:column;gap:10px\" id=\"bk_prodList\"></div>\n  <div class=\"bk-err\" data-for=\"bk_prod_items\"></div>\n  <div class=\"bk-common\" data-p=\"prod\"></div>\n  <div><label for=\"bk_prod_details\"><span data-i18n=\"l_addr_opt\">x</span></label><textarea id=\"bk_prod_details\" maxlength=\"500\"></textarea></div>\n  <button class=\"bk-btn\" type=\"submit\" data-i18n=\"send_lead\">x</button>\n</form>\n</section>\n\n\n<section id=\"bk_tab-enquiry\" hidden>\n<form id=\"bk_enqForm\" class=\"bk-card\" novalidate data-kind=\"enquiry\">\n  <h2 class=\"bk-t\" data-i18n=\"enq_title\">x</h2>\n  <div id=\"bk_enq_top\" class=\"bk-banner bk-bad\" hidden></div>\n  <div class=\"bk-common\" data-p=\"enq\"></div>\n  <div><label for=\"bk_enq_details\" data-i18n=\"l_msg\">x</label><textarea id=\"bk_enq_details\" maxlength=\"800\"></textarea>\n    <div class=\"bk-err\" data-for=\"bk_enq_details\"></div></div>\n  <button class=\"bk-btn\" type=\"submit\" data-i18n=\"send_lead\">x</button>\n</form>\n</section>\n\n\n<section id=\"bk_leadOk\" class=\"bk-card bk-done\" hidden>\n  <div class=\"bk-tick\" aria-hidden=\"true\">✓</div>\n  <h2 style=\"margin:0;font-family:var(--font-display)\" data-i18n=\"lead_ok_title\">x</h2>\n  <div class=\"bk-ref\" id=\"bk_leadRef\"></div>\n  <p style=\"margin:0\" data-i18n=\"lead_ok_p\">x</p>\n  <button class=\"bk-btn bk-sec\" type=\"button\" id=\"bk_leadAgain\" data-i18n=\"again\">x</button>\n</section>\n\n<footer data-i18n=\"footer\">x</footer>";
+function mountBook(){
+  const root=document.getElementById('bkroot');if(!root)return;
+  if(!BK.pf){BK.pf=1;if(S.role==='owner'){const g=gOwn()||{};BK.pre={customer_name:g.owner||'',gym_name:g.name||'',phone:g.phone||'',city:'Kanpur',address:g.address||''}}}
+  root.innerHTML=BK_TPL;
+  (function(){
+
+  // ===== दाम और ऑफ़र (यहाँ बदलें) =====
+  var RATES = {"Floor Care Service":3, "Full Deep Cleaning":5};   // ₹ प्रति वर्ग फ़ुट
+  var MIRROR_RATE = 1.5, DUMBBELL_PRICE = 1500;
+  // ऑफ़र की सेटिंग एडमिन पैनल से बदलती है और सर्वर से आती है। नीचे सिर्फ़ शुरुआती (बैकअप) मान हैं।
+  var OFF = {base_pct:5, base_until:"2026-11-30", weekday_pct:{"2":10,"4":10}};
+  // ====================================
+  function applyInfo(j){
+    if(j.offers && typeof j.offers==="object") OFF=j.offers;
+    if(j.rates){RATES={"Floor Care Service":+j.rates.floor,"Full Deep Cleaning":+j.rates.deep};MIRROR_RATE=+j.rates.mirror;DUMBBELL_PRICE=+j.rates.dumbbell}
+    booked={}; (j.booked_days||[]).forEach(function(d){booked[String(d).slice(0,10)]=1});
+  }
+  function offerPct(s){
+    if(!s) return 0;
+    var a=s.split("-"), wd=new Date(Date.UTC(+a[0],+a[1]-1,+a[2])).getUTCDay();
+    var p=+((OFF.weekday_pct||{})[wd]||0);
+    var bp=+OFF.base_pct||0;
+    if(bp>0 && (!OFF.base_until || s<=OFF.base_until)) p=Math.max(p,bp);
+    return Math.max(0,Math.min(20,p));
+  }
+  function offerText(){
+    var names=T[LANG].wd, by={};
+    for(var d=0;d<7;d++){var p=+((OFF.weekday_pct||{})[d]||0); if(p>0)(by[p]=by[p]||[]).push(names[d])}
+    var parts=Object.keys(by).sort(function(x,y){return y-x}).map(function(p){return by[p].join(", ")+" "+p+"%"});
+    var bp=+OFF.base_pct||0;
+    if(!parts.length && bp<=0) return "";
+    var s=t("oi_head")+" ";
+    if(parts.length) s+=parts.join("; ")+". ";
+    if(bp>0) s+=t("oi_base")(parts.length>0,bp,OFF.base_until?fmt(OFF.base_until):"")+" ";
+    return s+t("oi_full");
+  }
+
+  var PRODUCTS = ["Gym Rubber Floor Cleaner","Gym Floor Polish","Dumbbell & Weight Plate Cleaner and Polish","Normal Floor Cleaner","Hand Wash Liquid"];
+
+  var T = {
+    hi:{
+      tagline:"जिम की सफ़ाई सेवा – कानपुर। फ़ॉर्म भरें, हम आपको कॉल करेंगे।",
+      tab_book:"ऑर्डर बुक करें", tab_amc:"AMC प्लान", tab_prod:"प्रोडक्ट", tab_enq:"पूछताछ",
+      l_name:"आपका नाम", l_gym:"जिम का नाम", l_phone:"मोबाइल नंबर", h_phone:"(10 अंक, WhatsApp वाला हो तो बेहतर)",
+      l_city:"शहर", l_addr:"जिम का पूरा पता", l_service:"सेवा चुनें", choose:"-- चुनें --",
+      l_area:"जिम का क्षेत्रफल", h_area:"(वर्ग फ़ुट में)", opt:"(वैकल्पिक)",
+      l_addons:"ऐड-ऑन (वैकल्पिक)",
+      ad_dumb:"Dumbbell व Weight Plates सफ़ाई (+₹1,500, 30 dumbbell और 30 plates तक)",
+      ad_mirror:"Mirror / Glass सफ़ाई (₹1.50 प्रति वर्ग फ़ुट)",
+      l_mirror_area:"Mirror / Glass का क्षेत्रफल (वर्ग फ़ुट)",
+      deepNote:"Full Deep Cleaning में Mirror/Glass और Equipment (Dumbbell समेत) की सफ़ाई पहले से शामिल है, अलग ऐड-ऑन की ज़रूरत नहीं।",
+      l_notes:"विशेष ज़रूरत (वैकल्पिक)",
+      l_date:"काम की तारीख चुनें", lg_free:"खाली", lg_booked:"बुक है", lg_sel:"आपकी चुनी", lg_hot:"छूट वाला दिन",
+      wd:["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"],
+      oi_head:"हर तारीख के नीचे लिखा % उस दिन की छूट है।",
+      oi_base:function(other,p,u){return (other?"बाकी दिन ":"सभी दिन ")+p+"%"+(u?" ("+u+" तक, सीमित समय का ऑफ़र)":"")+"।"},
+      oi_full:"छूट पूरी रकम पर लगती है।",
+      twoDay:"1500 वर्ग फ़ुट से बड़े जिम में काम 2 दिन चलता है, इसलिए चुनी तारीख और अगली तारीख दोनों खाली होनी चाहिए।",
+      calErr:"बुक हो चुकी तारीखें अभी लोड नहीं हो पाईं। फिर भी आप तारीख चुन सकते हैं, हम कॉल पर पक्का करेंगे।",
+      t_title:"ज़रूरी बातें",
+      t1:"फ़ॉर्म भरने पर तारीख <b>24 घंटे</b> के लिए रोकी जाती है। इस बीच हम आपको कॉल करेंगे।",
+      t2:"तारीख पक्की करने के लिए कुल रकम का <b>20% एडवांस</b> UPI QR से देना होगा। 24 घंटे में एडवांस न मिला तो तारीख दूसरे ग्राहक के लिए खुल जाएगी।",
+      t3:"काम से कम <b>8 घंटे पहले</b> रद्द करना हो तो हमें फ़ोन करें। रद्द केवल फ़ोन पर होगा। एडवांस का <b>20% काटकर बाकी वापस</b> होगा (उदाहरण: ₹500 एडवांस पर ₹400 वापस, ₹100 कटेंगे)।",
+      agree:"मैंने ऊपर की शर्तें पढ़ ली हैं और मैं सहमत हूँ।",
+      send:"बुकिंग भेजें", sending:"भेज रहे हैं...", send_lead:"भेजें",
+      ok_title:"बुकिंग मिल गई", ok_ref:"आपका रेफ़रेंस कोड",
+      ok_p1:"आपकी तारीख <b>24 घंटे</b> के लिए रोकी गई है। हम जल्द आपके नंबर पर कॉल करेंगे। कृपया फ़ोन उठाएँ।",
+      ok_p2:"यह रेफ़रेंस कोड कॉल पर बताइएगा। एडवांस मिलने के बाद ही तारीख पक्की मानी जाएगी।",
+      lead_ok_title:"धन्यवाद!", lead_ok_p:"आपकी जानकारी मिल गई। हम जल्द आपके नंबर पर कॉल करेंगे।", again:"नई जानकारी भेजें",
+      footer:"ShinePro360 · कानपुर",
+      amc_title:"मासिक AMC प्लान",
+      amc_note:"दाम 1,000 वर्ग फ़ुट के जिम के लिए प्रति माह हैं। बड़े क्षेत्र का दाम सहमत काम के हिसाब से कॉल पर बताया जाएगा।",
+      l_plan:"प्लान चुनें", per_month:"/माह",
+      pl_e:"महीने में 1 विज़िट। फ़्लोर वॉशिंग, सफ़ाई और पॉलिशिंग।",
+      pl_a:"महीने में 2 विज़िट। Floor Care + Dumbbell व Weight Plates सफ़ाई और डिटेलिंग।",
+      pl_c:"महीने में 2 विज़िट। विज़िट 1: Full Deep Cleaning और पूरे जिम की देखभाल। विज़िट 2: Floor Vacuum सफ़ाई और पॉलिशिंग।",
+      amc_big:"आपका जिम 1,000 वर्ग फ़ुट से बड़ा है। दाम कॉल पर तय होगा।",
+      prod_title:"प्रोडक्ट", prod_note:"जो चाहिए उस पर टिक करें और मात्रा लिखें। दाम और उपलब्धता हम कॉल पर बताएँगे।",
+      qty:"मात्रा", l_addr_opt:"डिलीवरी का पता (वैकल्पिक)",
+      enq_title:"पूछताछ", l_msg:"आपका सवाल या ज़रूरत",
+      months:["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"],
+      dows:["र","सो","मं","बु","गु","शु","श"],
+      picked:"चुनी हुई तारीख: ", offerWord:"छूट",
+      r_svc:"सेवा", r_add:"ऐड-ऑन", r_total:"कुल", r_disc:"छूट", r_final:"अनुमानित देय रकम", r_adv:"20% एडवांस",
+      r_note:"यह अनुमान है। अंतिम रकम जिम देखकर और कॉल पर पक्की होगी।",
+      e_name:"नाम लिखें।", e_gym:"जिम का नाम लिखें।", e_phone:"सही 10 अंक का मोबाइल नंबर लिखें।",
+      e_city:"शहर लिखें।", e_addr:"पता लिखें।", e_service:"सेवा चुनें।",
+      e_area:"क्षेत्रफल पूरी संख्या में लिखें, जैसे 1200।", e_mirror:"Mirror/Glass का क्षेत्रफल लिखें।",
+      e_date:"तारीख चुनें।", e_taken:"यह तारीख बुक है, दूसरी चुनें।", e_agree:"आगे बढ़ने के लिए सहमति ज़रूरी है।",
+      e_plan:"प्लान चुनें।", e_prod:"कम से कम एक प्रोडक्ट चुनें।", e_msg:"अपना सवाल लिखें।",
+      s_taken:"यह तारीख पहले से बुक है। दूसरी तारीख चुनें।",
+      s_phone:"इस नंबर की एक बुकिंग पहले से पुष्टि का इंतज़ार कर रही है। हम आपको कॉल करेंगे।",
+      s_429:"बहुत ज़्यादा कोशिशें हुईं। कृपया कुछ देर बाद फिर करें।",
+      s_400:"कुछ जानकारी सही नहीं है। कृपया फ़ॉर्म जाँचकर फिर भेजें।",
+      s_500:"जानकारी सेव नहीं हो पाई। कृपया थोड़ी देर बाद फिर कोशिश करें।",
+      s_net:"इंटरनेट की दिक्कत लग रही है। कनेक्शन देखकर फिर कोशिश करें।",
+      prev:"पिछला महीना", next:"अगला महीना"
+    },
+    en:{
+      tagline:"Gym cleaning services in Kanpur. Fill in a form and we will call you.",
+      tab_book:"Book order", tab_amc:"AMC plans", tab_prod:"Products", tab_enq:"Enquiry",
+      l_name:"Your name", l_gym:"Gym name", l_phone:"Mobile number", h_phone:"(10 digits, preferably your WhatsApp number)",
+      l_city:"City", l_addr:"Full gym address", l_service:"Select service", choose:"-- Select --",
+      l_area:"Gym area", h_area:"(in square feet)", opt:"(optional)",
+      l_addons:"Add-ons (optional)",
+      ad_dumb:"Dumbbell & weight plate cleaning (+₹1,500, up to 30 dumbbells and 30 plates)",
+      ad_mirror:"Mirror / glass cleaning (₹1.50 per sq ft)",
+      l_mirror_area:"Mirror / glass area (sq ft)",
+      deepNote:"Mirror/glass and equipment (including dumbbell) cleaning is already included in Full Deep Cleaning, so no separate add-ons are needed.",
+      l_notes:"Special requirements (optional)",
+      l_date:"Choose the work date", lg_free:"Available", lg_booked:"Booked", lg_sel:"Your pick", lg_hot:"Offer day",
+      wd:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+      oi_head:"The % under each date is that day's discount.",
+      oi_base:function(other,p,u){return (other?"Other days ":"All days ")+p+"%"+(u?" (until "+u+", limited-time offer)":"")+"."},
+      oi_full:"The discount applies to the full amount.",
+      twoDay:"Gyms above 1500 sq ft need 2 days of work, so the chosen date and the next date must both be free.",
+      calErr:"Booked dates could not be loaded right now. You can still pick a date and we will confirm on the call.",
+      t_title:"Important points",
+      t1:"After you submit, your date is held for <b>24 hours</b>. We will call you in that time.",
+      t2:"To confirm the date you must pay a <b>20% advance</b> of the total amount by UPI QR. If the advance is not received within 24 hours, the date opens up for other customers.",
+      t3:"To cancel, call us at least <b>8 hours before</b> the work. Cancellation is only by phone. <b>20% of the advance is deducted</b> and the rest is refunded (example: on a ₹500 advance, ₹400 is refunded and ₹100 is deducted).",
+      agree:"I have read the terms above and I agree.",
+      send:"Submit booking", sending:"Sending...", send_lead:"Send",
+      ok_title:"Booking received", ok_ref:"Your reference code",
+      ok_p1:"Your date is held for <b>24 hours</b>. We will call your number soon. Please pick up the call.",
+      ok_p2:"Please quote this reference code on the call. The date is confirmed only after the advance is received.",
+      lead_ok_title:"Thank you!", lead_ok_p:"We have received your details. We will call your number soon.", again:"Send another",
+      footer:"ShinePro360 · Kanpur",
+      amc_title:"Monthly AMC plans",
+      amc_note:"Prices are per month for a 1,000 sq ft gym. For a larger area the price is confirmed on the call, as per the agreed work.",
+      l_plan:"Choose a plan", per_month:"/month",
+      pl_e:"1 visit per month. Floor washing, cleaning and polishing.",
+      pl_a:"2 visits per month. Floor Care + dumbbell and weight plate cleaning and detailing.",
+      pl_c:"2 visits per month. Visit 1: Full Deep Cleaning and overall gym care. Visit 2: floor vacuum cleaning and polishing.",
+      amc_big:"Your gym is larger than 1,000 sq ft. The price will be confirmed on the call.",
+      prod_title:"Products", prod_note:"Tick what you need and enter the quantity. We will share price and availability on the call.",
+      qty:"Qty", l_addr_opt:"Delivery address (optional)",
+      enq_title:"Enquiry", l_msg:"Your question or requirement",
+      months:["January","February","March","April","May","June","July","August","September","October","November","December"],
+      dows:["S","M","T","W","T","F","S"],
+      picked:"Selected date: ", offerWord:"off",
+      r_svc:"Service", r_add:"Add-ons", r_total:"Total", r_disc:"Discount", r_final:"Estimated payable", r_adv:"20% advance",
+      r_note:"This is an estimate. The final amount is confirmed after inspection and on the call.",
+      e_name:"Enter your name.", e_gym:"Enter the gym name.", e_phone:"Enter a valid 10-digit mobile number.",
+      e_city:"Enter the city.", e_addr:"Enter the address.", e_service:"Select a service.",
+      e_area:"Enter the area as a whole number, e.g. 1200.", e_mirror:"Enter the mirror/glass area.",
+      e_date:"Choose a date.", e_taken:"This date is booked. Choose another.", e_agree:"You must agree to continue.",
+      e_plan:"Choose a plan.", e_prod:"Select at least one product.", e_msg:"Write your question.",
+      s_taken:"This date is already booked. Please choose another date.",
+      s_phone:"A booking for this number is already waiting for confirmation. We will call you.",
+      s_429:"Too many attempts. Please try again after some time.",
+      s_400:"Some details are not valid. Please check the form and submit again.",
+      s_500:"Could not save your details. Please try again in a little while.",
+      s_net:"There seems to be an internet problem. Check your connection and try again.",
+      prev:"Previous month", next:"Next month"
+    }
+  };
+
+  var LANG = (typeof lang!=="undefined" && lang==="en") ? "en" : "hi";
+  function t(k){return T[LANG][k]}
+  var $ = function(id){return document.getElementById("bk_"+id)};
+  function inr(n){return Math.round(n).toLocaleString("en-IN")}
+
+  // ---------- साझा फ़ील्ड (AMC / प्रोडक्ट / पूछताछ) ----------
+  root.querySelectorAll(".bk-common").forEach(function(c){
+    var p=c.getAttribute("data-p");
+    c.innerHTML =
+      '<div style="display:flex;flex-direction:column;gap:18px">'+
+      '<div><label for="bk_'+p+'_name" data-i18n="l_name">x</label><input type="text" id="bk_'+p+'_name" maxlength="100" autocomplete="name"><div class="bk-err" data-for="bk_'+p+'_name"></div></div>'+
+      '<div><label for="bk_'+p+'_phone"><span data-i18n="l_phone">x</span> <span class="bk-hint" data-i18n="h_phone">x</span></label><input type="tel" id="bk_'+p+'_phone" inputmode="numeric" maxlength="14" autocomplete="tel"><div class="bk-err" data-for="bk_'+p+'_phone"></div></div>'+
+      '<div><label for="bk_'+p+'_gym"><span data-i18n="l_gym">x</span> <span class="bk-hint" data-i18n="opt">x</span></label><input type="text" id="bk_'+p+'_gym" maxlength="150"></div>'+
+      '<div><label for="bk_'+p+'_city"><span data-i18n="l_city">x</span> <span class="bk-hint" data-i18n="opt">x</span></label><input type="text" id="bk_'+p+'_city" maxlength="80" value="Kanpur"></div>'+
+      '<div class="bk-hp" aria-hidden="true"><label for="bk_'+p+'_website">Website</label><input type="text" id="bk_'+p+'_website" tabindex="-1" autocomplete="off"></div>'+
+      '</div>';
+  });
+  PRODUCTS.forEach(function(name,i){
+    var l=document.createElement("label"); l.className="bk-prod"; l.setAttribute("for","bk_pr"+i);
+    l.innerHTML='<input type="checkbox" id="bk_pr'+i+'"><span></span><input type="number" id="bk_pq'+i+'" inputmode="numeric" min="1" max="1000" value="1" aria-label="Qty" disabled>';
+    l.querySelector("span").textContent=name;
+    $("prodList").appendChild(l);
+    $("pr"+i).addEventListener("change",function(){$("pq"+i).disabled=!this.checked; setErr("prod_items","")});
+  });
+
+  // ---------- तारीख़ें ----------
+  function istToday(){
+    var p = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+    var a = p.split("-"); return new Date(Date.UTC(+a[0],+a[1]-1,+a[2]));
+  }
+  function iso(d){return d.toISOString().slice(0,10)}
+  function addDays(d,n){return new Date(d.getTime()+n*86400000)}
+  var today = istToday(), minDate = addDays(today,1), maxDate = addDays(today,120);
+  var booked = {}, selected = BK.sel||"";
+  var view = BK.view?new Date(BK.view):new Date(Date.UTC(minDate.getUTCFullYear(),minDate.getUTCMonth(),1));
+
+  function needsTwoDays(){ return !!$("service").value && (+$("area_sqft").value)>1500; }
+  function isFree(s){
+    if(booked[s]) return false;
+    if(needsTwoDays()){ var n = iso(addDays(new Date(s+"T00:00:00Z"),1)); if(booked[n]) return false; }
+    return true;
+  }
+  function fmt(s){var a=s.split("-");return +a[2]+" "+t("months")[+a[1]-1]+" "+a[0]}
+
+  function render(){
+    BK.sel=selected; BK.view=view.getTime();
+    var y = view.getUTCFullYear(), m = view.getUTCMonth();
+    $("monthName").textContent = t("months")[m]+" "+y;
+    $("dows").innerHTML = t("dows").map(function(d){return '<div class="bk-dow">'+d+'</div>'}).join("");
+    var first = new Date(Date.UTC(y,m,1)).getUTCDay();
+    var count = new Date(Date.UTC(y,m+1,0)).getUTCDate();
+    var html = "";
+    for(var i=0;i<first;i++) html += '<div class="bk-day bk-blank"></div>';
+    for(var d=1; d<=count; d++){
+      var dt = new Date(Date.UTC(y,m,d)), s = iso(dt), cls = "bk-day", dis = false, badge = "";
+      if(dt<minDate || dt>maxDate){cls+=" bk-off"; dis=true}
+      else if(!isFree(s)){cls+=" bk-booked"; dis=true}
+      else {
+        var p = offerPct(s);
+        if(p>0){ badge='<small>'+p+'%</small>'; if(p>=10) cls+=" bk-hot"; }
+        if(s===selected) cls+=" bk-sel";
+      }
+      html += '<button type="button" class="'+cls+'" data-d="'+s+'"'+(dis?' disabled':'')+'>'+d+badge+'</button>';
+    }
+    $("days").innerHTML = html;
+    $("prev").disabled = (y===minDate.getUTCFullYear() && m<=minDate.getUTCMonth()) || (y<minDate.getUTCFullYear());
+    var maxV = new Date(Date.UTC(maxDate.getUTCFullYear(),maxDate.getUTCMonth(),1));
+    $("next").disabled = view>=maxV;
+    var po = offerPct(selected);
+    $("picked").textContent = selected ? t("picked")+fmt(selected)+(po?" · "+po+"% "+t("offerWord"):"") : "";
+    $("twoDay").hidden = !needsTwoDays();
+    var ot=offerText(); $("offerInfo").textContent=ot; $("offerInfo").hidden=!ot;
+  }
+
+  // ---------- रकम का अनुमान ----------
+  function calcQuote(){
+    var sv=$("service").value, a=+$("area_sqft").value;
+    if(!sv || !(a>0)) return null;
+    var base=a*RATES[sv], add=0;
+    if(sv==="Floor Care Service" && $("ad_dumb").checked) add+=DUMBBELL_PRICE;
+    if(sv==="Floor Care Service" && $("ad_mirror").checked){var m=+$("mirror_sqft").value; if(m>0) add+=m*MIRROR_RATE;}
+    var total=base+add, pct=offerPct(selected), fin=Math.round(total*(100-pct)/100);
+    return {base:base,add:add,total:total,pct:pct,fin:fin,adv:Math.round(fin*0.2)};
+  }
+  function updateEst(){
+    var q=calcQuote(), box=$("est");
+    if(!q){box.hidden=true;return}
+    var h='<div class="bk-r"><span>'+t("r_svc")+'</span><b>₹'+inr(q.base)+'</b></div>';
+    if(q.add>0) h+='<div class="bk-r"><span>'+t("r_add")+'</span><b>₹'+inr(q.add)+'</b></div>';
+    if(q.pct>0){
+      h+='<div class="bk-r"><span>'+t("r_total")+'</span><b>₹'+inr(q.total)+'</b></div>';
+      h+='<div class="bk-r bk-g"><span>'+t("r_disc")+' ('+q.pct+'%)</span><b>− ₹'+inr(q.total-q.fin)+'</b></div>';
+    }
+    h+='<div class="bk-r bk-f"><span>'+t("r_final")+'</span><b>₹'+inr(q.fin)+'</b></div>';
+    h+='<div class="bk-r"><span>'+t("r_adv")+'</span><b>₹'+inr(q.adv)+'</b></div>';
+    h+='<div class="bk-note" style="margin-top:6px">'+t("r_note")+'</div>';
+    box.innerHTML=h; box.hidden=false;
+  }
+  function refresh(){ updateEst(); if(selected && !isFree(selected)) selected=""; render(); }
+
+  function updateService(){
+    var v=$("service").value;
+    $("areaBox").hidden=!v; $("addons").hidden = v!=="Floor Care Service";
+    $("deepNote").hidden = v!=="Full Deep Cleaning";
+    if(v!=="Floor Care Service"){$("ad_dumb").checked=false;$("ad_mirror").checked=false;$("mirrorArea").hidden=true}
+    refresh();
+  }
+  $("service").addEventListener("change",updateService);
+  $("area_sqft").addEventListener("input",refresh);
+  $("ad_dumb").addEventListener("change",refresh);
+  $("ad_mirror").addEventListener("change",function(){$("mirrorArea").hidden=!this.checked; refresh()});
+  $("mirror_sqft").addEventListener("input",updateEst);
+
+  $("days").addEventListener("click",function(e){
+    var b=e.target.closest("button.bk-day"); if(!b||b.disabled) return;
+    selected=b.getAttribute("data-d"); setErr("preferred_date",""); updateEst(); render();
+  });
+  $("prev").onclick=function(){view=new Date(Date.UTC(view.getUTCFullYear(),view.getUTCMonth()-1,1)); render()};
+  $("next").onclick=function(){view=new Date(Date.UTC(view.getUTCFullYear(),view.getUTCMonth()+1,1)); render()};
+
+  function loadBooked(){
+    if(!sb){$("calErr").hidden=false;return}
+    sb.rpc("book_public_info").then(function(r){
+      var j=r&&r.data; if(!j||r.error) throw 0;
+      BK.info=j; applyInfo(j);
+      if(selected && !isFree(selected)) selected="";
+      $("calErr").hidden=true; updateEst(); render();
+    }).catch(function(){$("calErr").hidden=false});
+  }
+
+  // ---------- त्रुटि संदेश ----------
+  var lastErr={}, lastTop={};
+  function setErr(k,key){
+    var el=root.querySelector('.bk-err[data-for="'+k+'"]');
+    if(key) lastErr[k]=key; else delete lastErr[k];
+    if(el) el.textContent = key ? t(key) : "";
+  }
+  function clearErrs(scope){
+    scope.querySelectorAll(".bk-err").forEach(function(e){
+      var k=e.getAttribute("data-for"); delete lastErr[k]; e.textContent="";
+    });
+  }
+  function topErr(id,key,quiet){
+    lastTop[id]=key; var b=$(id); b.textContent=t(key); b.hidden=false;
+    if(!quiet) b.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+  function hideTop(id){delete lastTop[id]; $(id).hidden=true}
+  function normPhone(v){var d=String(v).replace(/\D/g,""); if(d.length===12&&d.indexOf("91")===0) d=d.slice(2); return d}
+  function okPhone(v){return /^[6-9]\d{9}$/.test(normPhone(v))}
+  function firstErr(scope){var f=scope.querySelector(".bk-err:not(:empty)"); if(f) f.scrollIntoView({behavior:"smooth",block:"center"})}
+
+  function post(body,done){
+    if(!sb){done({s:0,j:{}});return}
+    sb.rpc(body.type?"lead_submit":"book_submit",{p:body}).then(function(r){
+      if(r.error){done({s:500,j:{}});return}
+      var j=r.data||{};
+      if(j.result==="ok") done({s:201,j:{ok:true,reference:j.reference}});
+      else if(j.result==="taken") done({s:409,j:{error:"date"}});
+      else if(j.result==="phone") done({s:409,j:{error:"phone number"}});
+      else if(j.result==="rate") done({s:429,j:{}});
+      else if(j.result==="invalid") done({s:400,j:{}});
+      else done({s:500,j:{}});
+    }).catch(function(){done({s:0,j:{}})});
+  }
+  function failKey(o){
+    if(o.s===409){var m=(o.j&&o.j.error)||""; return m.indexOf("phone number")>=0?"s_phone":"s_taken"}
+    if(o.s===429) return "s_429";
+    if(o.s===400) return "s_400";
+    if(o.s===0) return "s_net";
+    return "s_500";
+  }
+
+  // ---------- बुकिंग भेजना ----------
+  var BUSY=false;
+  function validateBook(){
+    clearErrs($("form")); hideTop("topErr"); var ok=true;
+    function bad(k,m){setErr(k,m); ok=false}
+    if(!$("customer_name").value.trim()) bad("customer_name","e_name");
+    if(!$("gym_name").value.trim()) bad("gym_name","e_gym");
+    if(!okPhone($("phone").value)) bad("phone","e_phone");
+    if(!$("city").value.trim()) bad("city","e_city");
+    if(!$("address").value.trim()) bad("address","e_addr");
+    var sv=$("service").value;
+    if(!sv) bad("service","e_service");
+    else {
+      var a=$("area_sqft").value;
+      if(!/^\d+$/.test(a)||+a<1||+a>1000000) bad("area_sqft","e_area");
+      if(sv==="Floor Care Service" && $("ad_mirror").checked){
+        var mm=$("mirror_sqft").value; if(!/^\d+$/.test(mm)||+mm<1||+mm>100000) bad("mirror_sqft","e_mirror");
+      }
+    }
+    if(!selected) bad("preferred_date","e_date"); else if(!isFree(selected)) bad("preferred_date","e_taken");
+    if(!$("agree").checked) bad("agree","e_agree");
+    return ok;
+  }
+  $("form").addEventListener("submit",function(e){
+    e.preventDefault(); if(BUSY) return;
+    if(!validateBook()){firstErr($("form"));return}
+    var sv=$("service").value;
+    var body={
+      customer_name:$("customer_name").value.trim(), gym_name:$("gym_name").value.trim(),
+      phone:normPhone($("phone").value), city:$("city").value.trim(), address:$("address").value.trim(),
+      service:sv, area_sqft:+$("area_sqft").value, preferred_date:selected, website:$("website").value,
+      notes:$("notes").value.trim(),
+      addons:{dumbbell:(sv==="Floor Care Service"&&$("ad_dumb").checked), mirror_sqft:(sv==="Floor Care Service"&&$("ad_mirror").checked)?+$("mirror_sqft").value:0}
+    };
+    BUSY=true; $("submit").disabled=true; $("submit").textContent=t("sending");
+    post(body,function(o){
+      BUSY=false; $("submit").disabled=false; $("submit").textContent=t("send");
+      if(o.s===201&&o.j&&o.j.ok){
+        $("refCode").textContent=o.j.reference||"OK"; $("form").hidden=true; $("success").hidden=false;
+        window.scrollTo({top:0,behavior:"smooth"});
+      } else { topErr("topErr",failKey(o)); if(o.s===409) loadBooked(); }
+    });
+  });
+
+  // ---------- AMC / प्रोडक्ट / पूछताछ ----------
+  var LEADS={
+    amc:{form:"amcForm",p:"amc",top:"amc_top",
+      check:function(){
+        var ok=true;
+        if(!root.querySelector('input[name=plan]:checked')){setErr("amc_plan","e_plan");ok=false}
+        var a=$("amc_area").value; if(!/^\d+$/.test(a)||+a<1||+a>1000000){setErr("amc_area","e_area");ok=false}
+        return ok;
+      },
+      body:function(b){
+        b.plan=root.querySelector('input[name=plan]:checked').value;
+        b.area_sqft=+$("amc_area").value; b.details=$("amc_details").value.trim();
+      }},
+    prod:{form:"prodForm",p:"prod",top:"prod_top",
+      check:function(){
+        var any=PRODUCTS.some(function(_,i){return $("pr"+i).checked});
+        if(!any){setErr("prod_items","e_prod");return false}
+        var ok=true;
+        PRODUCTS.forEach(function(_,i){ if($("pr"+i).checked){var q=$("pq"+i).value; if(!/^\d+$/.test(q)||+q<1||+q>1000){ok=false;$("pq"+i).focus()}}});
+        if(!ok) setErr("prod_items","e_prod");
+        return ok;
+      },
+      body:function(b){
+        b.items=[]; PRODUCTS.forEach(function(n,i){ if($("pr"+i).checked) b.items.push({name:n,qty:+$("pq"+i).value}) });
+        b.details=$("prod_details").value.trim();
+      }},
+    enq:{form:"enqForm",p:"enq",top:"enq_top",
+      check:function(){ if(!$("enq_details").value.trim()){setErr("enq_details","e_msg");return false} return true },
+      body:function(b){ b.details=$("enq_details").value.trim() }}
+  };
+  var LBUSY=false;
+  Object.keys(LEADS).forEach(function(k){
+    var L=LEADS[k], f=$(L.form);
+    f.addEventListener("submit",function(e){
+      e.preventDefault(); if(LBUSY) return;
+      clearErrs(f); hideTop(L.top);
+      var ok=true;
+      if(!$(L.p+"_name").value.trim()){setErr(L.p+"_name","e_name");ok=false}
+      if(!okPhone($(L.p+"_phone").value)){setErr(L.p+"_phone","e_phone");ok=false}
+      if(!L.check()) ok=false;
+      if(!ok){firstErr(f);return}
+      var body={type:f.getAttribute("data-kind"),customer_name:$(L.p+"_name").value.trim(),phone:normPhone($(L.p+"_phone").value),
+        gym_name:$(L.p+"_gym").value.trim(),city:$(L.p+"_city").value.trim(),website:$(L.p+"_website").value};
+      L.body(body);
+      var btn=f.querySelector("button[type=submit]"); LBUSY=true; btn.disabled=true; btn.textContent=t("sending");
+      post(body,function(o){
+        LBUSY=false; btn.disabled=false; btn.textContent=t("send_lead");
+        if(o.s===201&&o.j&&o.j.ok){
+          $("leadRef").textContent=o.j.reference||"OK";
+          f.hidden=true; f.parentNode.appendChild($("leadOk")); $("leadOk").hidden=false; $("leadOk").setAttribute("data-from",L.form);
+          window.scrollTo({top:0,behavior:"smooth"});
+        } else topErr(L.top,failKey(o));
+      });
+    });
+  });
+  $("amcForm").addEventListener("input",function(e){
+    if(e.target.name==="plan") setErr("amc_plan","");
+    var a=+$("amc_area").value, n=$("amc_est");
+    if(a>1000){n.textContent=t("amc_big"); n.hidden=false; lastAmcBig=true} else {n.hidden=true; lastAmcBig=false}
+  });
+  var lastAmcBig=false;
+  $("leadAgain").onclick=function(){
+    var id=$("leadOk").getAttribute("data-from"); var f=$(id);
+    f.reset(); f.querySelectorAll('input[type=checkbox]').forEach(function(c){c.checked=false});
+    PRODUCTS.forEach(function(_,i){$("pq"+i).disabled=true});
+    ["amc","prod","enq"].forEach(function(p){ if($(p+"_city")&&f.contains($(p+"_city"))) $(p+"_city").value="Kanpur" });
+    $("amc_est").hidden=true;
+    f.hidden=false; $("leadOk").hidden=true;
+  };
+
+  // ---------- टैब ----------
+  var TABS=["book","amc","products","enquiry"];
+  function showTab(name){
+    if(TABS.indexOf(name)<0) name="book";
+    TABS.forEach(function(n){ $("tab-"+n).hidden = n!==name });
+    BK.tab=name; root.querySelectorAll(".bk-tabs button").forEach(function(b){b.className = b.getAttribute("data-tab")===name?"bk-on":""; b.setAttribute("aria-pressed",b.getAttribute("data-tab")===name)});
+    var lead=$("leadOk");
+    if(!lead.hidden && !$("tab-"+name).contains(lead)){
+      lead.hidden=true; var ff=$(lead.getAttribute("data-from")); if(ff) ff.hidden=false;
+    }
+  }
+  root.querySelectorAll(".bk-tabs button").forEach(function(b){
+    b.addEventListener("click",function(){ showTab(b.getAttribute("data-tab")); window.scrollTo({top:0}) });
+  });
+
+  // ---------- भाषा ----------
+  function applyLang(){
+    root.querySelectorAll("[data-i18n]").forEach(function(e){e.textContent=t(e.getAttribute("data-i18n"))});
+    root.querySelectorAll("[data-i18n-html]").forEach(function(e){e.innerHTML=t(e.getAttribute("data-i18n-html"))});
+    $("prev").setAttribute("aria-label",t("prev")); $("next").setAttribute("aria-label",t("next"));
+    if(!BUSY) $("submit").textContent=t("send");
+    root.querySelectorAll('#bk_amcForm button[type=submit],#bk_prodForm button[type=submit],#bk_enqForm button[type=submit]').forEach(function(b){ if(!LBUSY) b.textContent=t("send_lead") });
+    var so=$("service").options; so[1].textContent="Floor Care Service (\u20b9"+RATES["Floor Care Service"]+" / sq ft)"; so[2].textContent="Full Deep Cleaning (\u20b9"+RATES["Full Deep Cleaning"]+" / sq ft)";
+    updateEst(); render();
+    Object.keys(lastErr).forEach(function(k){setErr(k,lastErr[k])});
+    Object.keys(lastTop).forEach(function(id){topErr(id,lastTop[id],true)});
+    var n=$("amc_est"); if(!n.hidden) n.textContent=t("amc_big");
+  }
+
+  root.addEventListener("input",function(e){var x=e.target; if(x.id&&x.id.indexOf("bk_")===0) BK.vals[x.id]=(x.type==="checkbox"||x.type==="radio")?x.checked:x.value});
+  root.addEventListener("change",function(e){var x=e.target; if(x.id&&x.id.indexOf("bk_")===0) BK.vals[x.id]=(x.type==="checkbox"||x.type==="radio")?x.checked:x.value});
+  if(BK.info) applyInfo(BK.info);
+  var V=BK.vals; Object.keys(BK.pre||{}).forEach(function(k){ if(!(("bk_"+k) in V)) V["bk_"+k]=BK.pre[k] });
+  Object.keys(V).forEach(function(id){var x=document.getElementById(id); if(!x) return; if(x.type==="checkbox"||x.type==="radio") x.checked=!!V[id]; else x.value=V[id]});
+  $("mirrorArea").hidden=!$("ad_mirror").checked;
+  PRODUCTS.forEach(function(_,i){$("pq"+i).disabled=!$("pr"+i).checked});
+  applyLang(); updateService(); loadBooked(); showTab(BK.tab||"book");
+
+  })();
+}
+function vBookOwner(){return '<section class="panel"><h2>📅 बुक डीप क्लीनिंग सर्विस</h2><div class="bkp" id="bkroot"></div></section>'}
+function vBookPub(){return '<p style="margin:12px 0"><button type="button" class="lnk" data-act="bkpback">‹ लॉगिन पर वापस</button></p><section class="panel" style="max-width:560px;margin:0 auto"><h2>📅 ShinePro360 बुकिंग</h2><div class="bkp" id="bkroot"></div></section>'}
+const BKST={pending:['इंतज़ार में','warn'],confirmed:['पक्की','ok'],cancelled:['रद्द','bad'],expired:['समय खत्म','mute']};
+const BKF=[['pending','इंतज़ार में'],['confirmed','पक्की'],['cancelled','रद्द'],['expired','समय खत्म'],['all','सब']];
+const BKKIND={enquiry:'पूछताछ',amc:'AMC प्लान',product:'प्रोडक्ट'};
+const BKWD=['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
+function bkDate(x){if(!x)return '-';const a=String(x).slice(0,10).split('-');return a[2]+'/'+a[1]+'/'+a[0]}
+function bkDT(x){return x?new Date(x).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'-'}
+function bkRow(k,v){return '<b>'+k+'</b><span>'+v+'</span>'}
+function bkPhone(p){return '<a href="tel:+91'+esc(p)+'">'+esc(p)+'</a> <a target="_blank" rel="noopener" href="https://wa.me/91'+esc(p)+'">WhatsApp</a>'}
+function bkCard(b){
+  const st=BKST[b.status]||['','mute'],pct=Number(b.discount_pct)||0,add=b.addons||{};
+  let est=b.quoted_amount!=null?inr(b.quoted_amount)+(pct?' ('+pct+'% छूट के बाद)':'')+' (20% = '+inr(b.quoted_amount*0.2)+')':'कॉल पर तय करें';
+  let g=bkRow('नाम',esc(b.customer_name))+bkRow('फ़ोन',bkPhone(b.phone))+bkRow('शहर/पता',esc(b.city)+', '+esc(b.address))
+    +bkRow('सेवा',esc(b.service)+' · '+esc(b.area_sqft)+' sqft'+(add.dumbbell?' · Dumbbell/Plates':'')+(add.mirror_sqft?' · Mirror '+esc(add.mirror_sqft)+' sqft':''))
+    +bkRow('तारीख',bkDate(b.preferred_date)+(Number(b.days)>1?' (+1 दिन)':''))+bkRow('अनुमान',est)+(b.notes?bkRow('नोट',esc(b.notes)):'')
+    +bkRow('एडवांस',b.advance_paid?'प्राप्त '+inr(b.advance_amount||0):'प्राप्त नहीं');
+  if(b.status==='pending')g+=bkRow('होल्ड (तक)',bkDT(b.hold_expires_at));
+  if(b.status==='cancelled'&&b.refund_amount!=null)g+=bkRow('वापसी',inr(b.refund_amount));
+  let act='';
+  if(b.status==='pending')act+='<form data-form="bkconf" data-id="'+b.id+'" class="frm one" style="margin-top:8px"><div><label for="adv'+b.id+'">मिला एडवांस (₹)</label><input id="adv'+b.id+'" name="adv" type="number" inputmode="numeric" min="1" value="'+(b.quoted_amount!=null?Math.round(b.quoted_amount*0.2):'')+'" required></div><div><button class="btn gold" type="submit">एडवांस मिला · पक्की करें</button></div></form>';
+  if(b.status==='pending'||b.status==='confirmed'){
+    if(ui.bkc===b.id)act+='<form data-form="bkcanc" data-id="'+b.id+'" class="frm one" style="margin-top:8px"><div><label for="rf'+b.id+'">वापस की रकम (₹, 0 भी चलेगा)</label><input id="rf'+b.id+'" name="refund" type="number" inputmode="numeric" min="0" value="'+(b.advance_paid&&b.advance_amount?Math.round(b.advance_amount*0.8):0)+'"></div><p class="muted sm">नियम: एडवांस का 20% कटता है, यानी 80% वापस।</p><div class="row"><button class="btn alt" type="submit">हाँ, रद्द कर दो</button><button class="btn alt" type="button" data-act="bkcno">वापस</button></div></form>';
+    else act+='<p class="row" style="margin-top:8px"><button class="btn alt sm" type="button" data-act="bkcpanel" data-id="'+b.id+'">रद्द करें</button></p>';
+  }
+  return '<li style="grid-template-columns:minmax(0,1fr)"><span><b>'+esc(b.gym_name)+'</b> <span class="muted sm num">'+esc(b.ref)+'</span> <span class="pill '+st[1]+'">'+st[0]+'</span><span class="bkadm">'+g+'</span>'+act+'</span></li>';
+}
+function bkLead(l){
+  const done=l.status==='done';
+  return '<li style="grid-template-columns:minmax(0,1fr)"><span><b>'+(BKKIND[l.kind]||esc(l.kind))+'</b> <span class="muted sm num">'+esc(l.ref)+'</span> <span class="pill '+(done?'ok':'warn')+'">'+(done?'हो गया':'नई')+'</span><span class="bkadm">'
+   +bkRow('नाम',esc(l.customer_name))+bkRow('फ़ोन',bkPhone(l.phone))+(l.gym_name?bkRow('जिम',esc(l.gym_name)):'')+(l.city?bkRow('शहर',esc(l.city)):'')+(l.area_sqft?bkRow('क्षेत्रफल',esc(l.area_sqft)+' sqft'):'')
+   +bkRow('समय',bkDT(l.created_at))+bkRow('विवरण','<span style="white-space:pre-line">'+esc(l.details||'-')+'</span>')+'</span>'
+   +'<p class="row" style="margin-top:8px"><button class="btn '+(done?'alt':'gold')+' sm" type="button" data-act="bkld" data-id="'+l.id+'" data-done="'+(done?'0':'1')+'">'+(done?'फिर से नई करें':'कॉल हो गई · हो गया')+'</button></p></span></li>';
+}
+function bookAdmin(){
+  const D=S.abk||{bookings:[],leads:[],offers:null,rates:null},m=ui.bkm||'book',bs=D.bookings||[],ls=D.leads||[],f=ui.bkf||'pending',lf=ui.bklf||'new';
+  const nb=bs.filter(b=>b.status==='pending').length,nl=ls.filter(l=>l.status==='new').length;
+  const link=appUrl()+'?book=1';
+  let h='<section class="panel"><h2>🔗 पब्लिक बुकिंग लिंक</h2><p class="muted sm">इस लिंक पर ग्राहक बिना लॉगिन बुकिंग कर सकते हैं। नई बुकिंग आते ही Telegram पर मैसेज जाता है।</p><p class="num" style="word-break:break-all"><b>'+esc(link)+'</b></p><p class="row"><button class="btn gold sm" type="button" data-act="copy" data-t="'+esc(link)+'">लिंक कॉपी</button></p></section>';
+  h+='<div class="chips" role="group" aria-label="बुकिंग के हिस्से" style="margin:16px 0 8px">'+[['book','बुकिंग',nb],['leads','पूछताछ / AMC / प्रोडक्ट',nl],['offers','ऑफ़र और दाम',0]].map(x=>'<button type="button" data-act="bkm" data-v="'+x[0]+'" aria-pressed="'+(m===x[0])+'">'+x[1]+(x[2]?' <span class="num">('+x[2]+')</span>':'')+'</button>').join('')+'</div>';
+  if(m==='book'){
+    h+='<div class="chips" role="group" aria-label="फ़िल्टर">'+BKF.map(x=>'<button type="button" data-act="bkf" data-v="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+x[1]+'</button>').join('')+'</div>';
+    const rows=bs.filter(b=>f==='all'||b.status===f);
+    h+=rows.length?'<ul class="feed">'+rows.map(bkCard).join('')+'</ul>':'<p class="muted sm" style="margin:12px 0">कोई बुकिंग नहीं।</p>';
+  }else if(m==='leads'){
+    h+='<div class="chips" role="group" aria-label="फ़िल्टर">'+[['new','नई'],['done','हो गया'],['all','सब']].map(x=>'<button type="button" data-act="bklf" data-v="'+x[0]+'" aria-pressed="'+(lf===x[0])+'">'+x[1]+'</button>').join('')+'</div>';
+    const rows=ls.filter(l=>lf==='all'||l.status===lf);
+    h+=rows.length?'<ul class="feed">'+rows.map(bkLead).join('')+'</ul>':'<p class="muted sm" style="margin:12px 0">कोई जानकारी नहीं।</p>';
+  }else{
+    const o=D.offers||{base_pct:0,base_until:'',weekday_pct:{}},rt=D.rates||{floor:3,deep:5,mirror:1.5,dumbbell:1500},wp=o.weekday_pct||{};
+    h+='<section class="panel"><h2>ऑफ़र और दाम की सेटिंग</h2><p class="muted sm">यहाँ बदलकर सेव करने पर ग्राहक के पेज पर नया दाम और % तुरंत दिखेगा। छूट 0 से 20 के बीच रखें। खाली या 0 हो तो उस दिन ख़ास छूट नहीं।</p>'
+     +'<form data-form="bkoff" class="frm">'
+     +'<div><label for="of1">हर दिन की आम छूट (%)</label><input id="of1" name="base" type="number" step="0.5" min="0" max="20" value="'+esc(o.base_pct||0)+'"></div>'
+     +'<div><label for="of2">आम छूट इस तारीख़ तक (खाली = हमेशा)</label><input id="of2" name="until" type="date" value="'+esc(o.base_until||'')+'"></div>'
+     +'<div class="full"><b>ख़ास दिनों की छूट (%): आम छूट से ज़्यादा हो तभी लगेगी</b></div>'
+     +BKWD.map((n,i)=>'<div><label for="ow'+i+'">'+n+'</label><input id="ow'+i+'" name="w'+i+'" type="number" step="0.5" min="0" max="20" value="'+(wp[i]?esc(wp[i]):'')+'"></div>').join('')
+     +'<div class="full"><b>दाम (₹)</b></div>'
+     +'<div><label for="rt1">Floor Care (₹ प्रति वर्ग फ़ुट)</label><input id="rt1" name="floor" type="number" step="0.5" min="0.5" value="'+esc(rt.floor)+'" required></div>'
+     +'<div><label for="rt2">Full Deep Cleaning (₹ प्रति वर्ग फ़ुट)</label><input id="rt2" name="deep" type="number" step="0.5" min="0.5" value="'+esc(rt.deep)+'" required></div>'
+     +'<div><label for="rt3">Mirror/Glass (₹ प्रति वर्ग फ़ुट)</label><input id="rt3" name="mirror" type="number" step="0.5" min="0" value="'+esc(rt.mirror)+'" required></div>'
+     +'<div><label for="rt4">Dumbbell/Plates सफ़ाई (₹)</label><input id="rt4" name="dumb" type="number" step="1" min="0" value="'+esc(rt.dumbbell)+'" required></div>'
+     +'<div class="full"><button class="btn gold" type="submit">सेव करें</button></div></form></section>';
+  }
   return h;
 }
 function vCare(){return showcasePanel()+vCare0()}
@@ -2940,7 +3589,7 @@ function jrPanel(){
        +'<div><label for="jt'+x.id+'">कुल फ़ीस (₹)</label><input id="jt'+x.id+'" name="total" inputmode="numeric" value="'+esc(String(f1))+'"></div><div><label for="jp'+x.id+'">अभी जमा (₹)</label><input id="jp'+x.id+'" name="paid" inputmode="numeric" value="0"></div>'
        +'<div class="row"><button class="btn gold sm" type="submit">मंज़ूर करके जोड़ें</button><button class="btn alt sm" type="button" data-act="jrej" data-id="'+x.id+'">ठुकराएँ</button></div></form></li>').join('')+'</ul>';
 }
-function vLogin(){return ui.rp?vReset():ui.join?vJoin():vLogin0()}
+function vLogin(){return ui.rp?vReset():ui.join?vJoin():ui.bookPub?vBookPub():vLogin0()}
 function vLogin0(){
   const m=ui.lmode,lv=ui.lv||{};
   const tabs=[['owner','जिम ओनर','जिम चलाते हैं'],['member','मेंबर','जिम जाते हैं'],['vendor','वेंडर','सामान बेचते हैं'],['admin','एडमिन','ShinePro360']];
@@ -3310,13 +3959,13 @@ function vAdmin(){
   if(!ui.atab)ui.atab='home';
   const aq=ui.admQr?'<section class="panel noprint" style="margin-bottom:16px"><h2>QR स्टैंडी: '+esc(ui.admQr.name)+'</h2><p class="muted sm">नीचे वाला QR प्रिंट करके जिम ओनर को स्टैंडी या पोस्टर के लिए दे सकते हैं। यह छपा QR है, इसलिए ओनर को अपने ऐप में जिम की लोकेशन सेट करनी होगी।</p><p class="row" style="margin-top:10px"><button class="btn" type="button" data-act="print">🖨️ QR प्रिंट करें</button><button class="btn alt" type="button" data-act="admqrx">छिपाएँ</button></p></section><div class="printarea"><div class="pwrap"><p class="eyebrow">ShinePro360</p><h1>'+esc(ui.admQr.name)+'</h1><p class="pbig">स्कैन करके एंट्री करें</p><div class="qrbox" id="aqr" data-t=""></div><p class="sm muted" style="margin-top:8px">दोबारा स्कैन करने पर बाहर निकलना दर्ज होता है। फ़ोन की लोकेशन चालू रखें।</p></div></div>':'';
   const nw=(S.sorders||[]).filter(o=>o.status==='new').length;
-  const TB=[['home','🏠 होम',0],['gyms','🏋️ जुड़े जिम',S.gyms.length],['add','➕ नया जिम',0],['ven','🛍️ वेंडर',0],['ord','📦 ऑर्डर',nw],['food','🥜 ड्राई फ्रूट्स',0],['care','✨ क्लीनिंग ऑर्डर',0],['offer','🎡 ऑफ़र ज़ोन',0],['work','✨ हमारा काम',0],['gate','🚪 गेट डिवाइस',0],['diet','🥗 डाइट इंक्वायरी',open],['earn','💰 पेमेंट व कमाई',0]];
-  const bar='<div class="atabs" role="tablist">'+TB.map(t=>'<button type="button" role="tab" class="atab'+(ui.atab===t[0]?' on':'')+'" aria-selected="'+(ui.atab===t[0])+'" data-act="atab" data-v="'+t[0]+'">'+t[1]+(t[2]?' <span class="atb'+(t[0]==='ord'||t[0]==='diet'?' hot':'')+'">'+t[2]+'</span>':'')+'</button>').join('')+'</div>';
-  const pg={home:()=>reqPanel()+jvPanel()+rrPanel()+canPanel()+'',gyms:()=>aq+'<div class="'+(ui.admQr?'noprint':'')+'">'+gymT+'</div>',add:()=>addG,ven:storeVendors,food:foodAdmin,ord:storeOrders,care:()=>carePanel()+cpPanel(),offer:offerAdmin,work:showAdminPanel,gate:vAdminGate,diet:()=>dietT,earn:()=>earn}[ui.atab]||(()=>'');
+  const TB=[['home','🏠 होम',0],['gyms','🏋️ जुड़े जिम',S.gyms.length],['add','➕ नया जिम',0],['ven','🛍️ वेंडर',0],['ord','📦 ऑर्डर',nw],['food','🥜 ड्राई फ्रूट्स',0],['care','✨ क्लीनिंग ऑर्डर',0],['book','📅 बुकिंग',((S.abk&&S.abk.bookings)||[]).filter(b=>b.status==='pending').length+((S.abk&&S.abk.leads)||[]).filter(l=>l.status==='new').length],['offer','🎡 ऑफ़र ज़ोन',0],['work','✨ हमारा काम',0],['gate','🚪 गेट डिवाइस',0],['diet','🥗 डाइट इंक्वायरी',open],['earn','💰 पेमेंट व कमाई',0]];
+  const bar='<div class="atabs" role="tablist">'+TB.map(t=>'<button type="button" role="tab" class="atab'+(ui.atab===t[0]?' on':'')+'" aria-selected="'+(ui.atab===t[0])+'" data-act="atab" data-v="'+t[0]+'">'+t[1]+(t[2]?' <span class="atb'+(t[0]==='ord'||t[0]==='diet'||t[0]==='book'?' hot':'')+'">'+t[2]+'</span>':'')+'</button>').join('')+'</div>';
+  const pg={home:()=>reqPanel()+jvPanel()+rrPanel()+canPanel()+'',gyms:()=>aq+'<div class="'+(ui.admQr?'noprint':'')+'">'+gymT+'</div>',add:()=>addG,ven:storeVendors,food:foodAdmin,ord:storeOrders,care:()=>carePanel()+cpPanel(),book:bookAdmin,offer:offerAdmin,work:showAdminPanel,gate:vAdminGate,diet:()=>dietT,earn:()=>earn}[ui.atab]||(()=>'');
   const hi=hd.indexOf('<div class="strip">');
-  const ATS={gyms:['सभी जिम की सूची और QR','blue'],add:['नए जिम का ID-पासवर्ड बनाएँ','gold'],ven:['स्टोर वेंडर और उनका सामान','vio'],ord:['स्टोर के ऑर्डर और कूरियर','warn'],food:['ड्राई फ्रूट्स और नैचुरल फ़ूड','ok'],care:['जिम क्लीनिंग के ऑर्डर','info'],offer:['चक्के के ऑफ़र और पब्लिक लिंक','gold'],work:['वेबसाइट पर दिखने वाला काम','gold'],gate:['गेट डिवाइस और स्टॉक','info'],diet:['मेंबर की डाइट इंक्वायरी','ok'],earn:['भुगतान और कमाई का हिसाब','gold']};
+  const ATS={gyms:['सभी जिम की सूची और QR','blue'],add:['नए जिम का ID-पासवर्ड बनाएँ','gold'],ven:['स्टोर वेंडर और उनका सामान','vio'],ord:['स्टोर के ऑर्डर और कूरियर','warn'],food:['ड्राई फ्रूट्स और नैचुरल फ़ूड','ok'],care:['जिम क्लीनिंग के ऑर्डर','info'],book:['बुकिंग, AMC, पूछताछ, ऑफ़र और दाम','gold'],offer:['चक्के के ऑफ़र और पब्लिक लिंक','gold'],work:['वेबसाइट पर दिखने वाला काम','gold'],gate:['गेट डिवाइस और स्टॉक','info'],diet:['मेंबर की डाइट इंक्वायरी','ok'],earn:['भुगतान और कमाई का हिसाब','gold']};
   const atiles='<div class="tgrid atiles" role="tablist" aria-label="एडमिन के विकल्प">'+TB.filter(t=>t[0]!=='home').map(t=>{const a=ATS[t[0]]||['',''],sp=t[1].indexOf(' ');
-    return tile({ic:t[1].slice(0,sp),t:t[1].slice(sp+1),s:a[0],tone:a[1],n:t[2]||'',hot:t[0]==='ord'||t[0]==='diet',cls:'atab',attr:'role="tab" aria-selected="false" data-act="atab" data-v="'+t[0]+'"'})}).join('')
+    return tile({ic:t[1].slice(0,sp),t:t[1].slice(sp+1),s:a[0],tone:a[1],n:t[2]||'',hot:t[0]==='ord'||t[0]==='diet'||t[0]==='book',cls:'atab',attr:'role="tab" aria-selected="false" data-act="atab" data-v="'+t[0]+'"'})}).join('')
     +tile({ic:'🙋',t:'जॉइन QR',s:'सबके लिए रजिस्ट्रेशन QR',tone:'ok',href:'#joinqr'})+'</div>';
   return hd.slice(0,hi)+(ui.atab==='home'?hd.slice(hi)+atiles:'<p class="abback"><button type="button" class="lnk" data-act="atab" data-v="home">‹ सभी विकल्प</button></p>'+bar)+'<div class="atabbody">'+pg()+'</div>';
 }
@@ -3703,6 +4352,14 @@ const ACT={
   admqr:async b=>{const g=gym(b.dataset.id);if(!g)return;try{const t=must(await sb.rpc('admin_static_token',{p_gym:g.id}));ui.admQr={id:g.id,name:g.name,code:g.code,tok:t};render();window.scrollTo(0,0)}catch(e){toast('QR नहीं बन सका। migration 21 चलाई है?')}},
   admqrx:()=>{ui.admQr=null;render()},
   atab:b=>{ui.atab=b.dataset.v;render();window.scrollTo(0,0)},
+  bkpback:()=>{ui.bookPub=0;render();window.scrollTo(0,0)},
+  bkm:b=>{ui.bkm=b.dataset.v;ui.bkc=null;render()},
+  bkf:b=>{ui.bkf=b.dataset.v;render()},
+  bklf:b=>{ui.bklf=b.dataset.v;render()},
+  bkcpanel:b=>{ui.bkc=b.dataset.id;render()},
+  bkcno:()=>{ui.bkc=null;render()},
+  bkld:async b=>{must(await sb.rpc('admin_lead_set',{p_id:b.dataset.id,p_done:b.dataset.done==='1'}));await loadAll();render();toast('अपडेट हो गया')},
+
   ospin:async b=>{if(ui.spinning)return;const W=S.wheel||[];if(!W.length)return;
     ui.spinning=1;ui.ores=null;render();
     let r;try{r=must(await sb.rpc('owner_offer_spin'))}catch(e){ui.spinning=0;render();throw e}
@@ -3790,13 +4447,15 @@ const ACT={
   stvar:b=>{ui.stSel=ui.stSel||{};ui.stSel[b.dataset.id]=b.dataset.v;render()},
   stadd:b=>{const id=b.dataset.id,p=(stS().list||[]).find(x=>x.id===id);if(!p)return;const v=(ui.stSel||{})[id]||p.variants[0].l,k=id+'|'+v;ui.scart=ui.scart||{};ui.scart[k]=Math.min(99,(ui.scart[k]||0)+1);render();toast('कार्ट में जुड़ गया')},
   stq:b=>{const k=b.dataset.k;ui.scart=ui.scart||{};const n=(ui.scart[k]||0)+Number(b.dataset.d);if(n<=0)delete ui.scart[k];else ui.scart[k]=Math.min(99,n);render()},
-  vedit:b=>{ui.vEdit=b.dataset.id;ui.vPhotos=[];ui.vF=null;ui.vDirty=true;{const p=(stS().list||[]).find(x=>x.id===b.dataset.id);ui.vSz={};(p?p.variants:[]).forEach(v=>{ui.vSz[v.l]=String(v.p)})}render();window.scrollTo({top:0,behavior:'smooth'})},
-  vcancel:b=>{ui.vEdit=null;ui.vPhotos=[];ui.vSz={};ui.vF=null;ui.vDirty=false;render()},
+  vedit:b=>{ui.vEdit=b.dataset.id;ui.vPhotos=[];ui.vF=null;ui.vDirty=true;ui.vsub='vnew';{const p=(stS().list||[]).find(x=>x.id===b.dataset.id);ui.vSz={};(p?p.variants:[]).forEach(v=>{ui.vSz[v.l]=String(v.p)})}render();window.scrollTo({top:0,behavior:'smooth'})},
+  vcancel:b=>{ui.vsub='vprod';ui.vEdit=null;ui.vPhotos=[];ui.vSz={};ui.vF=null;ui.vDirty=false;render()},
   vsz:b=>{ui.vSz=ui.vSz||{};const z=b.dataset.v;if(z in ui.vSz)delete ui.vSz[z];else ui.vSz[z]='';ui.vDirty=true;render()},
   vsadd:()=>{const t=document.getElementById('vnew'),z=String(t&&t.value||'').trim().slice(0,24);if(!z)return;ui.vSz=ui.vSz||{};if(!(z in ui.vSz))ui.vSz[z]='';ui.vDirty=true;render()},
   vsall:()=>{const v=String((document.getElementById('vall')||{}).value||'').replace(/\D/g,'');if(!v)return;Object.keys(ui.vSz||{}).forEach(k=>{ui.vSz[k]=v});render()},
   vpx:b=>{(ui.vPhotos||[]).splice(Number(b.dataset.i),1);render()},
   otab:b=>{ui.otab=b.dataset.v;render()},
+  vsub:b=>{ui.vsub=b.dataset.v;render();window.scrollTo(0,0)},
+  vnewp:b=>{ui.vEdit=null;ui.vPhotos=[];ui.vSz={};ui.vF=null;ui.vDirty=false;ui.vsub='vnew';render();window.scrollTo(0,0)},
   oship:b=>{ui.shipFor=ui.shipFor===b.dataset.id?null:b.dataset.id;render()},
   ostep:async b=>{must(await sb.rpc('store_order_update',{p_id:b.dataset.id,p_status:b.dataset.v}));await refresh();toast('ऑर्डर आगे बढ़ा')},
   ocancel:async b=>{const r=prompt('रद्द करने का कारण (ऑप्शनल)');if(r===null)return;must(await sb.rpc('store_order_update',{p_id:b.dataset.id,p_status:'cancelled',p_reason:r}));await refresh();toast('ऑर्डर रद्द हुआ')},
@@ -3909,7 +4568,7 @@ const FORMS={
     const vars=keys.map(z=>({l:z,p:Number(SZ[z])}));
     if(!ui.vEdit&&!(ui.vPhotos||[]).length&&!confirm('फ़ोटो के बिना जोड़ें? फ़ोटो से बिक्री ज़्यादा होती है।'))return;
     must(await sb.rpc('vendor_product_save',{p_id:ui.vEdit||null,p_name:String(d.get('name')).trim(),p_descr:String(d.get('descr')||'').trim(),p_gender:k==='wear'?String(d.get('gender')||'unisex'):'na',p_variants:vars,p_photos:(ui.vPhotos||[]).length?ui.vPhotos:null,p_active:true}));
-    ui.vEdit=null;ui.vPhotos=[];ui.vSz={};ui.vF=null;ui.vDirty=false;await loadStore(true);render();toast('प्रोडक्ट सेव हो गया')},
+    ui.vEdit=null;ui.vPhotos=[];ui.vSz={};ui.vF=null;ui.vDirty=false;ui.vsub='vprod';await loadStore(true);render();window.scrollTo(0,0);toast('प्रोडक्ट सेव हो गया')},
   lkadd:async f=>{const d=new FormData(f),sc=f.dataset.scope,t=String(d.get('t')||'').trim(),u=String(d.get('u')||'').trim();
     if(!/^https:\/\/\S{4,}$/i.test(u)){toast('लिंक https:// से शुरू होना चाहिए');return}
     if(sc==='show')must(await sb.rpc('admin_showcase_add',{p_title:t||linkKind(u)[1],p_url:u}));
@@ -3941,6 +4600,18 @@ const FORMS={
     else{if(cp)try{await sb.rpc('owner_offer_release',{p_code:cp.code})}catch(_){}
       if(r&&r.result==='busy')toast('आपकी 5 पूछताछ अभी बाकी हैं। पहले उन पर बात हो जाने दें')
       else toast('जानकारी जाँचें: मोबाइल 10 अंक का हो')}},
+  bkconf:async f=>{const v=Number(new FormData(f).get('adv'));if(!(v>0)){toast('एडवांस की रकम लिखें');return}
+    must(await sb.rpc('admin_book_confirm',{p_id:f.dataset.id,p_adv:v}));await loadAll();render();toast('पक्की हो गई')},
+  bkcanc:async f=>{const v=Number(new FormData(f).get('refund')||0);if(!(v>=0)){toast('वापसी की रकम सही लिखें');return}
+    must(await sb.rpc('admin_book_cancel',{p_id:f.dataset.id,p_refund:v}));ui.bkc=null;await loadAll();render();toast('रद्द हो गई, तारीख फिर खाली हो गई')},
+  bkoff:async f=>{const d=new FormData(f),n=k=>d.get(k)===''||d.get(k)==null?0:Number(d.get(k));let bad=false;
+    const chk=v=>{if(!(v>=0&&v<=20))bad=true;return v};
+    const offers={base_pct:chk(n('base')),base_until:String(d.get('until')||''),weekday_pct:{}};
+    for(let i=0;i<7;i++){const v=chk(n('w'+i));if(v>0)offers.weekday_pct[String(i)]=v}
+    if(bad){toast('छूट 0 से 20 के बीच लिखें');return}
+    const rates={floor:n('floor'),deep:n('deep'),mirror:n('mirror'),dumbbell:n('dumb')};
+    if(!(rates.floor>0&&rates.deep>0)){toast('दाम सही लिखें');return}
+    must(await sb.rpc('admin_book_settings_set',{p_offers:offers,p_rates:rates}));await loadAll();render();toast('सेव हो गया। ग्राहक के पेज पर नया ऑफ़र और दाम दिखेगा')},
   oprzsave:async f=>{const d=new FormData(f),n=k=>{const v=parseInt(d.get(k),10);return isFinite(v)?v:0};
     must(await sb.rpc('admin_offer_save',{p_id:ui.oEdit||null,p_label:String(d.get('label')||''),p_kind:String(d.get('kind')||'pct'),p_pct:String(d.get('kind'))==='freevac'?0:n('pct'),p_weight:n('weight'),p_active:d.get('active')==='on'}));
     ui.oEdit=null;await loadAll();render();toast('ऑफ़र सेव हो गया')},
@@ -4052,7 +4723,7 @@ async function enter(){
   if(au.error||!au.data){try{await sb.auth.signOut()}catch(e){}S=BLANK();ui.loading=false;ui.err='आपके खाते को कोई भूमिका नहीं मिली। ShinePro360 से संपर्क करें।';render();return}
   S=BLANK();S.role=au.data.role;S.sess=au.data.gym_id||'';S.me=au.data.member_id||'';
   try{await loadAll()}catch(e){S=BLANK();ui.loading=false;ui.err=errH(e&&e.message);render();return}
-  ui.loading=false;ui.sub=(S.role==='owner'&&lsGet('sp360-offer'))?'offer':'today';lsSet('sp360-offer','');ui.offerPub=0;
+  ui.loading=false;ui.vsub='vhome';ui.bookPub=0;ui.sub=(S.role==='owner'&&lsGet('sp360-offer'))?'offer':'today';lsSet('sp360-offer','');ui.offerPub=0;
   if(location.hash!=='#'+HOME[S.role])history.replaceState(null,'',location.pathname+'#'+HOME[S.role]);
   render();
   if(pending){const t=pending;pending='';if(S.role==='member')await doScan(t).catch(e=>toast(errH(e&&e.message)))}
@@ -4065,7 +4736,7 @@ function render(){
   loc($('.top'));
   if(ui.fatal){app.innerHTML='<section class="panel"><p class="err">'+esc(ui.fatal)+'</p></section>';loc(app);return}
   if(ui.loading){app.innerHTML='<p class="muted">लोड हो रहा है…</p>';loc(app);return}
-  app.innerHTML=(r==='gate'?'':installBar())+(ui.priv?vPrivacy():ROUTES[r]())+'<p class="muted sm pver" style="margin-top:32px">Powered by ShinePro360 · Gym Support &amp; Service · '+VER+' · <button type="button" class="lnk" data-act="priv">गोपनीयता नीति</button></p>';loc(app);
+  app.innerHTML=(r==='gate'?'':installBar())+(ui.priv?vPrivacy():ROUTES[r]())+'<p class="muted sm pver" style="margin-top:32px">Powered by ShinePro360 · Gym Support &amp; Service · '+VER+' · <button type="button" class="lnk" data-act="priv">गोपनीयता नीति</button></p>';loc(app);mountBook();
   if(r==='gate')drawQR();
   const aqb=$('#aqr');if(aqb&&ui.admQr)paintQR(aqb,ui.admQr.tok,{code:ui.admQr.code});
   document.querySelectorAll('[data-jqr]').forEach(b=>{if(b.dataset.done!==b.dataset.jqr){b.dataset.done=b.dataset.jqr;gqDraw(b,b.dataset.jqr)}});
@@ -4096,6 +4767,7 @@ async function init(){
   const qs=new URLSearchParams(location.search),t=qs.get('t'),g=qs.get('g');
   if(g){lsSet('sp360-gym',g);ui.lmode='member';ui.scanGym=String(g).trim()}
   if(qs.get('offer')){ui.offerPub=1;lsSet('sp360-offer','1');ui.lmode='owner';(async()=>{try{ui.pubWheel=must(await sb.rpc('offer_wheel'))||[];if(!S.role)render()}catch(e){}})()}
+  if(qs.get('book'))ui.bookPub=1;
   const rpq=qs.get('rp');if(rpq){ui.rp={token:rpq.trim()};try{await sb.auth.signOut()}catch(e){}}
   const jq=qs.get('j');if(jq)ui.join=jq.toLowerCase()==='all'?{kind:''}:{kind:'member',fixed:true,code:jq.trim()};
   if(t){pending=t;ui.lmode='member'}
