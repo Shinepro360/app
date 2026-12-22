@@ -310,6 +310,10 @@ main.wrap{padding-inline:28px}
 .feat .ft{font:inherit;text-align:left;cursor:pointer;position:relative;background:rgba(255,255,255,.1);border:1px solid rgba(240,193,90,.5);border-radius:12px;padding:10px 12px;color:#fff;min-height:84px}
 .feat .ft:hover{background:rgba(255,255,255,.18)}
 .feat .ft.on{background:rgba(240,193,90,.25);border-color:#f0c15a;box-shadow:0 0 0 2px #f0c15a inset}
+.rcov{position:fixed;inset:0;z-index:95;background:rgba(10,20,40,.88);overflow:auto;padding:12px}
+.rcc{background:#fff;color:#12254a;border-radius:16px;padding:16px;max-width:400px;margin:0 auto}
+#rcbody{margin-top:14px;border-top:2px dashed #d9a441;padding-top:12px}#rcbody p{margin:4px 0}
+@media print{body.rcp>*:not(.rcov){display:none!important}.rcov{position:static;background:#fff;padding:0}}
 .feat .ft.wide{grid-column:1/-1}
 .feat .fc{position:absolute;right:10px;top:10px;font-size:10px;font-style:normal;color:#f0c15a}
 .fdet{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff;color:#12254a;position:relative;z-index:1}
@@ -1251,6 +1255,27 @@ const EXTRA={
 "फ़ीस": "Fees",
 "लाइव भीड़": "Live crowd",
 "लाइव जिम भीड़": "Live gym crowd",
+"कमाई और रसीद": "Income and receipts",
+"आज, इस महीने, रसीद": "Today, this month, receipts",
+"नोटिस": "Notice",
+"सब मेंबर को संदेश": "Message all members",
+"सामान, सर्विस और डीप क्लीनिंग बुकिंग": "Products, service and deep cleaning booking",
+"आज जमा": "Collected today",
+"पिछले महीने": "Last month",
+"हाल के भुगतान": "Recent payments",
+"🧾 रसीद": "🧾 Receipt",
+"मेरी फ़ीस रसीद": "My fee receipts",
+"📢 मेंबर के लिए नोटिस": "📢 Notice for members",
+"⚠️ ध्यान दें": "⚠️ Needs attention",
+"👕 वेयर": "👕 Wear",
+"🔩 इक्विपमेंट": "🔩 Equipment",
+"🏢 इंटीरियर": "🏢 Interior",
+"📦 अदर": "📦 Other",
+"✨ सामान और सर्विस": "✨ Products and service",
+"📅 डीप क्लीनिंग बुकिंग": "📅 Deep cleaning booking",
+"🛍️ स्टोर": "🛍️ Store",
+"✨ क्लीनिंग": "✨ Cleaning",
+"🚪 गेट": "🚪 Gate",
 "अभी कितने लोग हैं": "How many people right now",
 "जिम की सफ़ाई की बुकिंग": "Book gym cleaning",
 "अपने जिम की डीप क्लीनिंग के लिए तारीख़ चुनें और बुकिंग भेजें।": "Pick a date for your gym's deep cleaning and send the booking.",
@@ -2215,7 +2240,7 @@ var _tp=null;
 function vOwner(){
   const g=gOwn();_tp=null;
   const subs=[['today','होम'],['backup','सेटिंग']];
-  const body=({today:vTodayN,crowd:()=>backL()+vOwnerCrowd(),members:()=>backL()+vMembersP(),door:()=>backL()+vGateDoor(),care:()=>backL()+vCare(),offer:()=>backL()+vOffer(),book:()=>backL()+vBookOwner(),food:()=>backL()+vStore("owner","food"),trainers:()=>backL()+vTrainers(),diet:()=>backL()+vOwnerDiet(),swear:()=>backL()+vStore("owner","wear"),sequip:()=>backL()+vStore("owner","equipment"),sint:()=>backL()+vStore("owner","interior"),sother:()=>backL()+vStore("owner","other"),profile:()=>backL()+vGymProfile(),backup:()=>backL("backup")+vBackup()}[ui.sub]||vToday)();
+  const body=({today:vTodayN,crowd:()=>backL()+vOwnerCrowd(),members:()=>backL()+vMembersP(),door:()=>backL()+vGateDoor(),care:()=>backL()+oClean("care")+vCare(),income:()=>backL()+vIncome(),notice:()=>backL()+vNotice(),offer:()=>backL()+vOffer(),book:()=>backL()+oClean("book")+vBookOwner(),food:()=>backL()+oStore("food")+vStore("owner","food"),trainers:()=>backL()+vTrainers(),diet:()=>backL()+vOwnerDiet(),swear:()=>backL()+oStore("swear")+vStore("owner","wear"),sequip:()=>backL()+oStore("sequip")+vStore("owner","equipment"),sint:()=>backL()+oStore("sint")+vStore("owner","interior"),sother:()=>backL()+oStore("sother")+vStore("owner","other"),profile:()=>backL()+vGymProfile(),backup:()=>backL("backup")+vBackup()}[ui.sub]||vToday)();
   const side='';
   return '<div class="ohead"><div><p class="eyebrow">जिम ओनर पैनल</p><h1>'+esc(g.name)+'</h1><p class="muted">'+esc(g.address)+' · ID '+esc(g.code)+' · <span class="pill '+svc(g).c+'">'+svc(g).t+'</span></p></div></div>'
    +'<div class="odash"><div class="oside"><div class="sub" role="group" aria-label="पैनल के हिस्से">'+subs.map(s=>'<button type="button" data-act="sub" data-v="'+s[0]+'" aria-pressed="'+(ui.sub===s[0]||(s[0]==='today'&&ui.sub!=='backup'))+'">'+s[1]+'</button>').join('')+'</div>'+side+'</div>'
@@ -2224,7 +2249,7 @@ function vOwner(){
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v63';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v65';
 const DEV_TEST=false;
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -2332,6 +2357,8 @@ async function loadAll(light){
   if(N.role==='owner'||N.role==='member')par.push((async()=>{try{const r=must(await sb.rpc('gym_profile_get'));N.gprof=(r&&r[0])||{photos:[],links:[],about:''}}catch(e){N.gprof={photos:[],links:[],about:''}}})());
   par.push((async()=>{try{N.showcase=must(await sb.rpc('showcase_list'))||[]}catch(e){N.showcase=[]}})());
   if(N.role==='member')par.push((async()=>{try{N.fit=must(await sb.rpc('my_fitness'))}catch(e){N.fit=null}})());
+  if(N.role==='member'||N.role==='owner')par.push((async()=>{try{N.notice=must(await sb.rpc('notice_get'))||''}catch(e){N.notice=null}})());
+  if(N.role==='member')par.push((async()=>{try{N.mypays=must(await sb.rpc('my_payments'))||[]}catch(e){N.mypays=null}})());
   if(N.role==='owner'&&ui.sel)par.push(loadOwnerFit(ui.sel));
   const [gy,tr,mm,fv,dt,cr,hr,rows]=await Promise.all([
     sb.from('gyms').select('*').limit(1),sb.from('trainers').select('*').order('name'),sb.from('members').select('*').order('name'),
@@ -2779,14 +2806,11 @@ function vTodayN(){
     {ic:'👥',t:'मेंबर और फ़ीस',s:'सभी मेंबर, फ़ीस, जॉइन',tone:'ok',attr:'data-act="sub" data-v="members"',n:nj||''},
     {ic:'🏋️',t:'ट्रेनर',s:'ट्रेनर जोड़ें, मेंबर असाइन',tone:'info',attr:'data-act="sub" data-v="trainers"'},
     {ic:'🥗',t:'डाइट इंक्वायरी',s:'मेंबर की इंक्वायरी',tone:'warn',attr:'data-act="sub" data-v="diet"',n:nd||'',hot:true},
-    {ic:'👕',t:'जिम वेयर',s:'लड़के और लड़कियों के कपड़े',tone:'vio',attr:'data-act="sub" data-v="swear"'},
-    {ic:'🔩',t:'जिम इक्विपमेंट',s:'डंबल, मशीन, रॉड, प्लेट',tone:'info',attr:'data-act="sub" data-v="sequip"'},
-    {ic:'🏢',t:'जिम इंटीरियर',s:'फ़्लोरिंग, मिरर, डिज़ाइन',tone:'ok',attr:'data-act="sub" data-v="sint"'},
-    {ic:'📦',t:'अदर',s:'जिम का बाकी सामान',tone:'gold',attr:'data-act="sub" data-v="sother"'},
-    {ic:'🥜',t:'ड्राई फ्रूट्स',s:'मखाना, घी, शहद, न्यूट्रिशन',tone:'warn',attr:'data-act="sub" data-v="food"'},
+    {ic:'💰',t:'कमाई और रसीद',s:'आज, इस महीने, रसीद',tone:'gold',attr:'data-act="sub" data-v="income"'},
+    {ic:'📢',t:'नोटिस',s:'सब मेंबर को संदेश',tone:'info',attr:'data-act="sub" data-v="notice"'},
+    {ic:'🛍️',t:'स्टोर',s:'वेयर, इक्विपमेंट, इंटीरियर, ड्राई फ्रूट्स',tone:'vio',attr:'data-act="sub" data-v="swear"'},
     ...(offOn()?[{ic:'🎡',t:'ऑफ़र ज़ोन',s:'चक्का घुमाएँ, छूट जीतें',tone:'gold',attr:'data-act="sub" data-v="offer"',n:(S.offer&&Number(S.offer.spins))||'',hot:true}]:[]),
-    {ic:'📅',t:'बुक डीप क्लीनिंग सर्विस',s:'जिम की डीप क्लीनिंग की बुकिंग',tone:'info',attr:'data-act="sub" data-v="book"'},
-    {ic:'✨',t:'क्लीनिंग और सपोर्ट',s:'सफ़ाई का सामान, सर्विस और मदद',tone:'ok',attr:'data-act="sub" data-v="care"'},
+    {ic:'✨',t:'क्लीनिंग',s:'सामान, सर्विस और डीप क्लीनिंग बुकिंग',tone:'ok',attr:'data-act="sub" data-v="care"'},
     {ic:'🔐',t:'स्मार्ट एंट्री सर्विस',n:((S.myent||[]).filter(q=>q.status==='pending').length)||'',s:(gdS===null?'फ़िंगरप्रिंट, QR गेट, डोर डिवाइस, प्लान':(gdS.length?(gdS.some(x=>x.online)?'🟢 कनेक्टेड · ऑनलाइन':'🔴 कनेक्टेड · ऑफ़लाइन'):'⛔ नॉट कनेक्टेड')),tone:'info',attr:'data-act="sub" data-v="door"'},
     {ic:'🔗',t:'सोशल लिंक',s:'Instagram, Facebook वगैरह',tone:'gold',attr:'data-act="sub" data-v="profile"'}],'सारे सेक्शन');
   return obHTML(g,ms)+'<div class="homegrid"><div class="homeL"><h2 class="sech">सारे सेक्शन</h2>'+blocks+'</div><div class="homeR"><h2 class="sech">आज</h2>'+d.innerHTML+'</div></div>';
@@ -3432,7 +3456,7 @@ function bkCard(b){
     if(ui.bkc===b.id)act+='<form data-form="bkcanc" data-id="'+b.id+'" class="frm one" style="margin-top:8px"><div><label for="rf'+b.id+'">वापस की रकम (₹, 0 भी चलेगा)</label><input id="rf'+b.id+'" name="refund" type="number" inputmode="numeric" min="0" value="'+(b.advance_paid&&b.advance_amount?Math.round(b.advance_amount*0.8):0)+'"></div><p class="muted sm">नियम: एडवांस का 20% कटता है, यानी 80% वापस।</p><div class="row"><button class="btn alt" type="submit">हाँ, रद्द कर दो</button><button class="btn alt" type="button" data-act="bkcno">वापस</button></div></form>';
     else act+='<p class="row" style="margin-top:8px"><button class="btn alt sm" type="button" data-act="bkcpanel" data-id="'+b.id+'">रद्द करें</button></p>';
   }
-  return '<li style="grid-template-columns:minmax(0,1fr)"><span><b>'+esc(b.gym_name)+'</b> <span class="muted sm num">'+esc(b.ref)+'</span> <span class="pill '+st[1]+'">'+st[0]+'</span><span class="bkadm">'+g+'</span>'+act+'</span></li>';
+  return '<li style="grid-template-columns:minmax(0,1fr)"><span><b>'+esc(b.gym_name)+'</b> <span class="muted sm num">'+esc(b.ref)+'</span> <span class="pill '+st[1]+'">'+st[0]+'</span><span class="bkadm">'+g+'</span>'+act+(b.status==='confirmed'?'<p class="row" style="margin-top:8px"><button class="btn gold sm" type="button" data-act="rcpt" data-k="book" data-id="'+b.id+'">🧾 रसीद</button></p>':'')+'</span></li>';
 }
 function bkLead(l){
   const done=l.status==='done';
@@ -3500,13 +3524,84 @@ function vCare0(){
    +'<div class="full"><button class="btn gold" type="submit">ऑर्डर / पूछताछ भेजें</button></div></form></section>'
    +(ord.length?'<section class="panel" style="margin-top:16px"><h2>मेरी पूछताछ</h2><ul class="feed">'+ord.map(o=>'<li style="grid-template-columns:minmax(0,1fr) auto"><span><b>'+esc(careItems(o.items))+'</b>'+(o.lines?linesHTML(o.lines):'')+'<br><span class="muted sm">'+(o.wanted_on?'<span class="num">'+fd(pd(o.wanted_on))+'</span> · ':'')+'भेजी: <span class="num">'+fd(new Date(o.created_at))+'</span></span></span><span class="pill '+CST[o.status][1]+'">'+CST[o.status][0]+'</span></li>').join('')+'</ul></section>':'');
 }
+/* रसीद: सिर्फ़ दर्ज ऑर्डर/बुकिंग से; मिली रकम एडमिन खुद भरता है */
+function rcptData(kind,id){
+  if(kind==='fee'){const own=S.role==='owner',L=own?((ui.pays&&ui.pays.rows)||[]):(S.mypays||[]),x=L.find(z=>String(z.id)===id);if(!x)return null;
+    const m=S.members.concat(S.off||[]).find(z=>z.id===(own?x.member_id:S.me))||{},g=(own?gOwn():gym(m.gym))||{name:''},due=m.id?feeInfo(m).due:0;
+    return{fee:1,no:'FEE-'+String(x.id).slice(0,8).toUpperCase(),gym:g.name,name:m.name||'',phone:own?m.phone:'',total:0,prefill:x.amount,date:fd(pd(x.paid_on)),
+      items:['जिम फ़ीस'].concat(due>0?['अभी बाकी: '+inr(due)]:[])};}
+  if(kind==='care'){const o=(S.acare||[]).find(x=>String(x.id)===id);if(!o)return null;
+    const L=o.lines||[],tot=L.reduce((a,l)=>a+Number(l.price)*Number(l.n),0);
+    return{no:'SPC-'+String(o.id).slice(0,8).toUpperCase(),gym:o.gym_name,name:o.owner_name||'',phone:o.phone,total:0,prefill:tot||'',
+      items:L.length?L.map(l=>l.name+' × '+l.n+' = '+inr(Number(l.price)*Number(l.n))):[careItems(o.items)]};}
+  const b=((S.abk&&S.abk.bookings)||[]).find(x=>String(x.id)===id);if(!b)return null;
+  return{no:b.ref,gym:b.gym_name,name:b.customer_name,phone:b.phone,total:Number(b.quoted_amount)||0,prefill:b.advance_amount||'',
+    items:[b.service+' · '+b.area_sqft+' sqft','काम की तारीख़: '+bkDate(b.preferred_date)]};
+}
+function rcptLines(r,amt,mode){
+  return ['रसीद नंबर: '+r.no,'तारीख़: '+(r.date||fd(T0())),'जिम: '+(r.gym||'-'),'नाम: '+(r.name||'-')].concat(r.items,r.total?['कुल रकम: '+inr(r.total)]:[],['मिली रकम: '+inr(amt)+' ('+mode+')'],r.total>amt?['बाकी: '+inr(r.total-amt)]:[]);
+}
+function rcptOpen(kind,id){
+  const r=rcptData(kind,id);if(!r)return;
+  const ov=document.createElement('div');ov.className='rcov';
+  ov.innerHTML='<div class="rcc"><div class="noprint frm one"><div><label for="rcamt">मिली रकम (₹)</label><input id="rcamt" type="number" inputmode="decimal" min="1" value="'+esc(r.prefill)+'"'+(r.fee?' readonly':'')+'></div><div><label for="rcmode">भुगतान कैसे हुआ</label><select id="rcmode"><option>नकद</option><option>UPI</option><option>बैंक</option></select></div></div>'
+    +'<div id="rcbody"></div><div class="noprint row" style="margin-top:12px"><a class="btn gold" id="rcwa" target="_blank" rel="noopener">WhatsApp पर भेजें</a><button type="button" class="btn alt" id="rcpr">प्रिंट / PDF</button><button type="button" class="btn alt" id="rcx">बंद करें</button></div></div>';
+  document.body.appendChild(ov);document.body.classList.add('rcp');
+  const q=x=>ov.querySelector(x),close=()=>{ov.remove();document.body.classList.remove('rcp');window.removeEventListener('hashchange',close)};
+  const draw=()=>{const amt=Number(q('#rcamt').value)||0,L=rcptLines(r,amt,q('#rcmode').value);
+    q('#rcbody').innerHTML=amt>0?'<h2>'+esc(r.fee?r.gym:'ShinePro360')+'</h2><p class="sm">'+(r.fee?'Powered by ShinePro360':'जिम सफ़ाई और सपोर्ट · कानपुर')+'</p><h3>भुगतान रसीद</h3>'+L.map(x=>'<p>'+esc(x)+'</p>').join('')+'<p class="sm">यह GST बिल नहीं है।</p>':'<p class="muted">रसीद बनाने के लिए मिली रकम भरें।</p>';
+    const a=q('#rcwa');if(amt>0)a.href=wa(r.phone,['*'+(r.fee?r.gym:'ShinePro360')+' · भुगतान रसीद*'].concat(L,['यह GST बिल नहीं है।','धन्यवाद।']).join('\n'));else a.removeAttribute('href');
+    q('#rcpr').disabled=!(amt>0);loc(ov)};
+  q('#rcamt').addEventListener('input',draw);q('#rcmode').addEventListener('change',draw);
+  q('#rcx').addEventListener('click',close);q('#rcpr').addEventListener('click',()=>window.print());window.addEventListener('hashchange',close);draw();
+}
+function subChips(act,list,cur,lab){return '<div class="chips" role="group" aria-label="'+lab+'" style="margin-bottom:12px">'+list.map(x=>'<button type="button" data-act="'+act+'" data-v="'+x[0]+'" aria-pressed="'+(cur===x[0])+'">'+x[1]+'</button>').join('')+'</div>'}
+function oStore(c){return subChips('sub',[['swear','👕 वेयर'],['sequip','🔩 इक्विपमेंट'],['sint','🏢 इंटीरियर'],['sother','📦 अदर'],['food','🥜 ड्राई फ्रूट्स']],c,'स्टोर के हिस्से')}
+function oClean(c){return subChips('sub',[['care','✨ सामान और सर्विस'],['book','📅 डीप क्लीनिंग बुकिंग']],c,'क्लीनिंग के हिस्से')}
+function mStore(c){return subChips('mtab',[['store','👕 जिम वेयर'],['food','🥜 ड्राई फ्रूट्स']],c,'स्टोर के हिस्से')}
+function noticeBar(){return S.notice?'<div class="noticebar" role="status"><span aria-hidden="true">📢</span><div style="white-space:pre-line">'+esc(S.notice)+'</div></div>':''}
+function vNotice(){
+  if(S.notice===null)return '<section class="panel"><p class="hintbox">नोटिस चालू करने के लिए Supabase में update_v65.sql चलाएँ।</p></section>';
+  return '<section class="panel"><h2>📢 मेंबर के लिए नोटिस</h2><p class="muted sm" style="margin-bottom:8px">यह संदेश आपके जिम के हर मेंबर के होम पर दिखेगा। खाली करके सेव करेंगे तो हट जाएगा।</p><form data-form="notice" class="frm"><div class="full"><textarea name="t" rows="3" maxlength="300" data-inp="ntxt" aria-label="नोटिस">'+esc(ui.ntxt!=null?ui.ntxt:(S.notice||''))+'</textarea></div><div class="full"><button class="btn gold" type="submit">सेव करें</button></div></form></section>';
+}
+function ensurePays(){
+  const P=ui.pays;if(ui.paysBusy||(P&&P.gym===S.sess&&Date.now()-P.at<30000))return;
+  ui.paysBusy=true;const gid=S.sess,d=T0(),from=iso(new Date(d.getFullYear(),d.getMonth()-1,1));
+  pagedAll(()=>sb.from('payments').select('*').gte('paid_on',from).order('paid_on',{ascending:false}))
+    .then(rows=>{ui.pays={gym:gid,at:Date.now(),rows:rows}},()=>{ui.pays={gym:gid,at:Date.now(),rows:(P&&P.gym===gid&&P.rows)||[],err:1}})
+    .then(()=>{ui.paysBusy=false;if(ui.sub==='income')render()});
+}
+function vIncome(){
+  ensurePays();
+  const P=ui.pays;if(!P||P.gym!==S.sess)return '<section class="panel"><p class="muted">लोड हो रहा है…</p></section>';
+  const td=iso(T0()),mo=td.slice(0,7),sum=f=>P.rows.filter(f).reduce((a,x)=>a+Number(x.amount),0);
+  const nm={};S.members.concat(S.off||[]).forEach(m=>{nm[m.id]=m.name});
+  const box=(v,l)=>'<div><div class="big">'+inr(v)+'</div><div class="lab">'+l+'</div></div>';
+  return (P.err?'<p class="scan bad" style="margin-bottom:12px">भुगतान लोड नहीं हो सके। इंटरनेट जाँचें।</p>':'')
+    +'<div class="strip">'+box(sum(x=>String(x.paid_on).slice(0,10)===td),'आज जमा')+box(sum(x=>String(x.paid_on).slice(0,7)===mo),'इस महीने')+box(sum(x=>String(x.paid_on).slice(0,7)!==mo),'पिछले महीने')+'</div>'
+    +'<section class="panel"><h2>हाल के भुगतान</h2>'+(P.rows.length?'<ul class="feed">'+P.rows.slice(0,40).map(x=>'<li><time>'+fd(pd(x.paid_on))+'</time><span><b>'+esc(nm[x.member_id]||'-')+'</b><br><span class="num">'+inr(x.amount)+'</span></span><button class="btn alt sm" type="button" data-act="rcpt" data-k="fee" data-id="'+x.id+'">🧾 रसीद</button></li>').join('')+'</ul>':'<p class="muted">अभी कोई भुगतान नहीं।</p>')+'</section>';
+}
+function myPaysPanel(){
+  const L=S.mypays;if(!L||!L.length)return '';
+  return '<section class="panel" style="margin-top:16px"><h2>मेरी फ़ीस रसीद</h2><ul class="feed">'+L.slice(0,12).map(x=>'<li><time>'+fd(pd(x.paid_on))+'</time><span class="num"><b>'+inr(x.amount)+'</b></span><button class="btn alt sm" type="button" data-act="rcpt" data-k="fee" data-id="'+x.id+'">🧾 रसीद</button></li>').join('')+'</ul></section>';
+}
+function adminAlerts(){
+  const ends=S.gyms.filter(g=>g.sub==='due'||(g.sub==='trial'&&g.trialLeft<=7));
+  const last={};(S.alive||[]).forEach(r=>{last[r.gym_id]=r.last_scan?Date.parse(r.last_scan):0});
+  const idle=Array.isArray(S.alive)?S.gyms.filter(g=>(last[g.id]||0)<Date.now()-3*864e5):[];
+  if(!ends.length&&!idle.length)return '';
+  const row=(g,t,msg)=>'<li style="grid-template-columns:minmax(0,1fr) auto"><span><b>'+esc(g.name)+'</b><br><span class="muted sm">'+t+'</span></span><a class="btn alt sm" target="_blank" rel="noopener" href="'+wa(g.phone,msg)+'">WhatsApp</a></li>';
+  return '<section class="panel" style="margin-bottom:20px"><h2>⚠️ ध्यान दें</h2><ul class="feed">'
+    +ends.map(g=>row(g,g.sub==='due'?'ट्रायल खत्म: भुगतान बाकी':'ट्रायल खत्म होने वाला है','नमस्ते '+g.owner+' जी, '+g.name+' का ShinePro360 '+(g.sub==='due'?'फ़्री ट्रायल खत्म हो गया है।':'फ़्री ट्रायल '+g.trialLeft+' दिन में खत्म होगा।')+' सेवा जारी रखने के लिए हमसे बात करें।')).join('')
+    +idle.map(g=>row(g,'3 दिन से कोई स्कैन नहीं','नमस्ते '+g.owner+' जी, '+g.name+' में कुछ दिन से कोई स्कैन नहीं हुआ। कोई दिक्कत हो तो बताइए।')).join('')+'</ul></section>';
+}
 function carePanel(){
   const c=S.acare||[];if(!c.length)return '';
   const nw=c.filter(o=>o.status==='new').length;
   return '<section class="panel carebox" style="margin-bottom:20px"><h2>जिम केयर ऑर्डर '+(nw?'<span class="livetag">'+nw+' नए</span>':'')+'</h2><ul class="feed">'
    +c.map(o=>'<li style="grid-template-columns:minmax(0,1fr)"><span><b>'+esc(o.gym_name)+'</b> <span class="muted sm num">'+esc(o.gym_code)+'</span> <span class="pill '+CST[o.status][1]+'">'+CST[o.status][0]+'</span><br><span class="sm">'+esc(careItems(o.items))+'</span>'+(o.lines?linesHTML(o.lines):'')+'<br><span class="muted sm">'+esc(o.owner_name||'')+' · <span class="num">'+esc(o.phone)+'</span>'+(o.wanted_on?' · चाहिए: <span class="num">'+fd(pd(o.wanted_on))+'</span>':'')+'</span>'+(o.note?'<br><span class="sm">"'+esc(o.note)+'"</span>':'')
      +'<span class="row" style="margin-top:8px"><a class="btn sm" href="tel:'+esc(o.phone)+'">कॉल</a><a class="btn alt sm" target="_blank" rel="noopener" href="'+wa(o.phone,'नमस्ते '+(o.owner_name||'')+' जी, ShinePro360 से बोल रहे हैं। आपका जिम केयर ऑर्डर/पूछताछ मिली: '+careItems(o.items)+'। हम आपसे बात करना चाहते हैं।')+'">WhatsApp</a>'
-     +(o.status==='new'?'<button class="btn alt sm" type="button" data-act="careset" data-id="'+o.id+'" data-v="contacted">बात हो गई</button>':'')+(o.status!=='done'?'<button class="btn gold sm" type="button" data-act="careset" data-id="'+o.id+'" data-v="done">पूरा हुआ</button>':'')+(o.status!=='cancelled'&&o.status!=='done'?'<button class="btn alt sm" type="button" data-act="careset" data-id="'+o.id+'" data-v="cancelled">रद्द</button>':'')+'</span></span></li>').join('')+'</ul></section>';
+     +(o.status!=='cancelled'?'<button class="btn alt sm" type="button" data-act="rcpt" data-k="care" data-id="'+o.id+'">🧾 रसीद</button>':'')+(o.status==='new'?'<button class="btn alt sm" type="button" data-act="careset" data-id="'+o.id+'" data-v="contacted">बात हो गई</button>':'')+(o.status!=='done'?'<button class="btn gold sm" type="button" data-act="careset" data-id="'+o.id+'" data-v="done">पूरा हुआ</button>':'')+(o.status!=='cancelled'&&o.status!=='done'?'<button class="btn alt sm" type="button" data-act="careset" data-id="'+o.id+'" data-v="cancelled">रद्द</button>':'')+'</span></span></li>').join('')+'</ul></section>';
 }
 function cpPanel(){
   ensureCP();
@@ -3900,25 +3995,25 @@ function entryState(m){
   const t0=T0().getTime();
   return S.logs.some(l=>l.m===m.id&&l.t==='out'&&l.ts>=t0)?'out':'ready';
 }
-const MTABS=[['home','🏠','होम'],['work','💪','वर्कआउट'],['diet','🥗','न्यूट्रिशन व डाइट'],['food','🥜','ड्राई फ्रूट्स'],['store','🛍️','स्टोर']];
+const MTABS=[['home','🏠','होम'],['work','💪','वर्कआउट'],['diet','🥗','न्यूट्रिशन व डाइट'],['store','🛍️','स्टोर']];
 function vMember(){
-  const h=vMember0(),tab=MTABS.some(t=>t[0]===ui.mtab)?ui.mtab:'home';
+  const h=vMember0(),tab=ui.mtab==='food'||MTABS.some(t=>t[0]===ui.mtab)?ui.mtab:'home';
   const grab=(a,b)=>{const i=h.indexOf(a),j=h.indexOf(b);return i<0||j<0?'':h.slice(i+a.length,j)};
   const W=grab('<!--W-->','<!--/W-->'),D=grab('<!--D-->','<!--/D-->');
   const head=h.slice(0,h.indexOf('<div class="cols">'));
   const home=h.slice(h.indexOf('<div class="cols">')).replace('<!--W-->'+W+'<!--/W-->','').replace('<!--D-->'+D+'<!--/D-->','').replace('<div class="stack"></div>','');
-  const nav='<nav class="mnav" aria-label="मेंबर मेन्यू">'+MTABS.map(t=>'<button type="button" data-act="mtab" data-v="'+t[0]+'" aria-pressed="'+(t[0]===tab)+'"><span aria-hidden="true">'+t[1]+'</span><b>'+t[2]+'</b></button>').join('')+'</nav>';
+  const nav='<nav class="mnav" style="grid-template-columns:repeat(4,1fr)" aria-label="मेंबर मेन्यू">'+MTABS.map(t=>'<button type="button" data-act="mtab" data-v="'+t[0]+'" aria-pressed="'+(t[0]===tab||(tab==='food'&&t[0]==='store'))+'"><span aria-hidden="true">'+t[1]+'</span><b>'+t[2]+'</b></button>').join('')+'</nav>';
   const m0=head.slice(0,head.indexOf('<section class="entry'));
   let body;
   const hasDev=!!(S.ginfo&&S.ginfo.has_device&&S.ginfo.has_reader);
   const mq=tiles([{ic:'📡',t:'लाइव भीड़',s:crowdShort(),tone:'ok',attr:'data-act="mcrowd" aria-expanded="'+!!ui.mcrowd+'"'}]
     .concat(hasDev?[{ic:'🚪',t:'मेरा गेट QR',s:'रीडर के सामने दिखाएँ',tone:'info',attr:'data-act="gqopen"'}]:[]),'मेरे विकल्प')
     +(ui.mcrowd?'<section class="panel" style="margin-bottom:16px"><h2>जिम में अभी भीड़</h2>'+crowdHTML()+'</section>':'');
-  if(tab==='home')body=head+mq+gateCard()+gymCard()+home+acctPanel();
+  if(tab==='home')body=head+noticeBar()+mq+gateCard()+gymCard()+home+myPaysPanel()+acctPanel();
   else if(tab==='work')body=m0+'<div class="stack">'+(W||'<section class="panel"><p class="muted">अभी वर्कआउट नहीं मिला।</p></section>')+'</div>';
   else if(tab==='diet')body=m0+'<div class="stack">'+D+'</div>';
-  else if(tab==='food')body=vStore('member','food');
-  else body=vStore('member');
+  else if(tab==='food')body=mStore('food')+vStore('member','food');
+  else body=mStore('store')+vStore('member');
   return nav+body;
 }
 function vMember0(){
@@ -4022,14 +4117,18 @@ function vAdmin(){
   const aq=ui.admQr?'<section class="panel noprint" style="margin-bottom:16px"><h2>QR स्टैंडी: '+esc(ui.admQr.name)+'</h2><p class="muted sm">नीचे वाला QR प्रिंट करके जिम ओनर को स्टैंडी या पोस्टर के लिए दे सकते हैं। यह छपा QR है, इसलिए ओनर को अपने ऐप में जिम की लोकेशन सेट करनी होगी।</p><p class="row" style="margin-top:10px"><button class="btn" type="button" data-act="print">🖨️ QR प्रिंट करें</button><button class="btn alt" type="button" data-act="admqrx">छिपाएँ</button></p></section><div class="printarea"><div class="pwrap"><p class="eyebrow">ShinePro360</p><h1>'+esc(ui.admQr.name)+'</h1><p class="pbig">स्कैन करके एंट्री करें</p><div class="qrbox" id="aqr" data-t=""></div><p class="sm muted" style="margin-top:8px">दोबारा स्कैन करने पर बाहर निकलना दर्ज होता है। फ़ोन की लोकेशन चालू रखें।</p></div></div>':'';
   const nw=(S.sorders||[]).filter(o=>o.status==='new').length;
   const TB=[['home','🏠 होम',0],['live','📡 लाइव भीड़',S.gyms.reduce((a,g)=>a+g.inside,0)],['gyms','🏋️ जुड़े जिम',S.gyms.length],['add','➕ नया जिम',0],['ven','🛍️ वेंडर',0],['ord','📦 ऑर्डर',nw],['food','🥜 ड्राई फ्रूट्स',0],['care','✨ क्लीनिंग ऑर्डर',0],['book','📅 बुकिंग',((S.abk&&S.abk.bookings)||[]).filter(b=>b.status==='pending').length+((S.abk&&S.abk.leads)||[]).filter(l=>l.status==='new').length],['offer','🎡 ऑफ़र ज़ोन',0],['work','✨ हमारा काम',0],['entry','🔐 एंट्री रिक्वेस्ट',(S.aent||[]).filter(q=>q.status==='pending').length],['gate','🚪 डिवाइस स्टॉक',0],['diet','🥗 डाइट इंक्वायरी',open],['earn','💰 पेमेंट व कमाई',0]];
-  const bar='<div class="atabs" role="tablist">'+TB.map(t=>'<button type="button" role="tab" class="atab'+(ui.atab===t[0]?' on':'')+'" aria-selected="'+(ui.atab===t[0])+'" data-act="atab" data-v="'+t[0]+'">'+t[1]+(t[2]?' <span class="atb'+(t[0]==='ord'||t[0]==='diet'||t[0]==='book'||t[0]==='entry'?' hot':'')+'">'+t[2]+'</span>':'')+'</button>').join('')+'</div>';
+  const GRP={ven:['ven','ord','food'],care:['care','book'],entry:['entry','gate']},GNM={ven:'🛍️ स्टोर',care:'✨ क्लीनिंग',entry:'🚪 गेट'};
+  const headOf=k=>Object.keys(GRP).find(h=>GRP[h].indexOf(k)>=0)||k,cur=headOf(ui.atab);
+  const TG=TB.filter(t=>headOf(t[0])===t[0]).map(t=>GRP[t[0]]?[t[0],GNM[t[0]],GRP[t[0]].reduce((a,k)=>a+(Number((TB.find(x=>x[0]===k)||[])[2])||0),0)]:t);
+  const gchips=GRP[cur]?'<div class="chips" role="group" aria-label="हिस्से" style="margin-bottom:12px">'+GRP[cur].map(k=>{const t=TB.find(x=>x[0]===k);return '<button type="button" data-act="atab" data-v="'+k+'" aria-pressed="'+(ui.atab===k)+'">'+t[1]+(t[2]?' <span class="num">('+t[2]+')</span>':'')+'</button>'}).join('')+'</div>':'';
+  const bar='<div class="atabs" role="tablist">'+TG.map(t=>'<button type="button" role="tab" class="atab'+(cur===t[0]?' on':'')+'" aria-selected="'+(cur===t[0])+'" data-act="atab" data-v="'+t[0]+'">'+t[1]+(t[2]?' <span class="atb'+(t[0]==='ord'||t[0]==='diet'||t[0]==='book'||t[0]==='entry'?' hot':'')+'">'+t[2]+'</span>':'')+'</button>').join('')+'</div>';
   const pg={live:adminLive,home:()=>reqPanel()+jvPanel()+rrPanel()+canPanel()+'',gyms:()=>aq+'<div class="'+(ui.admQr?'noprint':'')+'">'+gymT+'</div>',add:()=>addG,ven:storeVendors,food:foodAdmin,ord:storeOrders,care:()=>carePanel()+cpPanel(),book:bookAdmin,offer:offerAdmin,work:showAdminPanel,entry:entryAdmin,gate:vAdminGate,diet:()=>dietT,earn:()=>earn}[ui.atab]||(()=>'');
   const hi=hd.indexOf('<div class="strip">');
-  const ATS={live:['हर जिम में कितने लोग, आना-जाना','ok'],gyms:['सभी जिम की सूची और QR','blue'],add:['नए जिम का ID-पासवर्ड बनाएँ','gold'],ven:['स्टोर वेंडर और उनका सामान','vio'],ord:['स्टोर के ऑर्डर और कूरियर','warn'],food:['ड्राई फ्रूट्स और नैचुरल फ़ूड','ok'],care:['जिम क्लीनिंग के ऑर्डर','info'],book:['बुकिंग, AMC, पूछताछ, ऑफ़र और दाम','gold'],offer:['चक्के के ऑफ़र और पब्लिक लिंक','gold'],work:['वेबसाइट पर दिखने वाला काम','gold'],entry:['डोर डिवाइस, प्लान, QR गेट की रिक्वेस्ट','warn'],gate:['डिवाइस बनाना और स्टॉक','info'],diet:['मेंबर की डाइट इंक्वायरी','ok'],earn:['भुगतान और कमाई का हिसाब','gold']};
-  const atiles='<div class="tgrid atiles" role="tablist" aria-label="एडमिन के विकल्प">'+TB.filter(t=>t[0]!=='home').map(t=>{const a=ATS[t[0]]||['',''],sp=t[1].indexOf(' ');
-    return tile({ic:t[1].slice(0,sp),t:t[1].slice(sp+1),s:a[0],tone:a[1],n:t[2]||'',hot:t[0]==='ord'||t[0]==='diet'||t[0]==='book',cls:'atab',attr:'role="tab" aria-selected="false" data-act="atab" data-v="'+t[0]+'"'})}).join('')
+  const ATS={live:['हर जिम में कितने लोग, आना-जाना','ok'],gyms:['सभी जिम की सूची और QR','blue'],add:['नए जिम का ID-पासवर्ड बनाएँ','gold'],ven:['वेंडर, ऑर्डर और ड्राई फ्रूट्स','vio'],ord:['स्टोर के ऑर्डर और कूरियर','warn'],food:['ड्राई फ्रूट्स और नैचुरल फ़ूड','ok'],care:['क्लीनिंग ऑर्डर और बुकिंग','info'],book:['बुकिंग, AMC, पूछताछ, ऑफ़र और दाम','gold'],offer:['चक्के के ऑफ़र और पब्लिक लिंक','gold'],work:['वेबसाइट पर दिखने वाला काम','gold'],entry:['रिक्वेस्ट और डिवाइस स्टॉक','warn'],gate:['डिवाइस बनाना और स्टॉक','info'],diet:['मेंबर की डाइट इंक्वायरी','ok'],earn:['भुगतान और कमाई का हिसाब','gold']};
+  const atiles='<div class="tgrid atiles" role="tablist" aria-label="एडमिन के विकल्प">'+TG.filter(t=>t[0]!=='home').map(t=>{const a=ATS[t[0]]||['',''],sp=t[1].indexOf(' ');
+    return tile({ic:t[1].slice(0,sp),t:t[1].slice(sp+1),s:a[0],tone:a[1],n:t[2]||'',hot:t[0]==='ven'||t[0]==='diet'||t[0]==='care',cls:'atab',attr:'role="tab" aria-selected="false" data-act="atab" data-v="'+t[0]+'"'})}).join('')
     +tile({ic:'🙋',t:'जॉइन QR',s:'सबके लिए रजिस्ट्रेशन QR',tone:'ok',href:'#joinqr'})+'</div>';
-  return hd.slice(0,hi)+(ui.atab==='home'?hd.slice(hi)+atiles:'<p class="abback"><button type="button" class="lnk" data-act="atab" data-v="home">‹ सभी विकल्प</button></p>'+bar)+'<div class="atabbody">'+pg()+'</div>';
+  return hd.slice(0,hi)+(ui.atab==='home'?hd.slice(hi)+adminAlerts()+atiles:'<p class="abback"><button type="button" class="lnk" data-act="atab" data-v="home">‹ सभी विकल्प</button></p>'+bar)+'<div class="atabbody">'+gchips+pg()+'</div>';
 }
 
 /* ---------- data backup (CSV) ---------- */
@@ -4489,6 +4588,7 @@ const ACT={
   sub:b=>{ui.sub=b.dataset.v;render();window.scrollTo(0,0);if(ui.sub==='door')refresh()},
   socpick:b=>{const t=document.getElementById('lktgym'),u=document.getElementById('lkugym');if(t)t.value=b.dataset.v;if(u)u.focus()},
   mcrowd:()=>{ui.mcrowd=!ui.mcrowd;render()},
+  rcpt:b=>rcptOpen(b.dataset.k,b.dataset.id),
   tstat:b=>{const v=b.dataset.v;ui.tstat=(ui.tstat===v)?'':v;render()},
   gopt:b=>{const v=b.dataset.v,cur=ui.gopt===undefined?'dev':ui.gopt;ui.gopt=(cur===v)?'':v;render()},
   mtab:b=>{ui.mtab=b.dataset.v;render();try{window.scrollTo(0,0)}catch(e){}},
@@ -4775,6 +4875,7 @@ const FORMS={
   plans:async f=>{const d=new FormData(f),o={};['1','3','6','12'].forEach(k=>{o[k]=num(d.get('p'+k))});
     must(await sb.rpc('set_plan_fees',{p_fees:o}));await refresh();toast('रेट सेव हो गए')},
   gymedit:async f=>{const d=new FormData(f),g=gOwn();must(await sb.rpc('update_my_gym',{p_name:String(d.get('name')).trim(),p_address:String(d.get('address')).trim(),p_capacity:Math.max(5,Math.min(500,Math.round(Number(d.get('cap'))||25))),p_has_trainers:g.hasTrainers}));const on=String(d.get('owner')).trim(),op=String(d.get('ophone')).trim();if(on!==g.owner||op!==g.phone)await fn({action:'update_gym_owner',owner_name:on,owner_phone:op});await refresh();toast('सेव हो गया')},
+  notice:async f=>{const t=String(new FormData(f).get('t')||'').trim();try{must(await sb.rpc('notice_set',{p_text:t}))}catch(e){toast('नोटिस सेव नहीं हुआ। Supabase में update_v65.sql चलाएँ।');return}S.notice=t;ui.ntxt=null;render();toast(t?'नोटिस भेज दिया':'नोटिस हटा दिया')},
   addt:async f=>{const d=new FormData(f);must(await sb.from('trainers').insert({gym_id:S.sess,name:String(d.get('name')).trim(),phone:String(d.get('phone')),speciality:String(d.get('spec')).trim()}));await refresh();toast('ट्रेनर जुड़ गया')},
   diet:async f=>{const d=new FormData(f),m=S.members.find(x=>x.id===f.dataset.id),w=Number(d.get('w')),h=Number(d.get('h')),goal=d.get('goal'),s=dietSuggest(w,h,goal);
     must(await sb.from('diet_inquiries').insert({gym_id:m.gym,member_id:m.id,weight_kg:w,height_cm:Math.round(h),goal:goal,food_pref:d.get('pref'),consent:true}));
@@ -4790,6 +4891,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.id==='csvf'&&t.file
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.matches&&e.target.matches('.statb')){e.preventDefault();e.target.click()}});
 document.addEventListener('submit',e=>{const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();const btn=f.querySelector('[type=submit]');if(btn)btn.disabled=true;run(FORMS[f.dataset.form](f),btn)});
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset)return;
+  if(t.dataset.inp==='ntxt'){ui.ntxt=t.value;return}
   if(t.dataset.inp==='q'){ui.q=t.value;const w=$('#mtable');if(w){w.innerHTML=mTable();loc(w)}}
   if(t.dataset.inp==='total'){const f=t.closest('form');if(f&&f.elements.paid)f.elements.paid.value=t.value}
   if(t.dataset.inp==='fee'){ui.fee=t.value;const fee=Number(t.value)||0,e1=$('#feeTot');if(e1)e1.textContent=inr(S.gyms.filter(g=>g.sub==='paid').length*fee)}});
