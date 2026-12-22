@@ -1305,6 +1305,17 @@ const EXTRA={
 "सभी": "All",
 "लड़के": "Boys",
 "मेन्स": "Men",
+"लाइव भीड़": "Live crowd",
+"📡 लाइव भीड़": "📡 Live crowd",
+"हर जिम में कितने लोग, आना-जाना": "People in each gym, entries and exits",
+"🟢 सर्वर से डेटा आ रहा है": "🟢 Server is sending data",
+"🔴 सर्वर से जवाब नहीं आया। अपना इंटरनेट भी जाँचें।": "🔴 No reply from the server. Check your internet too.",
+"आख़िरी अपडेट": "Last update",
+"आज की एंट्री और आख़िरी स्कैन देखने के लिए Supabase में live_crowd.sql चलाएँ।": "Run live_crowd.sql in Supabase to see today's entries and the last scan.",
+"अभी अंदर": "Inside now",
+"आज आए": "Came today",
+"आज गए": "Left today",
+"आख़िरी स्कैन": "Last scan",
 "वुमेन": "Women",
 "🥗 डाइटिशियन": "🥗 Dietitian",
 "लड़कियाँ": "Girls",
@@ -2198,8 +2209,8 @@ var _tp=null;
 function vOwner(){
   const g=gOwn();_tp=null;
   const subs=[['today','होम'],['backup','सेटिंग']];
-  const body=({today:vTodayN,members:()=>backL()+vMembersP(),door:()=>backL()+vGateDoor(),care:()=>backL()+vCare(),offer:()=>backL()+vOffer(),book:()=>backL()+vBookOwner(),food:()=>backL()+vStore("owner","food"),trainers:()=>backL()+vTrainers(),diet:()=>backL()+vOwnerDiet(),swear:()=>backL()+vStore("owner","wear"),sequip:()=>backL()+vStore("owner","equipment"),sint:()=>backL()+vStore("owner","interior"),sother:()=>backL()+vStore("owner","other"),profile:()=>backL()+vGymProfile(),backup:()=>backL("backup")+vBackup()}[ui.sub]||vToday)();
-  const side=(_tp&&ui.sub==='today')?'<div class="sidefill">'+_tp.crowd+_tp.inside+'</div>':'';
+  const body=({today:vTodayN,crowd:()=>backL()+vOwnerCrowd(),members:()=>backL()+vMembersP(),door:()=>backL()+vGateDoor(),care:()=>backL()+vCare(),offer:()=>backL()+vOffer(),book:()=>backL()+vBookOwner(),food:()=>backL()+vStore("owner","food"),trainers:()=>backL()+vTrainers(),diet:()=>backL()+vOwnerDiet(),swear:()=>backL()+vStore("owner","wear"),sequip:()=>backL()+vStore("owner","equipment"),sint:()=>backL()+vStore("owner","interior"),sother:()=>backL()+vStore("owner","other"),profile:()=>backL()+vGymProfile(),backup:()=>backL("backup")+vBackup()}[ui.sub]||vToday)();
+  const side='';
   return '<div class="ohead"><div><p class="eyebrow">जिम ओनर पैनल</p><h1>'+esc(g.name)+'</h1><p class="muted">'+esc(g.address)+' · ID '+esc(g.code)+' · <span class="pill '+svc(g).c+'">'+svc(g).t+'</span></p></div></div>'
    +'<div class="odash"><div class="oside"><div class="sub" role="group" aria-label="पैनल के हिस्से">'+subs.map(s=>'<button type="button" data-act="sub" data-v="'+s[0]+'" aria-pressed="'+(ui.sub===s[0]||(s[0]==='today'&&ui.sub!=='backup'))+'">'+s[1]+'</button>').join('')+'</div>'+side+'</div>'
    +'<div class="obody">'+body+'</div></div>';
@@ -2207,7 +2218,7 @@ function vOwner(){
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v61';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v62';
 const DEV_TEST=false;
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -2270,6 +2281,8 @@ async function loadAll(light){
     const [ov,dt]=await Promise.all([sb.rpc('admin_gym_overview'),sb.from('diet_inquiries').select('*').order('created_at',{ascending:false}).limit(500)]);
     N.gyms=(must(ov)||[]).map(r=>({id:r.gym_id,code:r.gym_code,name:r.gym_name,owner:r.owner_name,phone:r.owner_phone,address:r.address,count:Number(r.member_count),inside:Number(r.inside_now),sub:r.subscription,trialLeft:Number(r.trial_days_left)}));
     N.diets=(must(dt)||[]).map(adaptDiet);
+    try{N.alive=must(await sb.rpc('admin_live_crowd'))||[]}catch(e){N.alive=null}
+    ui.srvOk=true;ui.srvAt=Date.now();
     const par=[];
     par.push((async()=>{try{N.acare=(must(await sb.rpc('admin_care_list'))||[])}catch(e){N.acare=[]}})());
     par.push((async()=>{try{N.vendors=must(await sb.rpc('admin_vendors_list'))||[]}catch(e){N.vendors=[]}})());
@@ -2538,6 +2551,24 @@ function chartHTML(){
    +'<div class="bl" aria-hidden="true">'+H.map(h=>'<span>'+(h%3===0?hl(h).replace(' ',''):'')+'</span>').join('')+'</div>'
    +'<p class="sm muted" style="margin-top:8px">पीला बार: अभी का घंटा। सबसे कम भीड़ आम तौर पर '+hl(best)+' से '+hl(best+1)+' के बीच रहती है।</p>';
 }
+function crowdShort(){
+  const c=S.crowd||{level:'quiet'},w={quiet:'खाली',moderate:'ठीक-ठाक',full:'भरा'}[c.level]||'खाली';
+  return '<span>'+w+'</span>'+(c.count!=null?' · <span class="num">'+c.count+' / '+c.capacity+'</span>':'');
+}
+function vOwnerCrowd(){
+  const g=gOwn(),n=insideOf(g.id).length,lv=level(n,g.capacity);
+  vTodayN();
+  return '<section class="panel" style="margin-bottom:16px"><h2>लाइव भीड़</h2><div class="crowd"><span class="big num" style="font-size:56px">'+n+'</span><span class="muted">/ '+g.capacity+'</span></div><p style="margin-top:6px"><span class="pill '+lv.c+'">'+lv.t+'</span></p></section>'+(_tp?_tp.inside+_tp.crowd:'');
+}
+function adminLive(){
+  const L={};(S.alive||[]).forEach(r=>{L[r.gym_id]=r});
+  const has=Array.isArray(S.alive),ok=ui.srvOk!==false;
+  const rows=S.gyms.map(g=>{const r=L[g.id];return{name:g.name,code:g.code,inside:r?Number(r.inside_now):g.inside,i:r?Number(r.in_today):null,o:r?Number(r.out_today):null,last:r&&r.last_scan?Date.parse(r.last_scan):0}}).sort((a,b)=>b.inside-a.inside||b.last-a.last);
+  return '<div class="scan '+(ok?'ok':'bad')+'" role="status" style="margin-bottom:16px"><b>'+(ok?'🟢 सर्वर से डेटा आ रहा है':'🔴 सर्वर से जवाब नहीं आया। अपना इंटरनेट भी जाँचें।')+'</b><p class="sm"><span>आख़िरी अपडेट</span> <span class="num">'+(ui.srvAt?new Date(ui.srvAt).toLocaleTimeString('en-IN'):'–')+'</span></p></div>'
+   +(has?'':'<p class="hintbox">आज की एंट्री और आख़िरी स्कैन देखने के लिए Supabase में live_crowd.sql चलाएँ।</p>')
+   +(rows.length?rows.map(x=>'<section class="panel" style="margin-bottom:12px"><div class="row sp"><div><b>'+esc(x.name)+'</b><br><span class="muted sm num">'+esc(x.code)+'</span></div><div style="text-align:right"><div class="big num">'+x.inside+'</div><div class="muted sm">अभी अंदर</div></div></div>'
+     +(x.i==null?'':'<p class="sm" style="margin-top:8px"><span>आज आए</span> <b class="num">'+x.i+'</b> · <span>आज गए</span> <b class="num">'+x.o+'</b><br><span>आख़िरी स्कैन</span> <span class="num">'+(x.last?fd(new Date(x.last))+' '+ft(x.last):'–')+'</span></p>')+'</section>').join(''):'<p class="muted">अभी कोई जिम नहीं जुड़ा।</p>');
+}
 function crowdHTML(){
   const c=S.crowd||{level:'quiet',percent:0},lc={quiet:'ok',moderate:'warn',full:'bad'}[c.level]||'ok';
   const word={ok:'खाली',warn:'ठीक-ठाक',bad:'भरा'}[lc],txt={ok:'मशीन आसानी से मिलेगी',warn:'',bad:'थोड़ी देर बाद आएँ'}[lc];
@@ -2738,6 +2769,7 @@ function vTodayN(){
   const nd=(S.diets||[]).filter(x=>x.gym===g.id&&x.status===DSTAT[0]).length,nj=(S.jreq||[]).length;
   const gdS=Array.isArray(S.gdev)?S.gdev:null;
   const blocks=tiles([
+    {ic:'📡',t:'लाइव भीड़',s:'<span>अभी अंदर</span> <span class="num">'+insideOf(g.id).length+' / '+g.capacity+'</span>',tone:'ok',attr:'data-act="sub" data-v="crowd"'},
     {ic:'👥',t:'मेंबर और फ़ीस',s:'सभी मेंबर, फ़ीस, जॉइन',tone:'ok',attr:'data-act="sub" data-v="members"',n:nj||''},
     {ic:'🏋️',t:'ट्रेनर',s:'ट्रेनर जोड़ें, मेंबर असाइन',tone:'info',attr:'data-act="sub" data-v="trainers"'},
     {ic:'🥗',t:'डाइट इंक्वायरी',s:'मेंबर की इंक्वायरी',tone:'warn',attr:'data-act="sub" data-v="diet"',n:nd||'',hot:true},
@@ -2751,7 +2783,7 @@ function vTodayN(){
     {ic:'✨',t:'क्लीनिंग और सपोर्ट',s:'सफ़ाई का सामान, सर्विस और मदद',tone:'ok',attr:'data-act="sub" data-v="care"'},
     {ic:'🔐',t:'स्मार्ट एंट्री सर्विस',n:((S.myent||[]).filter(q=>q.status==='pending').length)||'',s:(gdS===null?'फ़िंगरप्रिंट, QR गेट, डोर डिवाइस, प्लान':(gdS.length?(gdS.some(x=>x.online)?'🟢 कनेक्टेड · ऑनलाइन':'🔴 कनेक्टेड · ऑफ़लाइन'):'⛔ नॉट कनेक्टेड')),tone:'info',attr:'data-act="sub" data-v="door"'},
     {ic:'🔗',t:'सोशल लिंक',s:'Instagram, Facebook वगैरह',tone:'gold',attr:'data-act="sub" data-v="profile"'}],'सारे सेक्शन');
-  return obHTML(g,ms)+'<div class="homegrid"><div class="homeL"><h2 class="sech">सारे सेक्शन</h2>'+blocks+'</div><div class="homeR"><h2 class="sech">आज</h2>'+d.innerHTML+'<div class="mobonly">'+_tp.crowd+_tp.inside+'</div></div></div>';
+  return obHTML(g,ms)+'<div class="homegrid"><div class="homeL"><h2 class="sech">सारे सेक्शन</h2>'+blocks+'</div><div class="homeR"><h2 class="sech">आज</h2>'+d.innerHTML+'</div></div>';
 }
 function vToday(){return vTodayN()}
 
@@ -3868,7 +3900,9 @@ function vMember(){
   const m0=head.slice(0,head.indexOf('<section class="entry'));
   let body;
   const hasDev=!!(S.ginfo&&S.ginfo.has_device&&S.ginfo.has_reader);
-  const mq=hasDev?tiles([{ic:'🚪',t:'मेरा गेट QR',s:'रीडर के सामने दिखाएँ',tone:'info',attr:'data-act="gqopen"'}],'मेरे विकल्प'):'';
+  const mq=tiles([{ic:'📡',t:'लाइव भीड़',s:crowdShort(),tone:'ok',attr:'data-act="mcrowd" aria-expanded="'+!!ui.mcrowd+'"'}]
+    .concat(hasDev?[{ic:'🚪',t:'मेरा गेट QR',s:'रीडर के सामने दिखाएँ',tone:'info',attr:'data-act="gqopen"'}]:[]),'मेरे विकल्प')
+    +(ui.mcrowd?'<section class="panel" style="margin-bottom:16px"><h2>जिम में अभी भीड़</h2>'+crowdHTML()+'</section>':'');
   if(tab==='home')body=head+mq+gateCard()+gymCard()+home+acctPanel();
   else if(tab==='work')body=m0+'<div class="stack">'+(W||'<section class="panel"><p class="muted">अभी वर्कआउट नहीं मिला।</p></section>')+'</div>';
   else if(tab==='diet')body=m0+'<div class="stack">'+D+'</div>';
@@ -3889,7 +3923,7 @@ function vMember0(){
    +'<p class="sm muted">गेट का QR स्कैन करें। आते और जाते, दोनों समय। ऐप का बटन न चले तो फ़ोन के कैमरा से स्कैन करें।</p></section>'
    +(ui.lastScan?'<div style="margin-bottom:20px">'+scanBannerR()+'</div>':'')
    +'<div class="cols"><div class="stack">'
-   +'<section class="panel"><h2>जिम में अभी भीड़</h2>'+crowdHTML()+'</section>'+'<section class="panel">'+(f.st==='bad'?'<p class="scan bad" style="margin-bottom:12px"><b>आपकी फ़ीस खत्म हो चुकी है।</b> कृपया काउंटर पर जमा करें।</p>':'')
+   +'<section class="panel">'+(f.st==='bad'?'<p class="scan bad" style="margin-bottom:12px"><b>आपकी फ़ीस खत्म हो चुकी है।</b> कृपया काउंटर पर जमा करें।</p>':'')
    +'<div class="row sp"><div><div class="muted sm">फ़ीस के बचे दिन</div><div class="crowd"><span class="big num">'+Math.max(0,f.left)+'</span><span class="muted">/ '+f.days+' दिन</span></div></div><span class="pill '+f.st+'">'+f.lab+'</span></div>'
    +'<div class="prog" aria-hidden="true"><i style="width:'+used+'%"></i></div>'
    +'<dl class="kv" style="margin-top:14px"><div><dt>वैधता तक</dt><dd>'+fd(f.last)+'</dd></div><div><dt>आखिरी फ़ीस जमा</dt><dd>'+fd(pd(m.lastPaid))+'</dd></div><div><dt>कुल / पेड</dt><dd class="num">'+inr(m.total)+' / '+inr(m.paid)+'</dd></div><div><dt>बाकी</dt><dd class="num">'+inr(f.due)+'</dd></div></dl></section>'
@@ -3976,11 +4010,11 @@ function vAdmin(){
   if(!ui.atab)ui.atab='home';
   const aq=ui.admQr?'<section class="panel noprint" style="margin-bottom:16px"><h2>QR स्टैंडी: '+esc(ui.admQr.name)+'</h2><p class="muted sm">नीचे वाला QR प्रिंट करके जिम ओनर को स्टैंडी या पोस्टर के लिए दे सकते हैं। यह छपा QR है, इसलिए ओनर को अपने ऐप में जिम की लोकेशन सेट करनी होगी।</p><p class="row" style="margin-top:10px"><button class="btn" type="button" data-act="print">🖨️ QR प्रिंट करें</button><button class="btn alt" type="button" data-act="admqrx">छिपाएँ</button></p></section><div class="printarea"><div class="pwrap"><p class="eyebrow">ShinePro360</p><h1>'+esc(ui.admQr.name)+'</h1><p class="pbig">स्कैन करके एंट्री करें</p><div class="qrbox" id="aqr" data-t=""></div><p class="sm muted" style="margin-top:8px">दोबारा स्कैन करने पर बाहर निकलना दर्ज होता है। फ़ोन की लोकेशन चालू रखें।</p></div></div>':'';
   const nw=(S.sorders||[]).filter(o=>o.status==='new').length;
-  const TB=[['home','🏠 होम',0],['gyms','🏋️ जुड़े जिम',S.gyms.length],['add','➕ नया जिम',0],['ven','🛍️ वेंडर',0],['ord','📦 ऑर्डर',nw],['food','🥜 ड्राई फ्रूट्स',0],['care','✨ क्लीनिंग ऑर्डर',0],['book','📅 बुकिंग',((S.abk&&S.abk.bookings)||[]).filter(b=>b.status==='pending').length+((S.abk&&S.abk.leads)||[]).filter(l=>l.status==='new').length],['offer','🎡 ऑफ़र ज़ोन',0],['work','✨ हमारा काम',0],['entry','🔐 एंट्री रिक्वेस्ट',(S.aent||[]).filter(q=>q.status==='pending').length],['gate','🚪 डिवाइस स्टॉक',0],['diet','🥗 डाइट इंक्वायरी',open],['earn','💰 पेमेंट व कमाई',0]];
+  const TB=[['home','🏠 होम',0],['live','📡 लाइव भीड़',S.gyms.reduce((a,g)=>a+g.inside,0)],['gyms','🏋️ जुड़े जिम',S.gyms.length],['add','➕ नया जिम',0],['ven','🛍️ वेंडर',0],['ord','📦 ऑर्डर',nw],['food','🥜 ड्राई फ्रूट्स',0],['care','✨ क्लीनिंग ऑर्डर',0],['book','📅 बुकिंग',((S.abk&&S.abk.bookings)||[]).filter(b=>b.status==='pending').length+((S.abk&&S.abk.leads)||[]).filter(l=>l.status==='new').length],['offer','🎡 ऑफ़र ज़ोन',0],['work','✨ हमारा काम',0],['entry','🔐 एंट्री रिक्वेस्ट',(S.aent||[]).filter(q=>q.status==='pending').length],['gate','🚪 डिवाइस स्टॉक',0],['diet','🥗 डाइट इंक्वायरी',open],['earn','💰 पेमेंट व कमाई',0]];
   const bar='<div class="atabs" role="tablist">'+TB.map(t=>'<button type="button" role="tab" class="atab'+(ui.atab===t[0]?' on':'')+'" aria-selected="'+(ui.atab===t[0])+'" data-act="atab" data-v="'+t[0]+'">'+t[1]+(t[2]?' <span class="atb'+(t[0]==='ord'||t[0]==='diet'||t[0]==='book'||t[0]==='entry'?' hot':'')+'">'+t[2]+'</span>':'')+'</button>').join('')+'</div>';
-  const pg={home:()=>reqPanel()+jvPanel()+rrPanel()+canPanel()+'',gyms:()=>aq+'<div class="'+(ui.admQr?'noprint':'')+'">'+gymT+'</div>',add:()=>addG,ven:storeVendors,food:foodAdmin,ord:storeOrders,care:()=>carePanel()+cpPanel(),book:bookAdmin,offer:offerAdmin,work:showAdminPanel,entry:entryAdmin,gate:vAdminGate,diet:()=>dietT,earn:()=>earn}[ui.atab]||(()=>'');
+  const pg={live:adminLive,home:()=>reqPanel()+jvPanel()+rrPanel()+canPanel()+'',gyms:()=>aq+'<div class="'+(ui.admQr?'noprint':'')+'">'+gymT+'</div>',add:()=>addG,ven:storeVendors,food:foodAdmin,ord:storeOrders,care:()=>carePanel()+cpPanel(),book:bookAdmin,offer:offerAdmin,work:showAdminPanel,entry:entryAdmin,gate:vAdminGate,diet:()=>dietT,earn:()=>earn}[ui.atab]||(()=>'');
   const hi=hd.indexOf('<div class="strip">');
-  const ATS={gyms:['सभी जिम की सूची और QR','blue'],add:['नए जिम का ID-पासवर्ड बनाएँ','gold'],ven:['स्टोर वेंडर और उनका सामान','vio'],ord:['स्टोर के ऑर्डर और कूरियर','warn'],food:['ड्राई फ्रूट्स और नैचुरल फ़ूड','ok'],care:['जिम क्लीनिंग के ऑर्डर','info'],book:['बुकिंग, AMC, पूछताछ, ऑफ़र और दाम','gold'],offer:['चक्के के ऑफ़र और पब्लिक लिंक','gold'],work:['वेबसाइट पर दिखने वाला काम','gold'],entry:['डोर डिवाइस, प्लान, QR गेट की रिक्वेस्ट','warn'],gate:['डिवाइस बनाना और स्टॉक','info'],diet:['मेंबर की डाइट इंक्वायरी','ok'],earn:['भुगतान और कमाई का हिसाब','gold']};
+  const ATS={live:['हर जिम में कितने लोग, आना-जाना','ok'],gyms:['सभी जिम की सूची और QR','blue'],add:['नए जिम का ID-पासवर्ड बनाएँ','gold'],ven:['स्टोर वेंडर और उनका सामान','vio'],ord:['स्टोर के ऑर्डर और कूरियर','warn'],food:['ड्राई फ्रूट्स और नैचुरल फ़ूड','ok'],care:['जिम क्लीनिंग के ऑर्डर','info'],book:['बुकिंग, AMC, पूछताछ, ऑफ़र और दाम','gold'],offer:['चक्के के ऑफ़र और पब्लिक लिंक','gold'],work:['वेबसाइट पर दिखने वाला काम','gold'],entry:['डोर डिवाइस, प्लान, QR गेट की रिक्वेस्ट','warn'],gate:['डिवाइस बनाना और स्टॉक','info'],diet:['मेंबर की डाइट इंक्वायरी','ok'],earn:['भुगतान और कमाई का हिसाब','gold']};
   const atiles='<div class="tgrid atiles" role="tablist" aria-label="एडमिन के विकल्प">'+TB.filter(t=>t[0]!=='home').map(t=>{const a=ATS[t[0]]||['',''],sp=t[1].indexOf(' ');
     return tile({ic:t[1].slice(0,sp),t:t[1].slice(sp+1),s:a[0],tone:a[1],n:t[2]||'',hot:t[0]==='ord'||t[0]==='diet'||t[0]==='book',cls:'atab',attr:'role="tab" aria-selected="false" data-act="atab" data-v="'+t[0]+'"'})}).join('')
     +tile({ic:'🙋',t:'जॉइन QR',s:'सबके लिए रजिस्ट्रेशन QR',tone:'ok',href:'#joinqr'})+'</div>';
@@ -4443,6 +4477,7 @@ const ACT={
   remsent:async b=>{lsSet('sp360-rem-'+b.dataset.id,iso(T0()));setTimeout(render,400)},
   sub:b=>{ui.sub=b.dataset.v;render();window.scrollTo(0,0);if(ui.sub==='door')refresh()},
   socpick:b=>{const t=document.getElementById('lktgym'),u=document.getElementById('lkugym');if(t)t.value=b.dataset.v;if(u)u.focus()},
+  mcrowd:()=>{ui.mcrowd=!ui.mcrowd;render()},
   tstat:b=>{const v=b.dataset.v;ui.tstat=(ui.tstat===v)?'':v;render()},
   gopt:b=>{const v=b.dataset.v,cur=ui.gopt===undefined?'dev':ui.gopt;ui.gopt=(cur===v)?'':v;render()},
   mtab:b=>{ui.mtab=b.dataset.v;render();try{window.scrollTo(0,0)}catch(e){}},
@@ -4790,7 +4825,7 @@ setInterval(async()=>{
   const a=document.activeElement,r=routeNow();
   if(r!=='gate'&&a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))return;
   ui.pollN=(ui.pollN||0)+1;
-  try{await loadAll(ui.pollN%20!==0)}catch(e){return}
+  try{await loadAll(ui.pollN%20!==0)}catch(e){if(S.role==='admin'){ui.srvOk=false;if(ui.atab==='live')render()}return}
   const sel=window.getSelection&&String(window.getSelection()||'');
   if(sel||(r!=='gate'&&document.querySelector('.odash details[open],main details[open]'))||ui.newPin||ui.newGym||ui.newVen||ui.spinning||ui.sub==='book'||ui.cpDirty||ui.vDirty||ui.shipFor||ui.priv||(ui.imp&&(ui.imp.run||ui.imp.done.length)))return;
   if(r==='gate'){const c=$('#gcount');if(c)c.textContent=insideOf(S.sess).length}else render();
