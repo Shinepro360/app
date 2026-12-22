@@ -310,6 +310,7 @@ main.wrap{padding-inline:28px}
 .feat .ft{font:inherit;text-align:left;cursor:pointer;position:relative;background:rgba(255,255,255,.1);border:1px solid rgba(240,193,90,.5);border-radius:12px;padding:10px 12px;color:#fff;min-height:84px}
 .feat .ft:hover{background:rgba(255,255,255,.18)}
 .feat .ft.on{background:rgba(240,193,90,.25);border-color:#f0c15a;box-shadow:0 0 0 2px #f0c15a inset}
+.feat .ft.wide{grid-column:1/-1}
 .feat .fc{position:absolute;right:10px;top:10px;font-size:10px;font-style:normal;color:#f0c15a}
 .fdet{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff;color:#12254a;position:relative;z-index:1}
 .fdet p{margin:0 0 10px;font-size:14px;line-height:1.5;color:#12254a}
@@ -1249,6 +1250,11 @@ const EXTRA={
 "हाज़िरी": "Attendance",
 "फ़ीस": "Fees",
 "लाइव भीड़": "Live crowd",
+"लाइव जिम भीड़": "Live gym crowd",
+"अभी कितने लोग हैं": "How many people right now",
+"जिम की सफ़ाई की बुकिंग": "Book gym cleaning",
+"अपने जिम की डीप क्लीनिंग के लिए तारीख़ चुनें और बुकिंग भेजें।": "Pick a date for your gym's deep cleaning and send the booking.",
+"बुकिंग करें": "Book now",
 "जिम केयर": "Gym Care",
 "वर्कआउट": "Workout",
 "डाइट": "Diet",
@@ -2218,7 +2224,7 @@ function vOwner(){
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v62';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v63';
 const DEV_TEST=false;
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -3542,11 +3548,17 @@ const FEATS={
  ['ord','🧾','सीधे ऑर्डर','नाम, फ़ोन और पता सहित','ऑर्डर सीधे आपके पैनल में आते हैं। खरीदार का नाम, फ़ोन और पता मिलता है, आप बात करके डिलीवरी पक्की करें।','vendor','वेंडर लॉगिन'],
  ['who','🏭','कौन जुड़ सकता है','वेयर, इक्विपमेंट, इंटीरियर','जिम वेयर बनाने वाले, जिम इक्विपमेंट सप्लायर, जिम इंटीरियर वाले और जिम का दूसरा सामान बेचने वाले। जुड़ने के लिए ShinePro360 से संपर्क करें।','vwa','WhatsApp पर संपर्क करें']]
 };
-function featFor(){const m=ui.lmode;return FEATS[m]||FEATS.owner}
+const FT_BOOK=['book','📅','बुक डीप क्लीनिंग सर्विस','जिम की सफ़ाई की बुकिंग','अपने जिम की डीप क्लीनिंग के लिए तारीख़ चुनें और बुकिंग भेजें।','book','बुकिंग करें'];
+const FT_LIVE=['live','📡','लाइव जिम भीड़','अभी कितने लोग हैं'];
+function featFor(){const m=ui.lmode,L=FEATS[m]||FEATS.owner;return (L===FEATS.owner?[FT_BOOK]:[]).concat(L,[FT_LIVE])}
+function liveDet(){
+  return '<p>जिम जाने से पहले भीड़ देखें। लॉगिन ज़रूरी नहीं, किसी का नाम नहीं दिखता।</p>'
+   +'<form data-form="pubcrowd" class="frm"><div><label for="pg">जिम ID</label><input id="pg" name="code" value="'+esc(lsGet('sp360-gym')||'')+'" autocapitalize="characters" placeholder="SP360-001" required></div><div><button class="btn gold" type="submit">लाइव भीड़ देखें</button></div></form>'+pubHTML();
+}
 function heroHTML(){
   const FEAT=featFor(),o=ui.feat,f=FEAT.find(x=>x[0]===o);
-  return '<div class="hero"><div class="feat" role="group" aria-label="सुविधाएँ">'+FEAT.map(x=>'<button type="button" class="ft'+(o===x[0]?' on':'')+'" data-act="feat" data-v="'+x[0]+'" aria-expanded="'+(o===x[0])+'"><span class="fi" aria-hidden="true">'+x[1]+'</span><b>'+x[2]+'</b><small>'+x[3]+'</small><i class="fc" aria-hidden="true">'+(o===x[0]?'▲':'▼')+'</i></button>').join('')+'</div>'
-   +(f?'<div class="fdet" role="region"><p>'+f[4]+'</p><button type="button" class="btn gold sm" data-act="fgo" data-v="'+f[5]+'">'+f[6]+'</button></div>':'<p class="fhint">किसी भी सुविधा पर टैप करके जानें</p>')+'</div>';
+  return '<div class="hero"><div class="feat" role="group" aria-label="सुविधाएँ">'+FEAT.map(x=>'<button type="button" class="ft'+(o===x[0]?' on':'')+(x[0]==='book'?' wide':'')+'" data-act="feat" data-v="'+x[0]+'" aria-expanded="'+(o===x[0])+'"><span class="fi" aria-hidden="true">'+x[1]+'</span><b>'+x[2]+'</b><small>'+x[3]+'</small><i class="fc" aria-hidden="true">'+(o===x[0]?'▲':'▼')+'</i></button>').join('')+'</div>'
+   +(f?'<div class="fdet" role="region">'+(f[0]==='live'?liveDet():'<p>'+f[4]+'</p><button type="button" class="btn gold sm" data-act="fgo" data-v="'+f[5]+'">'+f[6]+'</button>')+'</div>':'<p class="fhint">किसी भी सुविधा पर टैप करके जानें</p>')+'</div>';
 }
 /* ---------- own email, own password, forgot password by email ---------- */
 function eforgotHTML(m){
@@ -3668,8 +3680,7 @@ function vLogin0(){
    +'<h1 class="lh">लॉगिन करें</h1>'
    +'<p class="lhint">'+hint+'</p>'
    +'<form data-form="login-'+m+'" class="frm">'+f+(ui.err?'<p class="err full" role="alert">'+esc(ui.err)+'</p>':'')+'<div class="full"><button class="btn" type="submit">लॉगिन</button></div></form>'+forgotHTML(m)+'<div class="orline"><span>या</span></div><button class="btn alt wide" type="button" data-act="jopen">पहली बार? नया खाता बनाएँ</button></div>'
-   +'<details class="panel livebox lvq" style="max-width:460px;margin-top:16px"'+(ui.pub?' open':'')+'><summary><i class="livedot" aria-hidden="true"></i>जिम की लाइव भीड़ देखें</summary><p class="muted sm" style="margin:10px 0">जिम जाने से पहले भीड़ देखें। लॉगिन ज़रूरी नहीं, किसी का नाम नहीं दिखता।</p>'
-   +'<form data-form="pubcrowd" class="frm"><div><label for="pg">जिम ID</label><input id="pg" name="code" value="'+esc(lsGet('sp360-gym')||'')+'" autocapitalize="characters" placeholder="SP360-001" required></div><div><button class="btn gold" type="submit">लाइव भीड़ देखें</button></div></form>'+pubHTML()+'</details></div><div class="lc lc2">'+heroHTML()+showcasePanel()+'</div></div>';
+   +'</div><div class="lc lc2">'+heroHTML()+showcasePanel()+'</div></div>';
 }
 function forgotHTML(m){
   if(m==='admin')return '';
@@ -4544,7 +4555,7 @@ const ACT={
   venreset:async b=>{const v=(S.vendors||[]).find(x=>x.id===b.dataset.id);if(!confirm(v.name+' का नया पासवर्ड बनाएँ?'))return;const r=await fn({action:'reset_vendor_password',vendor_id:v.id});ui.newVen={name:v.name,code:v.code,pass:r.password,phone:v.phone};render();toast('नया पासवर्ड तैयार')},
   vendel:async b=>{const v=(S.vendors||[]).find(x=>x.id===b.dataset.id);if(!confirm(v.name+' और उसके सारे प्रोडक्ट हमेशा के लिए हटाएँ?'))return;must(await sb.rpc('admin_vendor_delete',{p_id:v.id}));await loadStore(true);await refresh();toast('वेंडर हट गया')},
   vnclose:b=>{ui.newVen=null;render()},
-  feat:b=>{ui.feat=ui.feat===b.dataset.v?null:b.dataset.v;render()},
+  feat:b=>{ui.feat=ui.feat===b.dataset.v?null:b.dataset.v;render();const d=$('.fdet');if(d)d.scrollIntoView({block:'nearest',behavior:'smooth'})},
   fpopen:()=>{ui.fpOpen=true;render()},
   eforgot:b=>{ui.eforgot=b.dataset.v;ui.eforgotDone=null;render()},
   rpdone:()=>{ui.rp=null;ui.err='';try{history.replaceState(null,'',appUrl())}catch(e){}render();window.scrollTo(0,0)},
@@ -4563,7 +4574,7 @@ const ACT={
     await refresh();toast('ट्रेनर जुड़ गया')},
   jrej:async b=>{if(!confirm('इस अनुरोध को ठुकराएँ?'))return;must(await sb.rpc('join_finish',{p_id:b.dataset.id,p_ok:false}));await refresh();toast('अनुरोध ठुकरा दिया')},
   reqopen:b=>{ui.reqOpen=!ui.reqOpen;render();if(ui.reqOpen){const i=$('#rq1');if(i)i.focus()}},
-  fgo:b=>{const v=b.dataset.v;if(v==='vwa'){window.open(wa('8318360447','नमस्ते, मैं ShinePro360 जिम स्टोर पर वेंडर बनना चाहता/चाहती हूँ।'),'_blank','noopener');return}if(v==='live'){const i=$('#pg');if(i){i.scrollIntoView({block:'center',behavior:'smooth'});i.focus()}return}ui.forgot=null;ui.forgotDone=null;ui.lmode=v;ui.err='';lsSet('sp360-mode',v);render();window.scrollTo({top:0,behavior:'smooth'})},
+  fgo:b=>{const v=b.dataset.v;if(v==='book'){ui.bookPub=1;render();window.scrollTo(0,0);return}if(v==='vwa'){window.open(wa('8318360447','नमस्ते, मैं ShinePro360 जिम स्टोर पर वेंडर बनना चाहता/चाहती हूँ।'),'_blank','noopener');return}if(v==='live'){const i=$('#pg');if(i){i.scrollIntoView({block:'center',behavior:'smooth'});i.focus()}return}ui.forgot=null;ui.forgotDone=null;ui.lmode=v;ui.err='';lsSet('sp360-mode',v);render();window.scrollTo({top:0,behavior:'smooth'})},
   lmode:b=>{ui.forgot=null;ui.forgotDone=null;ui.lmode=b.dataset.v;ui.err='';ui.feat=null;lsSet('sp360-mode',ui.lmode);render()},
   copy:b=>{const t=b.dataset.t;const fb=()=>{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();toast(ok?'कॉपी हो गया':t)};
     if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>toast('कॉपी हो गया'),fb);else fb()},
