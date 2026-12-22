@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="hi">
+<html lang="hi" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#12254a">
+<meta name="color-scheme" content="only light">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -18,7 +19,7 @@
 <style>
 /* Layout: navy brand band with four role tabs, then a calm two-column working area. Boldness lives in the live gate QR and the red unpaid banner; the rest stays quiet. */
 :root{
-  --bg:#f3f5f9; --surface:#ffffff; --surface-2:#e9edf5; --fg:#0e1a33; --muted:#566280;
+  --bg:#e6f0ff; --surface:#ffffff; --surface-2:#e9edf5; --fg:#0e1a33; --muted:#566280;
   --line:#d9deea; --line-strong:#a9b3c9;
   --head-bg:#12254a; --head-fg:#ffffff;
   --btn-bg:#12254a; --btn-fg:#ffffff;
@@ -156,6 +157,7 @@ tr[data-act]{cursor:pointer} tr.sel td{background:var(--plan)}
 details summary{cursor:pointer;font-weight:700}
 @media (prefers-reduced-motion:reduce){.cdbar i{transition:none}}
 body{margin:0}
+:root{color-scheme:only light}
 .top .btn.alt{color:#fff;border-color:rgba(255,255,255,.45)}
 .hact{display:flex;gap:8px;align-items:center;margin-left:auto}
 .camov{position:fixed;inset:0;background:#000;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
@@ -1280,7 +1282,7 @@ const EXTRA={
 "लड़के और लड़कियों के कपड़े": "Clothes for boys and girls",
 "आपकी फ़ीस कब तक चालू है और कितनी बाकी है, सब आपके फ़ोन पर दिखता है।": "Until when your fee is active and how much is due, all on your phone.",
 "रोज़ की एक्सरसाइज़ टैप करके दर्ज करें, सेट गिनें, स्ट्रीक बनाएँ और हफ़्ते या महीने की रिपोर्ट देखें।": "Log daily exercises with a tap, count sets, build a streak and see weekly or monthly reports.",
-"जिम के कपड़े, लड़कों और लड़कियों दोनों के। साइज़ के हिसाब से रेट देखें और सीधे ऑर्डर करें।": "Gym clothes for both boys and girls. See size-wise prices and order directly.",
+"जिम के कपड़े, मेन्स और वुमेन दोनों के। साइज़ के हिसाब से रेट देखें और सीधे ऑर्डर करें।": "Gym clothes for both boys and girls. See size-wise prices and order directly.",
 "जिम वेयर बनाने वाले, इक्विपमेंट सप्लायर और इंटीरियर वालों के लिए। ShinePro360 से मिली वेंडर ID और पासवर्ड डालें।": "For gym wear makers, equipment suppliers and interior designers. Enter the vendor ID and password you received from ShinePro360.",
 "वेंडर ID": "Vendor ID",
 "पासवर्ड भूल गए या वेंडर बनना चाहते हैं?": "Forgot your password or want to become a vendor?",
@@ -1302,6 +1304,9 @@ const EXTRA={
 "🛍️ जिम स्टोर": "🛍️ Gym Store",
 "सभी": "All",
 "लड़के": "Boys",
+"मेन्स": "Men",
+"वुमेन": "Women",
+"🥗 डाइटिशियन": "🥗 Dietitian",
 "लड़कियाँ": "Girls",
 "सबके लिए": "For everyone",
 "से": "from",
@@ -1320,7 +1325,7 @@ const EXTRA={
 "किसके लिए": "For whom",
 "श्रेणी": "Category",
 "जिम वेयर, इक्विपमेंट, इंटीरियर और बाकी सामान सीधे वेंडर से। फ़ोटो देखें और ऑर्डर या पूछताछ भेजें।": "Gym wear, equipment, interior and other goods straight from vendors. See photos and send an order or enquiry.",
-"जिम के कपड़े, लड़कों और लड़कियों दोनों के। साइज़ चुनें, रेट देखें और ऑर्डर करें।": "Gym clothes for both boys and girls. Choose a size, see the price and order.",
+"जिम के कपड़े, मेन्स और वुमेन दोनों के। साइज़ चुनें, रेट देखें और ऑर्डर करें।": "Gym clothes for both boys and girls. Choose a size, see the price and order.",
 "जिम इक्विपमेंट": "Gym Equipment",
 "जिम इंटीरियर": "Gym Interior",
 "अन्य": "Other",
@@ -2202,7 +2207,7 @@ function vOwner(){
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v60';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v61';
 const DEV_TEST=false;
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -2414,9 +2419,9 @@ function vStore(role,sec){
   const op=ui.stOpen?all.find(p=>p.id===ui.stOpen):null,rows=cartRows(),total=rows.reduce((a,r)=>a+r.n*r.price,0),mine=s.mine||[];
   const me=role==='owner'?gOwn():(S.members.find(x=>x.id===S.me)||{});
   const kc=(isF||role==='member'||kOnly)?'':'<div class="chips skinds" role="group" aria-label="श्रेणी">'+SKIND.filter(k=>k[0]!=='food').map(k=>'<button type="button" data-act="stkind" data-v="'+k[0]+'" aria-pressed="'+(kind===k[0])+'"><span aria-hidden="true">'+k[1]+'</span> '+k[2]+' <span class="num">'+all.filter(p=>p.kind===k[0]).length+'</span></button>').join('')+'</div>';
-  const gc=kind==='wear'?'<div class="chips" role="group" aria-label="किसके लिए">'+[['all','सभी'],['boys','लड़के'],['girls','लड़कियाँ']].map(g=>'<button type="button" data-act="stgen" data-v="'+g[0]+'" aria-pressed="'+(gen===g[0])+'">'+g[1]+'</button>').join('')+'</div>':'';
-  const fl=(isF&&role==='member')?'<p class="row" style="margin-bottom:10px"><button class="btn alt sm" type="button" data-act="mtab" data-v="diet">🥗 डाइट प्लान / इंक्वायरी भेजें</button></p>':'';
-  return '<section class="panel storebox"><h2>'+(isF?'🥜 ड्राई फ्रूट्स व नैचुरल फ़ूड':kOnly?KD[1]+' '+KD[2]:'🛍️ जिम स्टोर')+'</h2><p class="muted sm" style="margin-bottom:10px">'+(isF?'ड्राई फ्रूट्स, मखाना, घी, शहद और नैचुरल न्यूट्रिशन। चुनें, रेट देखें और ऑर्डर करें।':role==='member'?'जिम के कपड़े, लड़कों और लड़कियों दोनों के। साइज़ चुनें, रेट देखें और ऑर्डर करें।':kOnly?KD[3]+'। फ़ोटो देखें और ऑर्डर या पूछताछ भेजें।':'जिम वेयर, इक्विपमेंट, इंटीरियर और बाकी सामान सीधे वेंडर से। फ़ोटो देखें और ऑर्डर या पूछताछ भेजें।')+'</p>'+fl
+  const gc=kind==='wear'?'<div class="chips" role="group" aria-label="किसके लिए">'+[['all','सभी'],['boys','मेन्स'],['girls','वुमेन']].map(g=>'<button type="button" data-act="stgen" data-v="'+g[0]+'" aria-pressed="'+(gen===g[0])+'">'+g[1]+'</button>').join('')+'</div>':'';
+  const fl=(isF&&role==='member')?'<p class="row" style="margin-bottom:10px"><button class="btn alt sm" type="button" data-act="mtab" data-v="diet">🥗 डाइटिशियन</button></p>':'';
+  return '<section class="panel storebox"><h2>'+(isF?'🥜 ड्राई फ्रूट्स व नैचुरल फ़ूड':kOnly?KD[1]+' '+KD[2]:'🛍️ जिम स्टोर')+'</h2><p class="muted sm" style="margin-bottom:10px">'+(isF?'ड्राई फ्रूट्स, मखाना, घी, शहद और नैचुरल न्यूट्रिशन। चुनें, रेट देखें और ऑर्डर करें।':role==='member'?'जिम के कपड़े, मेन्स और वुमेन दोनों के। साइज़ चुनें, रेट देखें और ऑर्डर करें।':kOnly?KD[3]+'। फ़ोटो देखें और ऑर्डर या पूछताछ भेजें।':'जिम वेयर, इक्विपमेंट, इंटीरियर और बाकी सामान सीधे वेंडर से। फ़ोटो देखें और ऑर्डर या पूछताछ भेजें।')+'</p>'+fl
    +kc+gc
    +(s.list?(ps.length?'<div class="spg2">'+ps.map(spCard).join('')+'</div>':'<p class="muted sm" style="margin:12px 0">अभी इस हिस्से में कोई प्रोडक्ट नहीं जुड़ा है।</p>'):'<p class="muted sm" style="margin:12px 0">लोड हो रहा है…</p>')
    +(op?spDetail(op):'')
@@ -3498,7 +3503,7 @@ const FEATS={
  ['fee','💳','फ़ीस','कब तक चालू है','आपकी फ़ीस कब तक चालू है और कितनी बाकी है, सब आपके फ़ोन पर दिखता है।','member','मेंबर लॉगिन'],
  ['wo','🏋️','वर्कआउट','रोज़ का लक्ष्य और स्ट्रीक','रोज़ की एक्सरसाइज़ टैप करके दर्ज करें, सेट गिनें, स्ट्रीक बनाएँ और हफ़्ते या महीने की रिपोर्ट देखें।','member','मेंबर लॉगिन'],
  ['diet','🥗','डाइट','सलाह और इंक्वायरी','अपना वज़न, ऊँचाई और लक्ष्य भरें। डाइटिशियन की टीम आपसे बात करेगी। यह डॉक्टरी सलाह नहीं है।','member','मेंबर लॉगिन'],
- ['wear','👕','जिम वेयर','लड़के और लड़कियों के कपड़े','जिम के कपड़े, लड़कों और लड़कियों दोनों के। साइज़ के हिसाब से रेट देखें और सीधे ऑर्डर करें।','member','मेंबर लॉगिन']],
+ ['wear','👕','जिम वेयर','लड़के और लड़कियों के कपड़े','जिम के कपड़े, मेन्स और वुमेन दोनों के। साइज़ के हिसाब से रेट देखें और सीधे ऑर्डर करें।','member','मेंबर लॉगिन']],
  vendor:[
  ['sell','📦','प्रोडक्ट डालें','फ़ोटो, साइज़ और रेट','अपने प्रोडक्ट की फ़ोटो, नाम, जानकारी और साइज़ के हिसाब से रेट खुद भरें। जब चाहें बदलें या बंद करें।','vendor','वेंडर लॉगिन'],
  ['reach','👥','ज़्यादा ग्राहक','जिम ओनर और मेंबर तक','आपके प्रोडक्ट ShinePro360 से जुड़े सभी जिम के ओनर और मेंबर को दिखते हैं। जिम वेयर मेंबर को भी दिखता है।','vendor','वेंडर लॉगिन'],
@@ -3863,14 +3868,12 @@ function vMember(){
   const m0=head.slice(0,head.indexOf('<section class="entry'));
   let body;
   const hasDev=!!(S.ginfo&&S.ginfo.has_device&&S.ginfo.has_reader);
-  const mq=tiles([]
-    .concat(hasDev?[{ic:'🚪',t:'मेरा गेट QR',s:'रीडर के सामने दिखाएँ',tone:'info',attr:'data-act="gqopen"'}]:[])
-    .concat([{ic:'💪',t:'वर्कआउट',s:'आज का टारगेट',tone:'ok',attr:'data-act="mtab" data-v="work"'},{ic:'🥗',t:'डाइट',s:'न्यूट्रिशन और डाइट',tone:'warn',attr:'data-act="mtab" data-v="diet"'},{ic:'🛍️',t:'स्टोर',s:'जिम वेयर और सामान',tone:'vio',attr:'data-act="mtab" data-v="store"'}]),'मेरे विकल्प');
+  const mq=hasDev?tiles([{ic:'🚪',t:'मेरा गेट QR',s:'रीडर के सामने दिखाएँ',tone:'info',attr:'data-act="gqopen"'}],'मेरे विकल्प'):'';
   if(tab==='home')body=head+mq+gateCard()+gymCard()+home+acctPanel();
   else if(tab==='work')body=m0+'<div class="stack">'+(W||'<section class="panel"><p class="muted">अभी वर्कआउट नहीं मिला।</p></section>')+'</div>';
-  else if(tab==='diet')body=m0+'<div class="stack">'+D+'<p class="row"><button class="btn alt" type="button" data-act="mtab" data-v="food">🥜 ड्राई फ्रूट्स व नैचुरल फ़ूड देखें</button></p></div>';
-  else if(tab==='food')body=m0+vStore('member','food');
-  else body=m0+vStore('member');
+  else if(tab==='diet')body=m0+'<div class="stack">'+D+'</div>';
+  else if(tab==='food')body=vStore('member','food');
+  else body=vStore('member');
   return nav+body;
 }
 function vMember0(){
