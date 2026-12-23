@@ -724,19 +724,23 @@ details.lvq>summary::-webkit-details-marker{display:none}
 #splash .spBox{position:relative;width:300px;height:360px;text-align:center}
 #splash .spLogo{position:absolute;left:85px;top:20px;width:130px;height:130px;border-radius:50%;background:#fff;animation:spPop .5s ease both,spTap .35s ease 1.95s}
 #splash .spRing{position:absolute;left:85px;top:20px;width:130px;height:130px;border-radius:50%;border:4px solid #f0c15a;opacity:0;animation:spRing .8s ease-out 2s}
-#splash .spName{position:absolute;left:0;right:0;top:275px;font-size:30px;font-weight:800;animation:spUp .6s ease .3s both}
-#splash .spSub{position:absolute;left:0;right:0;top:318px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#f0c15a;animation:spUp .6s ease .55s both}
-#splash .spMan{position:absolute;left:52px;top:122px;width:96px;height:140px;animation:spWalk 1.5s linear .2s both}
-#splash .spMan *{fill:none;stroke:#f0c15a;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
-#splash .spHead{fill:#f0c15a!important;stroke:none!important}
-#splash .lg1,#splash .lg2,#splash .arm2{transform-box:view-box;animation:spStep .375s ease-in-out .2s 4 alternate}
-#splash .lg1,#splash .lg2{transform-origin:40px 88px}
+#splash .spName{position:absolute;left:0;right:0;top:280px;font-size:30px;font-weight:800;animation:spUp .6s ease .3s both}
+#splash .spSub{position:absolute;left:0;right:0;top:322px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#f0c15a;animation:spUp .6s ease .55s both}
+#splash .spP{position:absolute;top:150px;width:60px;height:120px;overflow:visible;animation:spWalk 1.5s ease-out .2s both}
+#splash .spP *{fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+#splash .spP .f{fill:currentColor;stroke:none}
+#splash .p1{left:22px;color:#7fd6a2;--x:-200px}
+#splash .p2{left:87px;color:#f0c15a;--x:-240px}
+#splash .p3{left:153px;color:#ff9ec4;--x:240px}
+#splash .p4{left:218px;color:#8fc4ff;--x:200px}
+#splash .lg1,#splash .lg2{transform-box:view-box;transform-origin:30px 76px;animation:spStep .375s ease-in-out .2s 4 alternate}
 #splash .lg2{animation-direction:alternate-reverse}
-#splash .arm2{transform-origin:40px 48px;animation-direction:alternate-reverse}
-#splash .arm1{transform-box:view-box;transform-origin:40px 48px;animation:spReach .45s ease 1.7s both}
-@keyframes spWalk{from{transform:translateX(-190px)}to{transform:none}}
+#splash .upR,#splash .upL{transform-box:view-box;transform-origin:30px 44px;animation:spUpR .45s ease 1.7s both}
+#splash .upL{animation-name:spUpL}
+@keyframes spWalk{from{transform:translateX(var(--x))}to{transform:none}}
 @keyframes spStep{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
-@keyframes spReach{from{transform:rotate(0)}to{transform:rotate(-118deg)}}
+@keyframes spUpR{from{transform:rotate(0)}to{transform:rotate(-140deg)}}
+@keyframes spUpL{from{transform:rotate(0)}to{transform:rotate(140deg)}}
 @keyframes spPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @keyframes spTap{50%{transform:scale(.88)}}
 @keyframes spRing{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
@@ -748,13 +752,10 @@ details.lvq>summary::-webkit-details-marker{display:none}
 <div class="spBox">
 <div class="spRing"></div>
 <img class="spLogo" alt="">
-<svg class="spMan" viewBox="0 0 96 140" aria-hidden="true">
-<g class="lg1"><path d="M40 88 L40 132"/></g><g class="lg2"><path d="M40 88 L40 132"/></g>
-<path d="M40 42 L40 88" style="stroke-width:13"/>
-<g class="arm2"><path d="M40 48 L40 82"/><path d="M30 84 L50 84" style="stroke-width:5"/><path d="M30 77 L30 91 M50 77 L50 91"/></g>
-<g class="arm1"><path d="M40 48 L40 94"/></g>
-<circle class="spHead" cx="40" cy="20" r="14"/>
-</svg>
+<svg class="spP p1" viewBox="0 0 60 120" aria-hidden="true"><path class="lg1" d="M30 76 L30 114"/><path class="lg2" d="M30 76 L30 114"/><path d="M30 40 L30 76" style="stroke-width:11"/><circle class="f" cx="30" cy="20" r="12"/><path d="M30 44 L46 66"/><path d="M50 40 L42 108" style="stroke-width:4"/><path d="M34 110 L52 112 M36 116 L50 118" style="stroke-width:4"/><path d="M30 44 L40 58"/></svg>
+<svg class="spP p2" viewBox="0 0 60 120" aria-hidden="true"><path class="lg1" d="M30 76 L30 114"/><path class="lg2" d="M30 76 L30 114"/><path d="M30 40 L30 76" style="stroke-width:11"/><circle class="f" cx="30" cy="20" r="12"/><path d="M30 44 L16 68"/><path d="M8 70 L24 70 M8 63 L8 77 M24 63 L24 77" style="stroke-width:4"/><path class="upR" d="M30 44 L30 82"/></svg>
+<svg class="spP p3" viewBox="0 0 60 120" aria-hidden="true"><path class="lg1" d="M30 76 L30 114"/><path class="lg2" d="M30 76 L30 114"/><path d="M30 40 L30 76" style="stroke-width:11"/><circle class="f" cx="30" cy="20" r="12"/><path d="M39 13 Q52 18 46 38" style="stroke-width:7"/><path class="f" d="M30 56 L18 82 L42 82 Z"/><path d="M30 44 L44 68"/><path d="M44 66 L44 78" style="stroke-width:9"/><path class="upL" d="M30 44 L30 82"/></svg>
+<svg class="spP p4" viewBox="0 0 60 120" aria-hidden="true"><path class="lg1" d="M30 76 L30 114"/><path class="lg2" d="M30 76 L30 114"/><path d="M30 40 L30 76" style="stroke-width:11"/><circle class="f" cx="30" cy="20" r="12"/><path d="M30 44 L14 62 M30 44 L22 66"/><path d="M2 58 h22 v18 h-22 z M13 58 v18" style="stroke-width:4"/></svg>
 <div class="spName">ShinePro360</div>
 <div class="spSub">Support &amp; Service</div>
 </div>
@@ -2348,7 +2349,7 @@ function vOwner(){
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v72';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v73';
 const DEV_TEST=false;
 let sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
