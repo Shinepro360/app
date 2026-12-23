@@ -167,6 +167,9 @@ body{margin:0}
 .mhero .by{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
 .mhero h1{color:#fff;font-size:40px;margin:2px 0 2px}
 .mhero p{margin:0}
+.cpop{position:fixed;inset:0;z-index:900;background:rgba(10,20,45,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.cpop>div{width:100%;max-width:460px;max-height:92vh;overflow:auto}.cpop .panel{margin:0}
+label.chk{display:flex;gap:8px;align-items:center}label.chk input{width:auto;flex:none}
 .buddy{display:flex;align-items:center;gap:12px;background:#12254a;color:#fff;border-radius:14px;padding:8px 12px;margin-bottom:12px}
 .buddy svg{width:68px;height:76px;flex:none;overflow:visible}
 .buddy svg *{fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
@@ -2173,6 +2176,7 @@ Object.assign(DICT,{"✅ आपकी एंट्री दर्ज है। 
 Object.assign(DICT,{"बेसिक": "Basic", "स्मार्ट गेट": "Smart Gate", "प्रो": "Pro", "पूरा मैनेजमेंट + QR हाज़िरी": "Full management + QR attendance", "बेसिक की सब चीज़ें + फ़िंगरप्रिंट / QR EM लॉक": "Everything in Basic + fingerprint / QR EM lock", "स्मार्ट गेट की सब चीज़ें, ज़्यादा मेंबर": "Everything in Smart Gate, more members", "साल भर का:": "Yearly:", "(लगभग 2 महीने मुफ़्त)": "(about 2 months free)", "साल भर वाला प्लान चाहिए": "I want the yearly plan", "पहला महीना मुफ़्त। गेट मशीन (फ़िंगरप्रिंट, लॉक) का खर्च अलग है।": "First month free. Gate hardware (fingerprint, lock) costs extra.", "🔒 स्मार्ट गेट": "🔒 Smart Gate", "फ़िंगरप्रिंट और QR EM लॉक वाला गेट ₹149 या ₹199 प्लान में मिलता है।": "A fingerprint or QR EM lock gate comes with the ₹149 or ₹199 plan.", "आपके ₹99 प्लान में QR हाज़िरी चालू है।": "QR attendance is on in your ₹99 plan.", "साल भर": "Yearly", "साल": "year"});
 Object.assign(DICT,{"आज का वर्कआउट, आज ही!": "Today's workout, today!", "एक और दिन, और मज़बूत आप।": "One more day, a stronger you.", "पानी पीते रहिए और जमे रहिए।": "Keep drinking water and keep going.", "आपका जिम, आपकी शान!": "Your gym, your pride!", "खुश मेंबर, बढ़ता जिम।": "Happy members, growing gym.", "आज भी बढ़िया दिन रहे।": "Have a great day today.", "नया ऑर्डर आता ही होगा!": "A new order must be on the way!", "अच्छी फ़ोटो, ज़्यादा बिक्री।": "Good photos, more sales.", "समय पर डिलीवरी, पक्का ग्राहक।": "On-time delivery, loyal customer.", "सब जिम एक नज़र में!": "Every gym at a glance!", "टीम ShinePro360 आगे बढ़े।": "Team ShinePro360, move ahead.", "आज किस जिम की मदद करें?": "Which gym shall we help today?", "आज के लिए छिपाएँ": "Hide for today"});
 Object.assign(DICT,{"यह रजिस्टर चालू करने के लिए Supabase में update_v75.sql चलाएँ।": "Run update_v75.sql in Supabase to turn on this register.", "आज बात करें": "Call today", "आए:": "Came:", "अगली बात:": "Next follow-up:", "जुड़ गए": "Joined", "बंद": "Closed", "की तरफ़ से। आपने जिम के बारे में पूछा था, कब आ रहे हैं?": "here. You asked about the gym, when are you coming?", "3 दिन बाद": "In 3 days", "नया पूछने वाला जोड़ें": "Add a new enquiry", "क्या पूछा (ऑप्शनल)": "What they asked (optional)", "कब बात करनी है": "Follow up on", "पूछने वाले": "Enquiries", "अभी कोई नहीं।": "No one yet.", "पुराने": "Old", "नए लोग, दोबारा बात": "New people, follow-ups", "यह नाम हटाना है?": "Remove this name?", "बढ़िया! अब \"मेंबर और फ़ीस\" में नया मेंबर जोड़ें।": "Great! Now add them in \"Members and fees\".", "3 दिन बाद याद दिलाएँगे": "We will remind you in 3 days", "यह नंबर पहले से रजिस्टर में है": "This number is already in the register", "नाम और 10 अंकों का मोबाइल डालें।": "Enter name and 10-digit mobile.", "सोनू (डेमो)": "Sonu (demo)", "सुबह का समय पूछा": "Asked about morning timing"});
+Object.assign(DICT,{"पुराने मेंबर को लॉगिन भेजें": "Send login to existing members", "बटन दबाने पर नया पिन बनेगा (पुराना बंद होगा) और WhatsApp से भेजने का बटन खुलेगा।": "This makes a new PIN (the old one stops) and opens a WhatsApp send button.", "नया पिन भेजें": "Send new PIN", "नई": "New", "कॉल हो गया": "Called", "जॉइन हो गए": "Joined", "नहीं हुआ": "Did not join", "जिम की सूची आ रही है…": "Loading gyms…", "सूची नहीं आ सकी। थोड़ी देर बाद कोशिश करें।": "Could not load the list. Try again later.", "अभी कोई जिम सूची में नहीं है।": "No gym is listed yet.", "आपके लिए": "For you", "महीना:": "Monthly:", "एक दिन:": "Day pass:", "मेरा नाम और नंबर इस जिम और ShinePro360 को दिया जाए": "Share my name and number with this gym and ShinePro360", "जॉइन रिक्वेस्ट": "Join request", "अपने लिए जिम ढूँढें": "Find a gym for you", "रिक्वेस्ट भेज दी ✅": "Request sent ✅", "आपका कोड:": "Your code:", "जिम पर यह कोड दिखाएँ।": "Show this code at the gym.", "इलाक़ा": "Area", "महीने का बजट (₹)": "Monthly budget (₹)", "मेरे लिए जिम दिखाएँ": "Show gyms for me", "🔍 जिम ढूँढें": "🔍 Find a gym", "यह चालू करने के लिए Supabase में update_v76.sql चलाएँ।": "Run update_v76.sql in Supabase to turn this on.", "🔒 नई जॉइन रिक्वेस्ट": "🔒 New join requests", "लोग आपका जिम जॉइन करना चाहते हैं।": "people want to join your gym.", "नाम और नंबर ₹199 प्लान में दिखते हैं।": "Names and numbers show in the ₹199 plan.", "नई जॉइन रिक्वेस्ट": "New join requests", "कॉल करें": "Call", "की तरफ़ से। आपकी जॉइन रिक्वेस्ट मिल गई है।": "here. We received your join request.", "मेरा जिम सूची में": "My gym in the list", "मेरा जिम \"जिम ढूँढें\" सूची में दिखाओ": "Show my gym in the \"Find a gym\" list", "महीने की फ़ीस (₹)": "Monthly fee (₹)", "एक दिन का पास (₹)": "Day pass (₹)", "जिम का समय": "Gym timing", "सुविधाएँ (ऑप्शनल)": "Facilities (optional)", "जिम जॉइन रिक्वेस्ट": "Gym join requests", "₹199 नहीं: आप कॉल करें": "Not on ₹199: you call", "सूची वाले जिम": "Listed gyms", "ओनर ने बंद रखा है": "Turned off by owner", "दिखाएँ": "Show", "छिपाएँ": "Hide", "प्लान लागू करें": "Apply plan", "नए लोग और जिम सूची": "New people and gym listing", "नया पिन बनाकर भेजें? पुराना पिन बंद हो जाएगा।": "Make and send a new PIN? The old one will stop.", "जिम बनाकर ID-पासवर्ड दें?": "Create the gym with ID and password?", "प्लान सेव नहीं हुआ। \"जुड़े जिम\" से चुनें।": "Plan not saved. Choose it under \"Gyms\".", "इस जिम को आपकी रिक्वेस्ट पहले से गई है": "Your request has already gone to this gym", "ईमेल लॉगिन अभी चालू नहीं है।": "Email login is not on yet.", "बहुत बार गलत हुआ। 15 मिनट बाद कोशिश करें।": "Too many wrong tries. Try after 15 minutes.", "ईमेल से लॉगिन करें": "Log in with email", "ID से लॉगिन करें": "Log in with ID", "पासवर्ड या पिन": "Password or PIN", "पहले एक बार ID से लॉगिन करके \"पासवर्ड भूल गए / बदलें\" में ईमेल सेव करें।": "First log in once with your ID and save your email under \"Forgot / change password\".", "मोहित (डेमो)": "Mohit (demo)"});
 const DN={};Object.keys(DICT).forEach(k=>{DN[k.normalize('NFC')]=DICT[k]});
 const DCH='[\\u0900-\\u0963\\u0966-\\u097f]',DRE=new RegExp(DCH);
 const RE=new RegExp(Object.keys(DN).sort((a,b)=>b.length-a.length).map(k=>(DRE.test(k[0])?'(?<!'+DCH+')':'')+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(DRE.test(k[k.length-1])?'(?!'+DCH+')':'')).join('|'),'g');
@@ -2359,7 +2363,7 @@ var _tp=null;
 function vOwner(){
   const g=gOwn();_tp=null;
   const subs=[['today','होम'],['backup','सेटिंग']];
-  const body=({today:vTodayN,crowd:()=>backL()+vOwnerCrowd(),members:()=>backL()+vMembersP(),enq:()=>backL()+vEnq(),door:()=>backL()+(noGate()?gateLocked():vGateDoor()),care:()=>backL()+oClean("care")+vCare(),income:()=>backL()+vIncome(),notice:()=>backL()+vNotice(),offer:()=>backL()+vOffer(),book:()=>backL()+oClean("book")+vBookOwner(),food:()=>backL()+oStore("food")+vStore("owner","food"),trainers:()=>backL()+vTrainers(),diet:()=>backL()+vOwnerDiet(),swear:()=>backL()+oStore("swear")+vStore("owner","wear"),sequip:()=>backL()+oStore("sequip")+vStore("owner","equipment"),sint:()=>backL()+oStore("sint")+vStore("owner","interior"),sother:()=>backL()+oStore("sother")+vStore("owner","other"),profile:()=>backL()+vGymProfile(),backup:()=>backL("backup")+vBackup()}[ui.sub]||vToday)();
+  const body=({today:vTodayN,crowd:()=>backL()+vOwnerCrowd(),members:()=>backL()+vMembersP(),enq:()=>backL()+vEnq(),leads:()=>backL()+vLeads(),door:()=>backL()+(noGate()?gateLocked():vGateDoor()),care:()=>backL()+oClean("care")+vCare(),income:()=>backL()+vIncome(),notice:()=>backL()+vNotice(),offer:()=>backL()+vOffer(),book:()=>backL()+oClean("book")+vBookOwner(),food:()=>backL()+oStore("food")+vStore("owner","food"),trainers:()=>backL()+vTrainers(),diet:()=>backL()+vOwnerDiet(),swear:()=>backL()+oStore("swear")+vStore("owner","wear"),sequip:()=>backL()+oStore("sequip")+vStore("owner","equipment"),sint:()=>backL()+oStore("sint")+vStore("owner","interior"),sother:()=>backL()+oStore("sother")+vStore("owner","other"),profile:()=>backL()+vGymProfile(),backup:()=>backL("backup")+vBackup()}[ui.sub]||vToday)();
   const side='';
   return '<div class="ohead"><div><p class="eyebrow">जिम ओनर पैनल</p><h1>'+esc(g.name)+'</h1><p class="muted">'+esc(g.address)+' · ID '+esc(g.code)+' · <span class="pill '+svc(g).c+'">'+svc(g).t+'</span></p></div></div>'
    +'<div class="odash"><div class="oside"><div class="sub" role="group" aria-label="पैनल के हिस्से">'+subs.map(s=>'<button type="button" data-act="sub" data-v="'+s[0]+'" aria-pressed="'+(ui.sub===s[0]||(s[0]==='today'&&ui.sub!=='backup'))+'">'+s[1]+'</button>').join('')+'</div>'+side+'</div>'
@@ -2368,7 +2372,7 @@ function vOwner(){
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v75';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v76';
 const DEV_TEST=false;
 let sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -2434,6 +2438,7 @@ async function loadAll(light){
     N.gyms=(must(ov)||[]).map(r=>({id:r.gym_id,code:r.gym_code,name:r.gym_name,owner:r.owner_name,phone:r.owner_phone,address:r.address,count:Number(r.member_count),inside:Number(r.inside_now),sub:r.subscription,trialLeft:Number(r.trial_days_left)}));
     N.diets=(must(dt)||[]).map(adaptDiet);
     try{N.alive=must(await sb.rpc('admin_live_crowd'))||[]}catch(e){N.alive=null}
+    try{N.aleads=must(await sb.rpc('admin_leads'))||[];N.alist=must(await sb.rpc('admin_listing'))||[]}catch(e){N.aleads=[];N.alist=[]}
     try{N.preq=must(await sb.rpc('admin_plan_list'))||[]}catch(e){N.preq=[]}
     try{N.lim=must(await sb.rpc('admin_gym_limits'))||[]}catch(e){N.lim=null}
     ui.srvOk=true;ui.srvAt=Date.now();
@@ -2482,6 +2487,7 @@ async function loadAll(light){
   if(N.role==='member')par.push((async()=>{try{N.fit=must(await sb.rpc('my_fitness'))}catch(e){N.fit=null}})());
   if(N.role==='member'||N.role==='owner')par.push((async()=>{try{N.notice=must(await sb.rpc('notice_get'))||''}catch(e){N.notice=null}})());
   if(N.role==='member')par.push((async()=>{try{N.price=must(await sb.rpc('gym_price'))||0}catch(e){N.price=0}})());
+  if(N.role==='owner')par.push((async()=>{try{N.leads=must(await sb.rpc('my_leads'));N.listing=must(await sb.rpc('my_listing'))}catch(e){N.leads=null}})());
   if(N.role==='owner')par.push((async()=>{try{N.enq=must(await sb.rpc('enquiry_list'))||[]}catch(e){N.enq=null}})());
   if(N.role==='owner')par.push((async()=>{try{N.gplan=must(await sb.rpc('my_plan'))}catch(e){N.gplan=null}})());
   if(N.role==='member')par.push((async()=>{try{N.mypays=must(await sb.rpc('my_payments'))||[]}catch(e){N.mypays=null}})());
@@ -2886,12 +2892,11 @@ function vMembersP(){
   return '<div class="strip sum"><div><div class="big">'+ms.length+'</div><div class="lab">कुल मेंबर</div></div><div><div class="big" style="color:var(--ok)">'+(ms.length-bad)+'</div><div class="lab">चालू</div></div>'
    +'<div><div class="big" style="color:'+(bad?'var(--bad)':'inherit')+'">'+bad+'</div><div class="lab">फ़ीस खत्म</div></div><div><div class="big">'+soon+'</div><div class="lab">जल्द खत्म</div></div></div>'
    +(S.gplan&&S.gplan.max?'<p class="hintbox">प्लान: <b class="num">'+S.gplan.active+' / '+S.gplan.max+'</b> मेंबर। बदलने के लिए "सेटिंग" खोलें।</p>':'')
-   +pinBox()
    +((S.jreq||[]).length?fold('🙋','जुड़ने के अनुरोध',S.jreq.length,jrPanel(),true):'')
    +(rs.length?fold('🔑','नया पिन चाहिए',rs.length,resetPanel()):'')
    +(rem?fold('💬','फ़ीस याद दिलाएँ',rem,remList()):'')
    +fold('📥','CSV से मेंबर जोड़ें','',importPanel(),ui.imp&&1)
-   +idlePanel()+vMembers()+offList();
+   +sendPinPanel()+idlePanel()+vMembers()+offList();
 }
 function backL(k){
   if(k==='backup'){try{lsSet('sp360-ob-fee-'+gOwn().id,'1')}catch(e){}}
@@ -2935,6 +2940,7 @@ function vTodayN(){
     {ic:'👥',t:'मेंबर और फ़ीस',s:'सभी मेंबर, फ़ीस, जॉइन',tone:'ok',attr:'data-act="sub" data-v="members"',n:nj||''},
     {ic:'🏋️',t:'ट्रेनर',s:'ट्रेनर जोड़ें, मेंबर असाइन',tone:'info',attr:'data-act="sub" data-v="trainers"'},
     {ic:'🥗',t:'डाइट इंक्वायरी',s:'मेंबर की इंक्वायरी',tone:'warn',attr:'data-act="sub" data-v="diet"',n:nd||'',hot:true},
+    {ic:'🙋',t:'जॉइन रिक्वेस्ट',s:'नए लोग और जिम सूची',tone:'ok',attr:'data-act="sub" data-v="leads"',n:(S.leads&&S.leads.waiting)||'',hot:true},
     {ic:'📝',t:'पूछने वाले',s:'नए लोग, दोबारा बात',tone:'info',attr:'data-act="sub" data-v="enq"',n:enqDue()||'',hot:true},
     {ic:'💰',t:'कमाई और रसीद',s:'आज, इस महीने, रसीद',tone:'gold',attr:'data-act="sub" data-v="income"'},
     {ic:'📢',t:'नोटिस',s:'सब मेंबर को संदेश',tone:'info',attr:'data-act="sub" data-v="notice"'},
@@ -3913,6 +3919,7 @@ function demoStart(role){
   N.members.forEach((m,i)=>{for(let k=0;k<12;k++){if(i===5&&k<8)continue;const t=now-k*2*864e5-36e5*(i+1);N.logs.push({m:m.id,t:'in',ts:t});if(k||i>2)N.logs.push({m:m.id,t:'out',ts:t+36e5})}});
   N.crowd={level:'quiet',percent:10,count:3,capacity:30};
   N.enq=[{id:1,name:'सोनू (डेमो)',phone:'0000000000',note:'सुबह का समय पूछा',follow_on:day(0),status:'open',created_at:new Date().toISOString()}];
+  N.leads={pro:true,waiting:1,list:[{id:1,name:'मोहित (डेमो)',phone:'0000000000',status:'new',created_at:new Date().toISOString()}]};N.listing={listed:true,area:'कानपुर',fee:800,daypass:100,timing:'6-10, 4-9'};
   N.notice='यह डेमो नोटिस है: रविवार को जिम 10 बजे खुलेगा।';
   N.mypays=[{id:'dp',amount:800,paid_on:day(2)}];
   N.ginfo={has_device:true,has_reader:true,has_fp:true,has_keypad:false,has_scan:true};
@@ -3960,7 +3967,7 @@ function planPanel(){
 }
 function planAdmin(){
   const L=S.preq||[];if(!L.length)return '';
-  return '<section class="panel" style="margin-bottom:16px"><h2>डेमो / प्लान रिक्वेस्ट <span class="pill warn num">'+L.length+'</span></h2><ul class="feed">'+L.map(r=>'<li style="grid-template-columns:minmax(0,1fr) auto"><span><b>'+esc(r.person)+'</b> · <a class="lnk num" href="tel:'+esc(r.phone)+'">'+esc(r.phone)+'</a><br><span class="sm">'+esc(r.gym_name)+' · '+esc(r.want)+'</span><br><span class="muted sm">₹<span class="num">'+r.price+'</span> ('+r.members+' मेंबर) · '+fd(new Date(r.created_at))+'</span></span><button type="button" class="btn sm" data-act="pdone" data-id="'+r.id+'">हो गया</button></li>').join('')+'</ul></section>';
+  return '<section class="panel" style="margin-bottom:16px"><h2>डेमो / प्लान रिक्वेस्ट <span class="pill warn num">'+L.length+'</span></h2><ul class="feed">'+L.map(r=>'<li style="grid-template-columns:minmax(0,1fr) auto"><span><b>'+esc(r.person)+'</b> · <a class="lnk num" href="tel:'+esc(r.phone)+'">'+esc(r.phone)+'</a><br><span class="sm">'+esc(r.gym_name)+' · '+esc(r.want)+'</span><br><span class="muted sm">₹<span class="num">'+r.price+'</span> ('+r.members+' मेंबर) · '+fd(new Date(r.created_at))+'</span></span><span class="row" style="flex-direction:column;gap:6px"><button type="button" class="btn gold sm" data-act="pok" data-id="'+r.id+'">'+(r.gym_id?'प्लान लागू करें':'मंज़ूर करें')+'</button><button type="button" class="btn alt sm" data-act="pdone" data-id="'+r.id+'">हटाएँ</button></span></li>').join('')+'</ul></section>';
 }
 function monthIncome(fee){const L={};(S.lim||[]).forEach(x=>{L[x.gym_id]=x.price});return S.gyms.filter(g=>g.sub==='paid').reduce((a,g)=>a+(L[g.id]||fee),0)}
 function limitAdmin(){
@@ -3996,7 +4003,58 @@ function entryBlock(m){
   if(i.has_keypad)h+='<p class="sm">⌨️ <b>कीपैड:</b> <b>'+esc(i.gate_no)+' * अपना पिन #</b> · '+(i.has_pin?'पिन बना है':'पिन अभी नहीं बना')+'</p><div class="gqpin"><label for="gcp">'+(i.has_pin?'पिन बदलें (4 अंक)':'4 अंक का पिन बनाएँ')+'</label><div class="row"><input id="gcp" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="0000"><button class="btn sm" type="button" data-act="gcpin">सेव करें</button></div></div>';
   return h+'</div>';
 }
-function vLogin(){return ui.rp?vReset():ui.join?vJoin():ui.bookPub?vBookPub():ui.plan?vPlanPub():vLogin0()}
+/* ---------- ID-पासवर्ड / पिन: हर स्क्रीन पर सामने दिखे ---------- */
+function gymCred(){
+  const ng=ui.newGym;if(!ng||S.role!=='admin')return '';
+  return '<section class="panel" role="status"><h2>'+esc(ng.name)+': लॉगिन तैयार</h2><div class="cred"><span class="muted">जिम ID</span><b>'+esc(ng.code)+'</b><button class="btn alt sm" type="button" data-act="copy" data-t="'+esc(ng.code)+'">कॉपी</button><span class="muted">पासवर्ड</span><b>'+esc(ng.pass)+'</b><button class="btn alt sm" type="button" data-act="copy" data-t="'+esc(ng.pass)+'">कॉपी</button></div>'
+   +'<p class="sm muted" style="margin-top:8px">यह पासवर्ड अभी एक ही बार दिखेगा। ओनर को भेज दें।</p>'
+   +'<p class="row" style="margin-top:12px;flex-wrap:wrap"><a class="btn sm" target="_blank" rel="noopener" href="'+wa(ng.phone,'नमस्ते '+ng.owner+', ShinePro360 पर आपके जिम '+ng.name+' का लॉगिन तैयार है। जिम ID: '+ng.code+', पासवर्ड: '+ng.pass+' ऐप लिंक: '+appUrl())+'">WhatsApp से भेजें</a><button class="btn alt sm" type="button" data-act="copy" data-t="'+esc(gymMsg(ng))+'">पूरा संदेश कॉपी करें</button><button class="btn alt sm" type="button" data-act="closegym">बंद करें</button></p></section>';
+}
+function credPop(){const h=ui.newPin&&S.role==='owner'?pinBox():gymCred();return h?'<div class="cpop noprint" role="dialog" aria-modal="true"><div>'+h+'</div></div>':''}
+function sendPinPanel(){
+  const g=gOwn(),L=S.members.filter(m=>m.gym===g.id);if(!L.length)return '';
+  return fold('📲','पुराने मेंबर को लॉगिन भेजें',L.length,'<p class="muted sm">बटन दबाने पर नया पिन बनेगा (पुराना बंद होगा) और WhatsApp से भेजने का बटन खुलेगा।</p><ul class="feed">'+L.map(m=>'<li style="grid-template-columns:minmax(0,1fr) auto"><span><b>'+esc(m.name)+'</b><br><span class="muted sm num">'+esc(m.phone)+'</span></span><button type="button" class="btn sm" data-act="sendpin" data-id="'+m.id+'">नया पिन भेजें</button></li>').join('')+'</ul>');
+}
+
+/* ---------- जिम ढूँढें और जॉइन रिक्वेस्ट ---------- */
+const LST={new:'नई',called:'कॉल हो गया',joined:'जॉइन हो गए',no:'नहीं हुआ'};
+function findList(){
+  const f=ui.find||{},L=f.list;
+  if(L===undefined)return '<p class="muted">जिम की सूची आ रही है…</p>';
+  if(L===null)return '<p class="hintbox">सूची नहीं आ सकी। थोड़ी देर बाद कोशिश करें।</p>';
+  const a=String(f.area||'').trim().toLowerCase(),b=Number(f.budget)||0;
+  const sc=g=>(a&&(g.area+' '+g.name).toLowerCase().includes(a)?2:0)+(b&&g.fee&&g.fee<=b?1:0);
+  const R=L.slice().sort((x,y)=>sc(y)-sc(x)||(x.fee||1e9)-(y.fee||1e9));
+  if(!R.length)return '<p class="muted">अभी कोई जिम सूची में नहीं है।</p>';
+  return '<ul class="feed">'+R.map((g,i)=>'<li style="grid-template-columns:minmax(0,1fr)"><div><b>'+esc(g.name)+'</b>'+((a||b)&&sc(g)&&i<3?' <span class="pill ok">आपके लिए</span>':'')+'<br><span class="sm">📍 '+esc(g.area||'—')+(g.timing?' · 🕒 '+esc(g.timing):'')+'</span><br><span class="sm">'+(g.fee?'<span>महीना:</span> <b class="num">₹'+g.fee+'</b> ':'')+(g.daypass?'· <span>एक दिन:</span> <b class="num">₹'+g.daypass+'</b>':'')+'</span>'+(g.about?'<br><span class="muted sm">'+esc(g.about)+'</span>':'')+'</div>'
+    +(f.sel===g.gym_id?'<form data-form="leadadd" data-id="'+esc(g.gym_id)+'" class="frm one" style="margin-top:8px"><div><label for="ld1">आपका नाम</label><input id="ld1" name="name" maxlength="80" required></div><div><label for="ld2">मोबाइल नंबर</label><input id="ld2" name="phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></div><label class="chk"><input type="checkbox" required> <span>मेरा नाम और नंबर इस जिम और ShinePro360 को दिया जाए</span></label><div><button class="btn gold" type="submit">रिक्वेस्ट भेजें</button></div></form>'
+      :'<button type="button" class="btn sm" style="margin-top:8px" data-act="findsel" data-id="'+esc(g.gym_id)+'">जॉइन रिक्वेस्ट</button>')+'</li>').join('')+'</ul>';
+}
+function vFind(){
+  const f=ui.find;
+  return '<section class="panel" style="max-width:560px;margin:0 auto"><h2>अपने लिए जिम ढूँढें</h2>'
+   +(f.code?'<div class="hintbox" role="status"><b>रिक्वेस्ट भेज दी ✅</b><br><span>आपका कोड:</span> <b class="num">'+esc(f.code)+'</b><br><span>जिम पर यह कोड दिखाएँ।</span></div>':'')
+   +'<form data-form="findf" class="frm"><div><label for="fa">इलाक़ा</label><input id="fa" name="area" maxlength="60" value="'+esc(f.area||'')+'" placeholder="Kakadeo"></div><div><label for="fb">महीने का बजट (₹)</label><input id="fb" name="budget" type="number" min="0" value="'+esc(f.budget||'')+'"></div><div class="full"><button class="btn" type="submit">मेरे लिए जिम दिखाएँ</button></div></form>'
+   +findList()+'<p style="margin-top:16px"><button class="lnk" type="button" data-act="findback">‹ लॉगिन पेज पर जाएँ</button></p></section>';
+}
+function vLeads(){
+  const d=S.leads;
+  if(!d||!d.list)return '<section class="panel"><p class="hintbox">यह चालू करने के लिए Supabase में update_v76.sql चलाएँ।</p></section>';
+  const l=S.listing||{};
+  let h='';
+  if(!d.pro)h+='<section class="panel" style="max-width:640px;margin-bottom:16px"><h2>🔒 नई जॉइन रिक्वेस्ट</h2><p><b class="num">'+d.waiting+'</b> <span>लोग आपका जिम जॉइन करना चाहते हैं।</span></p><p class="muted sm">नाम और नंबर ₹199 प्लान में दिखते हैं।</p></section>'+planPanel();
+  else h+='<section class="panel" style="max-width:640px;margin-bottom:16px"><h2>नई जॉइन रिक्वेस्ट <span class="pill warn num">'+d.waiting+'</span></h2>'+(d.list.length?'<ul class="feed">'+d.list.map(x=>'<li style="grid-template-columns:minmax(0,1fr)"><div><b>'+esc(x.name)+'</b> <a class="lnk num" href="tel:'+esc(x.phone)+'">'+esc(x.phone)+'</a> <span class="pill '+(x.status==='joined'?'ok':x.status==='new'?'warn':'mute')+'">'+LST[x.status]+'</span><br><span class="muted sm"><span class="num">SP-'+(1000+Number(x.id))+'</span> · '+fd(new Date(x.created_at))+'</span></div><div class="row" style="margin-top:8px;flex-wrap:wrap"><a class="btn sm" href="tel:'+esc(x.phone)+'">कॉल करें</a><a class="btn alt sm" target="_blank" rel="noopener" href="'+wa(x.phone,'नमस्ते '+x.name+', '+gOwn().name+' की तरफ़ से। आपकी जॉइन रिक्वेस्ट मिल गई है।')+'">WhatsApp</a>'+['called','joined','no'].map(v=>'<button type="button" class="btn alt sm" data-act="leadset" data-id="'+x.id+'" data-v="'+v+'">'+LST[v]+'</button>').join('')+'</div></li>').join('')+'</ul>':'<p class="muted">अभी कोई नहीं।</p>')+'</section>';
+  return h+'<section class="panel" style="max-width:640px"><h2>मेरा जिम सूची में</h2><form data-form="listing" class="frm"><div class="full"><label class="chk"><input type="checkbox" name="listed"'+(l.listed?' checked':'')+'> <span>मेरा जिम "जिम ढूँढें" सूची में दिखाओ</span></label></div>'
+   +'<div class="full"><label for="ls1">इलाक़ा</label><input id="ls1" name="area" maxlength="60" value="'+esc(l.area||'')+'" required></div><div><label for="ls2">महीने की फ़ीस (₹)</label><input id="ls2" name="fee" type="number" min="0" value="'+(l.fee||'')+'"></div><div><label for="ls3">एक दिन का पास (₹)</label><input id="ls3" name="daypass" type="number" min="0" value="'+(l.daypass||'')+'"></div>'
+   +'<div class="full"><label for="ls4">जिम का समय</label><input id="ls4" name="timing" maxlength="60" value="'+esc(l.timing||'')+'"></div><div class="full"><label for="ls5">सुविधाएँ (ऑप्शनल)</label><input id="ls5" name="about" maxlength="200" value="'+esc(l.about||'')+'"></div><div class="full"><button class="btn gold" type="submit">सेव करें</button></div></form></section>';
+}
+function leadAdmin(){
+  const L=S.aleads||[],G=S.alist||[];if(!L.length&&!G.length)return '';
+  const nw=L.filter(x=>x.status==='new').length,nm=id=>{const g=S.gyms.find(x=>String(x.id)===String(id));return g?g.name:id};
+  return (L.length?'<details class="panel fold"><summary><span aria-hidden="true">🙋</span> जिम जॉइन रिक्वेस्ट <span class="pill warn num">'+nw+'</span></summary><ul class="feed">'+L.map(x=>'<li style="grid-template-columns:minmax(0,1fr) auto"><span><b>'+esc(x.name)+'</b> <a class="lnk num" href="tel:'+esc(x.phone)+'">'+esc(x.phone)+'</a><br><span class="sm">'+esc(x.gym_name)+' · '+LST[x.status]+'</span>'+(x.pro?'':'<br><span class="pill warn">₹199 नहीं: आप कॉल करें</span>')+'</span>'+(x.status==='new'?'<button type="button" class="btn sm" data-act="leadset" data-id="'+x.id+'" data-v="called">कॉल हो गया</button>':'<span></span>')+'</li>').join('')+'</ul></details>':'')
+   +(G.length?'<details class="panel fold"><summary><span aria-hidden="true">📋</span> सूची वाले जिम <span class="pill mute num">'+G.filter(g=>g.listed&&!g.hidden).length+'</span></summary><ul class="feed">'+G.map(g=>'<li style="grid-template-columns:minmax(0,1fr) auto"><span><b>'+esc(nm(g.gym_id))+'</b><br><span class="muted sm">'+esc(g.area)+(g.listed?'':' · ओनर ने बंद रखा है')+'</span></span><button type="button" class="btn alt sm" data-act="listhide" data-id="'+esc(g.gym_id)+'" data-v="'+(g.hidden?'0':'1')+'">'+(g.hidden?'दिखाएँ':'छिपाएँ')+'</button></li>').join('')+'</ul></details>':'');
+}
+function vLogin(){return ui.rp?vReset():ui.find?vFind():ui.join?vJoin():ui.bookPub?vBookPub():ui.plan?vPlanPub():vLogin0()}
 function lgnText(){const x=ui.lgn;return !x||!x.done?'':x.found?'🏠 आपका जिम: <b>'+esc(x.name)+'</b>':'यह जिम ID नहीं मिली।'}
 let lgnT=0;
 function lgnLook(v){
@@ -4027,12 +4085,17 @@ function vLogin0(){
      +'<div class="full"><label for="lpw">पासवर्ड</label><input id="lpw" name="pass" type="password" autocomplete="current-password" required></div>';
     hint='जिम ID और पासवर्ड डालें।';
   }
+  const byMail=ui.emode&&m!=='admin';
+  if(byMail){
+    f='<div class="full"><label for="le">ईमेल</label><input id="le" name="email" type="email" autocomplete="username" required></div><div class="full"><label for="lpw">पासवर्ड या पिन</label><input id="lpw" name="pass" type="password" autocomplete="current-password" required></div>';
+    hint='पहले एक बार ID से लॉगिन करके "पासवर्ड भूल गए / बदलें" में ईमेल सेव करें।';
+  }
   const sg=ui.scanGym?'<div class="hintbox scanjoin" role="status"><span aria-hidden="true">👋</span><div><b>जिम का QR स्कैन किया?</b><p class="sm">अगर आप इस जिम के मेंबर नहीं हैं, तो यहीं से जुड़ने का अनुरोध भेजें। ओनर मंज़ूर करेगा।</p><p class="row"><button type="button" class="btn gold sm" data-act="joinhere">🙋 जुड़ने का अनुरोध भेजें</button></p></div></div>':'';
-  const top='<div class="mkhead"><p class="mkeye">जिम मैनेजमेंट · कानपुर</p><h2>आपका पूरा जिम,<br><em>एक ऐप में</em></h2><p>हाज़िरी, फ़ीस और लाइव भीड़। पहला महीना मुफ़्त।</p><div class="mkrow"><button type="button" class="btn alt" data-act="demo" data-v="owner">👀 डेमो</button><button type="button" class="btn alt" data-act="planopen">💳 प्लान</button></div></div>';
+  const top='<div class="mkhead"><p class="mkeye">जिम मैनेजमेंट · कानपुर</p><h2>आपका पूरा जिम,<br><em>एक ऐप में</em></h2><p>हाज़िरी, फ़ीस और लाइव भीड़। पहला महीना मुफ़्त।</p><div class="mkrow"><button type="button" class="btn alt" data-act="demo" data-v="owner">👀 डेमो</button><button type="button" class="btn alt" data-act="planopen">💳 प्लान</button><button type="button" class="btn alt" data-act="findopen">🔍 जिम ढूँढें</button></div></div>';
   return '<div class="lgrid mk"><div class="lc lc1">'+(ui.offerPub?offerHero():'')+sg+top+'<div class="panel lp" style="max-width:460px">'+'<div class="roles" role="group" aria-label="लॉगिन का प्रकार">'+tabs.map(t=>'<button type="button" class="rc rc-'+t[0]+'" data-act="lmode" data-v="'+t[0]+'" aria-pressed="'+(m===t[0])+'"><span class="ri">'+ROLEIC[t[0]]+'</span><span class="rt">'+t[1]+'</span><small class="rs">'+t[2]+'</small></button>').join('')+'</div>'
    +'<h1 class="lh">लॉगिन करें</h1>'
    +'<p class="lhint">'+hint+'</p>'
-   +'<form data-form="login-'+m+'" class="frm">'+f+(ui.err?'<p class="err full" role="alert">'+esc(ui.err)+'</p>':'')+'<div class="full"><button class="btn" type="submit">लॉगिन</button></div></form>'+forgotHTML(m)+'<div class="orline"><span>या</span></div><button class="btn alt wide" type="button" data-act="jopen">पहली बार? नया खाता बनाएँ</button>'+(m==='member'?'<p class="sm muted" style="margin-top:12px">किसी जिम के मेंबर नहीं हैं? <button type="button" class="lnk" data-act="bkpub0">क्लीनिंग बुक करें</button></p>':'')+'</div>'
+   +'<form data-form="'+(byMail?'loginemail':'login-'+m)+'" class="frm">'+f+(ui.err?'<p class="err full" role="alert">'+esc(ui.err)+'</p>':'')+'<div class="full"><button class="btn" type="submit">लॉगिन</button></div></form>'+(m!=='admin'?'<p style="margin-top:8px"><button type="button" class="lnk" data-act="emode">'+(byMail?'ID से लॉगिन करें':'ईमेल से लॉगिन करें')+'</button></p>':'')+forgotHTML(m)+'<div class="orline"><span>या</span></div><button class="btn alt wide" type="button" data-act="jopen">पहली बार? नया खाता बनाएँ</button>'+(m==='member'?'<p class="sm muted" style="margin-top:12px">किसी जिम के मेंबर नहीं हैं? <button type="button" class="lnk" data-act="bkpub0">क्लीनिंग बुक करें</button></p>':'')+'</div>'
    +'</div><div class="lc lc2">'+heroHTML()+showcasePanel()+'</div></div>';
 }
 function forgotHTML(m){
@@ -4356,9 +4419,7 @@ function vAdmin(){
    +'<div><label for="gn">जिम का नाम</label><input id="gn" name="name" required></div><div><label for="go">ओनर का नाम</label><input id="go" name="owner" required></div>'
    +'<div><label for="gph">ओनर का मोबाइल</label><input id="gph" name="phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></div><div><label for="gc">क्षमता (एक समय में कितने लोग)</label><input id="gc" name="cap" type="number" min="5" max="500" value="25" required></div>'
    +'<div class="full"><label for="ga">पता</label><input id="ga" name="address" required></div><div class="full"><button class="btn gold" type="submit">जिम जोड़ें और ID-पासवर्ड बनाएँ</button></div></form></section>'
-   +(ng?'<section class="panel" role="status"><h2>'+esc(ng.name)+': लॉगिन तैयार</h2><div class="cred"><span class="muted">जिम ID</span><b>'+esc(ng.code)+'</b><button class="btn alt sm" type="button" data-act="copy" data-t="'+esc(ng.code)+'">कॉपी</button><span class="muted">पासवर्ड</span><b>'+esc(ng.pass)+'</b><button class="btn alt sm" type="button" data-act="copy" data-t="'+esc(ng.pass)+'">कॉपी</button></div><p style="margin-top:10px"><button class="btn alt sm" type="button" data-act="copy" data-t="'+esc(gymMsg(ng))+'">पूरा संदेश कॉपी करें</button></p>'
-   +'<p class="sm muted" style="margin-top:8px">यह पासवर्ड अभी एक ही बार दिखेगा। ओनर को भेज दें।</p>'
-   +'<p class="row" style="margin-top:12px"><a class="btn sm" target="_blank" rel="noopener" href="'+wa(ng.phone,'नमस्ते '+ng.owner+', ShinePro360 पर आपके जिम '+ng.name+' का लॉगिन तैयार है। जिम ID: '+ng.code+', पासवर्ड: '+ng.pass+' ऐप लिंक: '+appUrl())+'">WhatsApp से भेजें</a></p></section>':'');
+   ;
   const gymT=''
    +'<section><h2 style="margin-bottom:8px">जुड़े हुए जिम</h2><div class="tw"><table><thead><tr><th>ID</th><th>जिम</th><th>ओनर</th><th>पता</th><th>मेंबर</th><th>अभी अंदर</th><th>सेवा</th><th></th></tr></thead><tbody>'
    +(S.gyms.length?S.gyms.map(g=>'<tr><td class="num">'+esc(g.code)+'</td><td><b>'+esc(g.name)+'</b></td><td>'+esc(g.owner)+'<br><span class="muted sm num">'+esc(g.phone)+'</span></td><td>'+esc(g.address)+'</td><td class="num">'+g.count+'</td><td class="num">'+g.inside+'</td><td><span class="pill '+svc(g).c+'">'+svc(g).t+'</span></td><td><div class="row"><button class="btn gold sm" type="button" data-act="paidgym" data-id="'+g.id+'">'+(g.sub==='paid'?'भुगतान हटाएँ':'भुगतान मिला')+'</button><button class="btn alt sm" type="button" data-act="editowner" data-id="'+g.id+'">ओनर बदलें</button> <button class="btn alt sm" type="button" data-act="resetpw" data-id="'+g.id+'">नया पासवर्ड</button><button class="btn alt sm" type="button" data-act="admqr" data-id="'+g.id+'">🖨️ QR प्रिंट</button><button class="btn alt sm" type="button" data-act="delgym" data-id="'+g.id+'">जिम हटाएँ</button></div></td></tr>').join(''):'<tr><td colspan="8" class="muted">अभी कोई जिम नहीं जुड़ा।</td></tr>')+'</tbody></table></div></section>';
@@ -4381,7 +4442,7 @@ function vAdmin(){
   const atiles='<div class="tgrid atiles" role="tablist" aria-label="एडमिन के विकल्प">'+TG.filter(t=>t[0]!=='home').map(t=>{const a=ATS[t[0]]||['',''],sp=t[1].indexOf(' ');
     return tile({ic:t[1].slice(0,sp),t:t[1].slice(sp+1),s:a[0],tone:a[1],n:t[2]||'',hot:t[0]==='ven'||t[0]==='diet'||t[0]==='care',cls:'atab',attr:'role="tab" aria-selected="false" data-act="atab" data-v="'+t[0]+'"'})}).join('')
     +tile({ic:'🙋',t:'जॉइन QR',s:'सबके लिए रजिस्ट्रेशन QR',tone:'ok',href:'#joinqr'})+'</div>';
-  return hd.slice(0,hi)+(ui.atab==='home'?hd.slice(hi)+planAdmin()+adminAlerts()+atiles:'<p class="abback"><button type="button" class="lnk" data-act="atab" data-v="home">‹ सभी विकल्प</button></p>'+bar)+'<div class="atabbody">'+gchips+pg()+'</div>';
+  return hd.slice(0,hi)+(ui.atab==='home'?hd.slice(hi)+planAdmin()+leadAdmin()+adminAlerts()+atiles:'<p class="abback"><button type="button" class="lnk" data-act="atab" data-v="home">‹ सभी विकल्प</button></p>'+bar)+'<div class="atabbody">'+gchips+pg()+'</div>';
 }
 
 /* ---------- data backup (CSV) ---------- */
@@ -4766,6 +4827,19 @@ async function loadGate(N){
 }
 
 const ACT={
+  closegym:()=>{ui.newGym=null;render()},
+  sendpin:async b=>{const m=S.members.find(x=>x.id===b.dataset.id);if(!m||!ask('नया पिन बनाकर भेजें? पुराना पिन बंद हो जाएगा।'))return;await ACT.resetpin(b)},
+  pok:async b=>{const r=(S.preq||[]).find(x=>String(x.id)===b.dataset.id);if(!r)return;
+    let gid=r.gym_id;
+    if(!gid){if(!ask('जिम बनाकर ID-पासवर्ड दें?'))return;const c=await fn({action:'create_gym',name:r.gym_name,owner_name:r.person,owner_phone:r.phone,address:'कानपुर',capacity:25});gid=c.gym_id;ui.newGym={name:r.gym_name,code:c.code,pass:c.password,owner:r.person,phone:r.phone}}
+    try{if(gid)must(await sb.rpc('admin_set_limit',{p_gym:String(gid),p_price:r.price}));must(await sb.rpc('admin_plan_done',{p_id:r.id}))}catch(e){toast('प्लान सेव नहीं हुआ। "जुड़े जिम" से चुनें।')}
+    await refresh()},
+  findopen:async()=>{ui.find={};render();window.scrollTo(0,0);try{ui.find.list=must(await sb.rpc('find_gyms'))||[]}catch(e){ui.find.list=null}render()},
+  findback:()=>{ui.find=null;render();window.scrollTo(0,0)},
+  findsel:b=>{ui.find.sel=b.dataset.id;ui.find.code='';render()},
+  leadset:async b=>{must(await sb.rpc('lead_set',{p_id:Number(b.dataset.id),p_status:b.dataset.v}));await refresh();toast('सेव हो गया')},
+  listhide:async b=>{must(await sb.rpc('admin_listing_hide',{p_gym:b.dataset.id,p_hidden:b.dataset.v==='1'}));await refresh()},
+  emode:()=>{ui.emode=!ui.emode;ui.err='';render()},
   enqset:async b=>{const v=b.dataset.v,e=(S.enq||[]).find(x=>String(x.id)===b.dataset.id);if(!e)return;if(v==='delete'&&!ask('यह नाम हटाना है?'))return;
     must(await sb.rpc('enquiry_set',{p_id:e.id,p_status:v,p_follow:e.follow_on||null}));await refresh();toast(v==='joined'?'बढ़िया! अब "मेंबर और फ़ीस" में नया मेंबर जोड़ें।':'सेव हो गया')},
   enqlater:async b=>{must(await sb.rpc('enquiry_set',{p_id:Number(b.dataset.id),p_status:'open',p_follow:iso(addD(T0(),3))}));await refresh();toast('3 दिन बाद याद दिलाएँगे')},
@@ -5005,6 +5079,15 @@ async function doLogin(email,pw,bad,keep){
   ui.err='';ui.lv={};await enter();
 }
 const FORMS={
+  findf:async f=>{const d=new FormData(f);ui.find.area=String(d.get('area')||'');ui.find.budget=String(d.get('budget')||'');ui.find.code='';if(document.activeElement)document.activeElement.blur();render()},
+  leadadd:async f=>{const d=new FormData(f);const r=must(await sb.rpc('lead_add',{p_gym:f.dataset.id,p_name:String(d.get('name')).trim(),p_phone:String(d.get('phone')).trim()}));
+    if(String(r).startsWith('SP-')){ui.find.code=r;ui.find.sel='';render();window.scrollTo(0,0)}else toast(r==='duplicate'?'इस जिम को आपकी रिक्वेस्ट पहले से गई है':r==='busy'?'अभी बहुत अनुरोध हैं, कुछ देर बाद कोशिश करें':'जानकारी सही भरें')},
+  listing:async f=>{const d=new FormData(f),g=k=>String(d.get(k)||'').trim();must(await sb.rpc('set_listing',{p_listed:d.get('listed')==='on',p_area:g('area'),p_fee:Math.round(Number(g('fee'))||0),p_daypass:Math.round(Number(g('daypass'))||0),p_timing:g('timing'),p_about:g('about')}));
+    if(document.activeElement)document.activeElement.blur();await refresh();toast('सेव हो गया')},
+  loginemail:async f=>{const d=new FormData(f),em=String(d.get('email')).trim(),pw=String(d.get('pass'));let r;
+    try{r=must(await sb.rpc('email_login',{p_email:em,p_pass:pw}))}catch(e){ui.err='ईमेल लॉगिन अभी चालू नहीं है।';render();return}
+    if(r.result!=='ok'){ui.err=r.result==='wait'?'बहुत बार गलत हुआ। 15 मिनट बाद कोशिश करें।':'ईमेल या पासवर्ड गलत है।';render();return}
+    await doLogin(r.ids[0],pw,'ईमेल या पासवर्ड गलत है।',{})},
   enqadd:async f=>{const d=new FormData(f),g=k=>String(d.get(k)||'').trim();
     const r=must(await sb.rpc('enquiry_add',{p_name:g('name'),p_phone:g('phone'),p_note:g('note'),p_follow:g('follow')||null}));
     if(r==='ok'){f.reset();if(document.activeElement)document.activeElement.blur();await refresh();toast('सेव हो गया')}else toast(r==='duplicate'?'यह नंबर पहले से रजिस्टर में है':'नाम और 10 अंकों का मोबाइल डालें।')},
@@ -5100,6 +5183,7 @@ const FORMS={
     catch(e){toast(/expired/.test(e.message)?'यह लिंक पुराना हो गया है। नया लिंक मँगवाएँ':'पासवर्ड सेव नहीं हुआ। फिर से कोशिश करें')}},
   myemail:async f=>{const em=String(new FormData(f).get('email')||'').trim();
     try{S.myemail=must(await sb.rpc('set_my_email',{p_email:em}))||''}catch(e){toast('ईमेल सही नहीं है');return}
+    try{must(await sb.rpc('set_login_email',{p_email:S.myemail}))}catch(e){}
     render();toast(S.myemail?'ईमेल सेव हो गया':'ईमेल हटा दिया')},
   mypw:async f=>{const d=new FormData(f),a=String(d.get('a')||''),b=String(d.get('b')||'');
     if(a!==b){toast('दोनों पासवर्ड एक जैसे नहीं हैं');return}if(a.length<6){toast('पासवर्ड कम से कम 6 अक्षर का रखें');return}
@@ -5219,7 +5303,7 @@ function render(){
   loc($('.top'));
   if(ui.fatal){app.innerHTML='<section class="panel"><p class="err">'+esc(ui.fatal)+'</p></section>';loc(app);return}
   if(ui.loading){app.innerHTML='<p class="muted">लोड हो रहा है…</p>';loc(app);return}
-  app.innerHTML=(r==='gate'?'':installBar())+(ui.demo?demoBar():'')+buddyHTML(r)+(ui.priv?vPrivacy():ROUTES[r]())+'<p class="muted sm pver" style="margin-top:32px">Powered by ShinePro360 · Gym Support &amp; Service · '+VER+' · <button type="button" class="lnk" data-act="priv">गोपनीयता नीति</button></p>';loc(app);mountBook();
+  app.innerHTML=(r==='gate'?'':installBar())+(ui.demo?demoBar():'')+credPop()+buddyHTML(r)+(ui.priv?vPrivacy():ROUTES[r]())+'<p class="muted sm pver" style="margin-top:32px">Powered by ShinePro360 · Gym Support &amp; Service · '+VER+' · <button type="button" class="lnk" data-act="priv">गोपनीयता नीति</button></p>';loc(app);mountBook();
   if(r==='gate')drawQR();
   const aqb=$('#aqr');if(aqb&&ui.admQr)paintQR(aqb,ui.admQr.tok,{code:ui.admQr.code});
   document.querySelectorAll('[data-jqr]').forEach(b=>{if(b.dataset.done!==b.dataset.jqr){b.dataset.done=b.dataset.jqr;gqDraw(b,b.dataset.jqr)}});
