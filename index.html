@@ -167,6 +167,8 @@ body{margin:0}
 .mhero .by{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
 .mhero h1{color:#fff;font-size:40px;margin:2px 0 2px}
 .mhero p{margin:0}
+.kiosk{max-width:520px;margin:0 auto;text-align:center;background:#fff;color:#12254a;border-radius:20px;padding:18px}
+.kiosk h1{font-size:30px}.kiosk .muted{color:#5a6478}.kiosk .qrbox{margin:12px auto;width:min(80vw,60vh,380px);max-width:100%}.klogo{width:96px;height:96px;object-fit:contain;margin:0 auto 8px;display:block}
 .cpop{position:fixed;inset:0;z-index:900;background:rgba(10,20,45,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 .cpop>div{width:100%;max-width:460px;max-height:92vh;overflow:auto}.cpop .panel{margin:0}
 label.chk{display:flex;gap:8px;align-items:center}label.chk input{width:auto;flex:none}
@@ -2180,6 +2182,7 @@ Object.assign(DICT,{"पुराने मेंबर को लॉगिन �
 Object.assign(DICT,{"चालू": "Open", "पूरी हुई": "Done", "इस हिस्से में कोई इंक्वायरी नहीं।": "No enquiry here.", "🔁 रीकॉल": "🔁 Recall", "आपकी डाइट इंक्वायरी के बाद अब आपका क्या हाल है? क्या डाइटिशियन से बात हुई और आगे मदद चाहिए?": "How are you after your diet enquiry? Did you speak to the dietitian, and do you need more help?", "ShinePro360 से।": "from ShinePro360.", "बिल": "Bill", "🧾 प्रिंट / भेजें": "🧾 Print / Send", "ShinePro360 सेवा शुल्क": "ShinePro360 service fee", "सेवा चालू रहेगी:": "Service active till:", "🔑 अपना आसान पासवर्ड बनाएँ": "🔑 Set your own easy password", "जिम ID इस फ़ोन पर अपने-आप भरी आएगी। पासवर्ड आप अपनी पसंद का रखें।": "Your Gym ID fills in by itself on this phone. Choose any password you like.", "नया पासवर्ड (कम से कम 6)": "New password (at least 6)", "बाद में": "Later", "खुद का पासवर्ड": "Own password", "हमारा पासवर्ड": "Our password", "लॉगिन नहीं हुआ": "Never logged in", "पास वाले पहले": "Nearest first", "📍 मेरे पास वाले जिम": "📍 Gyms near me", "शहर": "City", "महीने की फ़ीस": "Monthly fee", "तक": "max", "फ़ीस जिम से पूछें": "Ask the gym for fees", "इस फ़ीस में कोई जिम नहीं। \"सभी\" दबाएँ।": "No gym in this fee range. Tap \"All\".", "फ़्री में जिम देखें": "See gyms for free", "कोई पासवर्ड नहीं, कोई पैसा नहीं।": "No password, no payment.", "आपका शहर": "Your city", "ShinePro360 मुझसे संपर्क कर सकता है": "ShinePro360 may contact me", "जिम देखें": "See gyms", "बिना नाम बताए देखें": "Browse without giving a name", "इस फ़ोन में लोकेशन नहीं मिल रही": "Location is not available on this phone", "लोकेशन की अनुमति दें": "Allow location access", "लोकेशन मिल गई। अब सेव करें": "Location found. Now save", "📍 जिम की लोकेशन लें": "📍 Use gym location", "जिम में खड़े होकर दबाएँ": "Tap while standing in the gym", "दिलचस्पी रखने वाले लोग": "Interested people", "क्या जिम ढूँढने में मदद चाहिए?": "Do you need help finding a gym?", "मेंबर जोड़ें, पिन भेजें": "Add members, send PIN", "फ़ीस, बाकी और रसीद": "Fees, dues and receipts", "QR हाज़िरी और लाइव भीड़": "QR attendance and live crowd", "मेंबर के लिए नोटिस": "Notices for members", "पूछने वालों का रजिस्टर": "Enquiry register", "\"जिम ढूँढें\" सूची और जॉइन रिक्वेस्ट": "\"Find a gym\" listing and join requests", "स्टोर और क्लीनिंग": "Store and cleaning", "किस प्लान में क्या मिलेगा": "What each plan includes", "हर प्लान में": "In every plan", "₹99 बेसिक · 100 मेंबर": "₹99 Basic · 100 members", "ऊपर की सब चीज़ें": "Everything above", "गेट लॉक इसमें नहीं है": "Gate lock is not included", "₹149 स्मार्ट गेट · 100 मेंबर": "₹149 Smart Gate · 100 members", "फ़िंगरप्रिंट / QR वाला EM लॉक गेट": "Fingerprint / QR EM lock gate", "RFID कार्ड: जल्द आएगा": "RFID card: coming soon", "₹199 प्रो · 250 मेंबर": "₹199 Pro · 250 members", "₹149 की सब चीज़ें": "Everything in ₹149", "250 मेंबर तक": "Up to 250 members", "गेट मशीन और लॉक का खर्च अलग है।": "Gate machine and lock cost extra.", "RFID कार्ड रीडर (जल्द आएगा)": "RFID card reader (coming soon)"});
 Object.assign(DICT,{"नया जिम अकाउंट": "New gym account", "अकाउंट तुरंत बनेगा और जिम ID मिल जाएगी। पहला महीना मुफ़्त।": "Your account is made at once and you get a Gym ID. First month free.", "जिम कहाँ है (पता)": "Where is the gym (address)", "पासवर्ड या पिन (कम से कम 8)": "Password or PIN (at least 8)", "फिर से वही": "Type it again", "अकाउंट बनाएँ": "Create account", "अकाउंट बन गया ✅": "Account created ✅", "यह ID लिख लें या स्क्रीनशॉट लें। लॉगिन में ID और अपना पासवर्ड डालें।": "Note this ID or take a screenshot. Log in with the ID and your password.", "आगे बढ़ें": "Continue", "नए अकाउंट": "New accounts", "पर आपके जिम": "- your gym", "का अकाउंट बन गया है। जिम ID:": "account is ready. Gym ID:", "जिम ढूँढें में दिखाएँ": "Show in Find a gym", "जिम ID:": "Gym ID:", "नया जिम अकाउंट बनाएँ": "Create a new gym account", "पहला महीना मुफ़्त। तुरंत जिम ID पाएँ": "First month free. Get your Gym ID now", "पासवर्ड कम से कम 8 का रखें": "Password needs at least 8", "दोनों पासवर्ड एक जैसे नहीं हैं": "The two passwords do not match", "अभी अकाउंट नहीं बन सका। थोड़ी देर बाद कोशिश करें या WhatsApp करें: 8318360447": "Could not create the account. Try later or WhatsApp 8318360447", "इस नंबर से अकाउंट पहले से है। लॉगिन करें।": "An account already exists for this number. Log in.", "एडमिन से WhatsApp पर पासवर्ड मंगाएँ": "Ask admin for password on WhatsApp", "नमस्ते, मेरा ShinePro360 जिम पासवर्ड भूल गया है। नया पासवर्ड भेज दें। जिम ID:": "Hello, I forgot my ShinePro360 gym password. Please send a new one. Gym ID:", "एडमिन की मंज़ूरी के बाद आपका जिम सूची में दिखेगा।": "Your gym shows in the list after admin approval."});
 Object.assign(DICT,{"पासवर्ड दिखाएँ":"Show password"});
+Object.assign(DICT,{"मेरा जिम \"जिम ढूँढें\" सूची में दिखाओ": "Show my gym in the \"Find a gym\" list", "शहर (लिखें और चुनें)": "City (type and pick)", "जिम का लोगो (ऑप्शनल)": "Gym logo (optional)", "📣 शो माय जिम": "📣 Show my gym", "एक बार भरें, आपका जिम सर्च सूची में आ जाएगा।": "Fill once and your gym appears in search.", "शो माय जिम": "Show my gym", "फ़ॉर्म और जॉइन रिक्वेस्ट": "Form and join requests", "प्लान": "Plan", "अभी बिना प्लान (पहला महीना मुफ़्त)": "No plan for now (first month free)", "लोगो सेव नहीं हुआ": "Logo not saved", "लोगो लग गया। अब सेव करें": "Logo added. Now save", "यह फ़ोटो नहीं खुली": "This photo did not open", "इस शहर में अभी कोई जिम नहीं है।": "No gym in this city yet.", "‹ QR स्क्रीन पर लौटें": "‹ Back to QR screen", "⛶ पूरी स्क्रीन": "⛶ Full screen", "⚙️ सेटिंग और प्रिंट": "⚙️ Settings and print", "इस फ़ोन में पूरी स्क्रीन नहीं होती": "Full screen is not available on this phone"});
 const DN={};Object.keys(DICT).forEach(k=>{DN[k.normalize('NFC')]=DICT[k]});
 const DCH='[\\u0900-\\u0963\\u0966-\\u097f]',DRE=new RegExp(DCH);
 const RE=new RegExp(Object.keys(DN).sort((a,b)=>b.length-a.length).map(k=>(DRE.test(k[0])?'(?<!'+DCH+')':'')+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(DRE.test(k[k.length-1])?'(?!'+DCH+')':'')).join('|'),'g');
@@ -2383,7 +2386,7 @@ function vOwner(){
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v80';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v81';
 const DEV_TEST=false;
 let sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -2955,7 +2958,7 @@ function vTodayN(){
     {ic:'👥',t:'मेंबर और फ़ीस',s:'सभी मेंबर, फ़ीस, जॉइन',tone:'ok',attr:'data-act="sub" data-v="members"',n:nj||''},
     {ic:'🏋️',t:'ट्रेनर',s:'ट्रेनर जोड़ें, मेंबर असाइन',tone:'info',attr:'data-act="sub" data-v="trainers"'},
     {ic:'🥗',t:'डाइट इंक्वायरी',s:'मेंबर की इंक्वायरी',tone:'warn',attr:'data-act="sub" data-v="diet"',n:nd||'',hot:true},
-    {ic:'🙋',t:'जॉइन रिक्वेस्ट',s:'नए लोग और जिम सूची',tone:'ok',attr:'data-act="sub" data-v="leads"',n:(S.leads&&S.leads.waiting)||'',hot:true},
+    {ic:'🙋',t:'शो माय जिम',s:'फ़ॉर्म और जॉइन रिक्वेस्ट',tone:'ok',attr:'data-act="sub" data-v="leads"',n:(S.leads&&S.leads.waiting)||'',hot:true},
     {ic:'📝',t:'पूछने वाले',s:'नए लोग, दोबारा बात',tone:'info',attr:'data-act="sub" data-v="enq"',n:enqDue()||'',hot:true},
     {ic:'💰',t:'कमाई और रसीद',s:'आज, इस महीने, रसीद',tone:'gold',attr:'data-act="sub" data-v="income"'},
     {ic:'📢',t:'नोटिस',s:'सब मेंबर को संदेश',tone:'info',attr:'data-act="sub" data-v="notice"'},
@@ -4052,16 +4055,16 @@ function findList(){
   if(L===null)return '<p class="hintbox">सूची नहीं आ सकी। थोड़ी देर बाद कोशिश करें।</p>';
   if(!L.length)return '<p class="muted">अभी कोई जिम सूची में नहीं है।</p>';
   const cities=Array.from(new Set(L.map(g=>(g.city||'Kanpur').trim()))).sort();
-  if(!cities.includes(f.city))f.city=cities.includes('Kanpur')?'Kanpur':cities[0];
-  const C=L.filter(g=>(g.city||'Kanpur').trim()===f.city),max=Math.max(0,...C.map(g=>g.fee||0)),steps=[];
+  if(!f.city)f.city=cities.includes('Kanpur')?'Kanpur':cities[0];
+  const C=L.filter(g=>(g.city||'Kanpur').trim().toLowerCase()===f.city.trim().toLowerCase()),max=Math.max(0,...C.map(g=>g.fee||0)),steps=[];
   for(let v=1000;v<=Math.max(3000,Math.ceil(max/1000)*1000)&&v<=10000;v+=1000)steps.push(v);
   const R=C.filter(g=>!f.max||(g.fee>0&&g.fee<=f.max)).map(g=>({g:g,km:kmTo(f.pos,g)})).sort((x,y)=>f.pos?(x.km??1e9)-(y.km??1e9):(x.g.fee||1e9)-(y.g.fee||1e9));
-  return '<label for="fc">शहर</label><select id="fc" data-chg="fcity">'+cities.map(c=>opt(c,c,c===f.city)).join('')+'</select>'
+  return '<label for="fc">शहर (लिखें और चुनें)</label><input id="fc" list="cities" data-chg="fcity" autocomplete="off" value="'+esc(f.city)+'" onfocus="this.select()">'+cityList(cities)
    +'<p style="margin:10px 0"><button type="button" class="btn alt sm" data-act="findnear">📍 मेरे पास वाले जिम</button>'+(f.pos?' <span class="pill ok">पास वाले पहले</span>':'')+'</p>'
    +subChips('findmax',[['0','सभी']].concat(steps.map(v=>[String(v),'₹'+v+' तक'])),String(f.max||0),'महीने की फ़ीस')
    +(R.length?'<ul class="feed">'+R.map(({g,km})=>'<li style="grid-template-columns:minmax(0,1fr)"><div><b>'+esc(g.name)+'</b>'+(km==null?'':' <span class="pill mute num">'+km.toFixed(1)+' km</span>')+'<br><span class="sm">📍 '+esc(g.area||g.city||'—')+(g.timing?' · 🕒 '+esc(g.timing):'')+'</span><br><span class="sm">'+(g.fee?'<span>महीना:</span> <b class="num">₹'+g.fee+'</b> ':'<span>फ़ीस जिम से पूछें</span> ')+(g.daypass?'· <span>एक दिन:</span> <b class="num">₹'+g.daypass+'</b>':'')+'</span>'+(g.about?'<br><span class="muted sm">'+esc(g.about)+'</span>':'')+'</div>'
     +(f.sel===g.gym_id?'<form data-form="leadadd" data-id="'+esc(g.gym_id)+'" class="frm one" style="margin-top:8px"><div><label for="ld1">आपका नाम</label><input id="ld1" name="name" maxlength="80" value="'+esc(lsGet('sp360-vn')||'')+'" required></div><div><label for="ld2">मोबाइल नंबर</label><input id="ld2" name="phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" value="'+esc(lsGet('sp360-vp')||'')+'" required></div><label class="chk"><input type="checkbox" required> <span>मेरा नाम और नंबर इस जिम और ShinePro360 को दिया जाए</span></label><div><button class="btn gold" type="submit">रिक्वेस्ट भेजें</button></div></form>'
-      :'<button type="button" class="btn sm" style="margin-top:8px" data-act="findsel" data-id="'+esc(g.gym_id)+'">जॉइन रिक्वेस्ट</button>')+'</li>').join('')+'</ul>':'<p class="muted">इस फ़ीस में कोई जिम नहीं। "सभी" दबाएँ।</p>');
+      :'<button type="button" class="btn sm" style="margin-top:8px" data-act="findsel" data-id="'+esc(g.gym_id)+'">जॉइन रिक्वेस्ट</button>')+'</li>').join('')+'</ul>':'<p class="muted">'+(C.length?'इस फ़ीस में कोई जिम नहीं। "सभी" दबाएँ।':'इस शहर में अभी कोई जिम नहीं है।')+'</p>');
 }
 function vFind(){
   const f=ui.find,back='<p style="margin-top:16px"><button class="lnk" type="button" data-act="findback">‹ लॉगिन पेज पर जाएँ</button></p>';
@@ -4070,16 +4073,31 @@ function vFind(){
    +(f.code?'<div class="hintbox" role="status"><b>रिक्वेस्ट भेज दी ✅</b><br><span>आपका कोड:</span> <b class="num">'+esc(f.code)+'</b><br><span>जिम पर यह कोड दिखाएँ।</span></div>':'')
    +findList()+back+'</section>';
 }
+const CITIES={"Uttar Pradesh": "Kanpur,Lucknow,Agra,Varanasi,Prayagraj,Noida,Greater Noida,Ghaziabad,Meerut,Bareilly,Aligarh,Moradabad,Gorakhpur,Jhansi,Mathura,Ayodhya,Unnao,Fatehpur,Etawah,Firozabad,Saharanpur,Muzaffarnagar,Shahjahanpur,Rae Bareli,Sultanpur,Mirzapur,Azamgarh,Sitapur,Hardoi,Orai,Banda", "Delhi": "Delhi,New Delhi", "Maharashtra": "Mumbai,Pune,Nagpur,Nashik,Thane,Navi Mumbai,Aurangabad,Solapur,Kolhapur,Amravati", "Karnataka": "Bengaluru,Mysuru,Mangaluru,Hubballi,Belagavi", "Tamil Nadu": "Chennai,Coimbatore,Madurai,Tiruchirappalli,Salem,Tirunelveli", "Telangana": "Hyderabad,Warangal,Nizamabad,Karimnagar", "Andhra Pradesh": "Visakhapatnam,Vijayawada,Guntur,Nellore,Tirupati,Kurnool", "West Bengal": "Kolkata,Howrah,Durgapur,Asansol,Siliguri", "Gujarat": "Ahmedabad,Surat,Vadodara,Rajkot,Gandhinagar,Bhavnagar,Jamnagar", "Rajasthan": "Jaipur,Jodhpur,Udaipur,Kota,Ajmer,Bikaner,Alwar,Bhilwara,Sikar", "Madhya Pradesh": "Indore,Bhopal,Gwalior,Jabalpur,Ujjain,Sagar,Satna,Rewa,Ratlam", "Bihar": "Patna,Gaya,Bhagalpur,Muzaffarpur,Darbhanga,Purnia,Arrah", "Jharkhand": "Ranchi,Jamshedpur,Dhanbad,Bokaro,Deoghar", "Haryana": "Gurugram,Faridabad,Panipat,Ambala,Karnal,Hisar,Rohtak,Sonipat", "Punjab": "Ludhiana,Amritsar,Jalandhar,Patiala,Bathinda,Mohali", "Chandigarh": "Chandigarh", "Uttarakhand": "Dehradun,Haridwar,Haldwani,Roorkee,Rudrapur,Rishikesh", "Himachal Pradesh": "Shimla,Solan,Mandi,Dharamshala", "Jammu and Kashmir": "Srinagar,Jammu", "Ladakh": "Leh,Kargil", "Chhattisgarh": "Raipur,Bhilai,Bilaspur,Korba,Durg", "Odisha": "Bhubaneswar,Cuttack,Rourkela,Sambalpur,Puri", "Kerala": "Kochi,Thiruvananthapuram,Kozhikode,Thrissur,Kollam,Kannur", "Assam": "Guwahati,Silchar,Dibrugarh,Jorhat", "Goa": "Panaji,Margao,Vasco da Gama", "Tripura": "Agartala", "Meghalaya": "Shillong", "Manipur": "Imphal", "Mizoram": "Aizawl", "Nagaland": "Kohima,Dimapur", "Arunachal Pradesh": "Itanagar", "Sikkim": "Gangtok", "Puducherry": "Puducherry", "Andaman and Nicobar": "Port Blair", "Dadra Nagar Haveli and Daman Diu": "Daman,Silvassa", "Lakshadweep": "Kavaratti"};
+function cityList(extra){
+  const seen=new Set(),o=[];(extra||[]).forEach(c=>{if(c&&!seen.has(c.toLowerCase())){seen.add(c.toLowerCase());o.push('<option value="'+esc(c)+'"></option>')}});
+  Object.keys(CITIES).forEach(st=>CITIES[st].split(',').forEach(c=>{if(!seen.has(c.toLowerCase())){seen.add(c.toLowerCase());o.push('<option value="'+c+'">'+st+'</option>')}}));
+  return '<datalist id="cities">'+o.join('')+'</datalist>';
+}
+function showGymForm(l,on){
+  return '<form data-form="listing" class="frm"><div class="full"><label class="chk"><input type="checkbox" name="listed"'+(on?' checked':'')+'> <span>मेरा जिम "जिम ढूँढें" सूची में दिखाओ</span></label></div>'
+   +'<div><label for="ls0">शहर (लिखें और चुनें)</label><input id="ls0" name="city" list="cities" maxlength="60" value="'+esc(l.city||'Kanpur')+'" autocomplete="off" required>'+cityList()+'</div><div><label for="ls1">इलाक़ा</label><input id="ls1" name="area" maxlength="60" value="'+esc(l.area||'')+'" required></div><div><label for="ls2">महीने की फ़ीस (₹)</label><input id="ls2" name="fee" type="number" min="0" value="'+(l.fee||'')+'"></div><div><label for="ls3">एक दिन का पास (₹)</label><input id="ls3" name="daypass" type="number" min="0" value="'+(l.daypass||'')+'"></div>'
+   +'<div class="full"><label for="ls4">जिम का समय</label><input id="ls4" name="timing" maxlength="60" value="'+esc(l.timing||'')+'"></div><div class="full"><label for="ls5">सुविधाएँ (ऑप्शनल)</label><input id="ls5" name="about" maxlength="200" value="'+esc(l.about||'')+'"></div>'
+   +'<div class="full"><label for="ls6">जिम का लोगो (ऑप्शनल)</label><input id="ls6" type="file" accept="image/*" data-chg="logo"><input type="hidden" name="logo" value=""></div>'
+   +'<input type="hidden" name="lat" value="'+(l.lat??'')+'"><input type="hidden" name="lng" value="'+(l.lng??'')+'"><div class="full"><button class="btn alt sm" type="button" data-act="listloc">📍 जिम की लोकेशन लें</button> <span class="muted sm">जिम में खड़े होकर दबाएँ</span></div><div class="full"><button class="btn gold" type="submit">सेव करें</button></div></form>';
+}
+function showGymPrompt(r){
+  const l=S.listing;
+  if(S.role!=='owner'||r!=='owner'||!l||l.gym_id||ui.demo||ui.smLater||ui.sub!=='today')return '';
+  return '<section class="panel" style="max-width:640px;margin-bottom:16px"><h2>📣 शो माय जिम</h2><p class="muted sm" style="margin-bottom:10px">एक बार भरें, आपका जिम सर्च सूची में आ जाएगा।</p>'+showGymForm({},true)+'<p style="margin-top:10px"><button type="button" class="lnk" data-act="smlater">बाद में</button></p></section>';
+}
 function vLeads(){
   const d=S.leads;
   if(!d||!d.list)return '<section class="panel"><p class="hintbox">यह चालू करने के लिए Supabase में update_v76.sql चलाएँ।</p></section>';
   const l=S.listing||{};
   let h='<section class="panel" style="max-width:640px;margin-bottom:16px"><h2>नई जॉइन रिक्वेस्ट <span class="pill warn num">'+d.waiting+'</span></h2>'+((d.list||[]).length?'<ul class="feed">'+d.list.map(x=>'<li style="grid-template-columns:minmax(0,1fr)"><div><b>'+esc(x.name)+'</b> <a class="lnk num" href="tel:'+esc(x.phone)+'">'+esc(x.phone)+'</a> <span class="pill '+(x.status==='joined'?'ok':x.status==='new'?'warn':'mute')+'">'+LST[x.status]+'</span><br><span class="muted sm"><span class="num">SP-'+(1000+Number(x.id))+'</span> · '+fd(new Date(x.created_at))+'</span></div><div class="row" style="margin-top:8px;flex-wrap:wrap"><a class="btn sm" href="tel:'+esc(x.phone)+'">कॉल करें</a><a class="btn alt sm" target="_blank" rel="noopener" href="'+wa(x.phone,'नमस्ते '+x.name+', '+gOwn().name+' की तरफ़ से। आपकी जॉइन रिक्वेस्ट मिल गई है।')+'">WhatsApp</a>'+['called','joined','no'].map(v=>'<button type="button" class="btn alt sm" data-act="leadset" data-id="'+x.id+'" data-v="'+v+'">'+LST[v]+'</button>').join('')+'</div></li>').join('')+'</ul>':'<p class="muted">अभी कोई नहीं।</p>')+'</section>';
   const on=l.gym_id?l.listed:!!d.visible;
-  return h+'<section class="panel" style="max-width:640px"><h2>मेरा जिम सूची में</h2>'+(l.hidden?'<p class="hintbox">एडमिन की मंज़ूरी के बाद आपका जिम सूची में दिखेगा।</p>':'')+'<form data-form="listing" class="frm"><div class="full"><label class="chk"><input type="checkbox" name="listed"'+(on?' checked':'')+'> <span>मेरा जिम "जिम ढूँढें" सूची में दिखाओ</span></label></div>'
-   +'<div><label for="ls0">शहर</label><input id="ls0" name="city" maxlength="60" value="'+esc(l.city||'Kanpur')+'" required></div><div><label for="ls1">इलाक़ा</label><input id="ls1" name="area" maxlength="60" value="'+esc(l.area||'')+'" required></div><div><label for="ls2">महीने की फ़ीस (₹)</label><input id="ls2" name="fee" type="number" min="0" value="'+(l.fee||'')+'"></div><div><label for="ls3">एक दिन का पास (₹)</label><input id="ls3" name="daypass" type="number" min="0" value="'+(l.daypass||'')+'"></div>'
-   +'<div class="full"><label for="ls4">जिम का समय</label><input id="ls4" name="timing" maxlength="60" value="'+esc(l.timing||'')+'"></div><div class="full"><label for="ls5">सुविधाएँ (ऑप्शनल)</label><input id="ls5" name="about" maxlength="200" value="'+esc(l.about||'')+'"></div>'
-   +'<input type="hidden" name="lat" value="'+(l.lat??'')+'"><input type="hidden" name="lng" value="'+(l.lng??'')+'"><div class="full"><button class="btn alt sm" type="button" data-act="listloc">📍 जिम की लोकेशन लें</button> <span class="muted sm">जिम में खड़े होकर दबाएँ</span></div><div class="full"><button class="btn gold" type="submit">सेव करें</button></div></form></section>';
+  return h+'<section class="panel" style="max-width:640px"><h2>📣 शो माय जिम</h2>'+(l.hidden?'<p class="hintbox">एडमिन की मंज़ूरी के बाद आपका जिम सूची में दिखेगा।</p>':'')+showGymForm(l,on)+'</section>';
 }
 function leadAdmin(){
   const L=S.aleads||[],G=S.alist||[],V=S.vis||[];if(!L.length&&!G.length&&!V.length)return '';
@@ -4161,7 +4179,7 @@ function signupForm(){
   return '<p class="muted sm" style="margin-bottom:10px">अकाउंट तुरंत बनेगा और जिम ID मिल जाएगी। पहला महीना मुफ़्त।</p><form data-form="signup" class="frm">'
    +F('rq1','जिम का नाम','name','required maxlength="100"')+F('rq2','ओनर का नाम','owner','required maxlength="100"')
    +F('rq3','मोबाइल नंबर','phone','inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required')+F('rq5','ईमेल','email','type="email" maxlength="120" required')
-   +F('rq6','शहर','city','maxlength="60" value="Kanpur" required')+F('rq4','जिम कहाँ है (पता)','address','maxlength="300" required')
+   +F('rq6','शहर (लिखें और चुनें)','city','list="cities" maxlength="60" value="Kanpur" autocomplete="off" required')+cityList()+F('rq9','महीने की फ़ीस (₹)','fee','type="number" min="0"')+F('rq10','जिम का समय','timing','maxlength="60"')+'<div class="full"><label for="rq11">प्लान</label><select id="rq11" name="plan"><option value="0">अभी बिना प्लान (पहला महीना मुफ़्त)</option>'+PLANS.map(x=>'<option value="'+x.p+'">₹'+x.p+' · '+x.n+' मेंबर · '+x.t+'</option>').join('')+'</select></div>'+F('rq4','जिम कहाँ है (पता)','address','maxlength="300" required')
    +F('rq7','पासवर्ड या पिन (कम से कम 8)','pw','type="password" minlength="8" maxlength="72" autocomplete="new-password" required')+F('rq8','फिर से वही','pw2','type="password" minlength="8" maxlength="72" autocomplete="new-password" required')
    +'<div class="full"><button class="btn gold" type="submit">अकाउंट बनाएँ</button></div></form>';
 }
@@ -4426,6 +4444,14 @@ function qrSettings(){
    +'</section>';
 }
 function vGate(){
+  if(ui.gset)return '<p class="noprint" style="margin-bottom:12px"><button type="button" class="btn sm" data-act="gset">‹ QR स्क्रीन पर लौटें</button></p>'+vGateSet();
+  const g=gOwn(),st=g.qrMode==='static',logo=S.listing&&S.listing.logo;
+  return '<div class="kiosk">'+(logo?'<img class="klogo" alt="" src="'+esc(logo)+'">':'')+'<h1>'+esc(g.name)+'</h1><p class="pbig">स्कैन करके एंट्री करें</p><div class="qrbox" id="qr" data-t=""></div>'
+   +(st?'':'<div class="cdbar" aria-hidden="true"><i id="cdbar" style="width:100%"></i></div><p class="sm">नया QR <b id="cd" class="num">30</b> सेकंड में</p>')
+   +'<p><b class="num" id="gcount">'+insideOf(g.id).length+'</b> <span>लोग अभी अंदर</span></p><p class="sm muted">Powered by ShinePro360</p>'
+   +'<div class="row noprint" style="justify-content:center;flex-wrap:wrap"><button type="button" class="btn alt sm" data-act="kfull">⛶ पूरी स्क्रीन</button><button type="button" class="btn alt sm" data-act="gset">⚙️ सेटिंग और प्रिंट</button></div></div>';
+}
+function vGateSet(){
   const g=gOwn(),n=insideOf(g.id).length;
   if(g.qrMode==='static'){
     return qrSettings()+'<div class="printarea"><div class="pwrap"><p class="eyebrow">ShinePro360</p><h1>'+esc(g.name)+'</h1><p class="pbig">स्कैन करके एंट्री करें</p><div class="qrbox" id="qr" data-t=""></div>'
@@ -4882,6 +4908,9 @@ async function loadGate(N){
 
 const ACT={
   welok:()=>{ui.welcome=null;render()},
+  gset:()=>{ui.gset=!ui.gset;render();window.scrollTo(0,0)},
+  kfull:()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen();else if(d.documentElement.requestFullscreen)d.documentElement.requestFullscreen().catch(()=>{});else toast('इस फ़ोन में पूरी स्क्रीन नहीं होती')},
+  smlater:()=>{ui.smLater=true;render()},
   closegym:()=>{ui.newGym=null;render()},
   sendpin:async b=>{const m=S.members.find(x=>x.id===b.dataset.id);if(!m||!ask('नया पिन बनाकर भेजें? पुराना पिन बंद हो जाएगा।'))return;await ACT.resetpin(b)},
   pok:async b=>{const r=(S.preq||[]).find(x=>String(x.id)===b.dataset.id);if(!r)return;
@@ -5127,6 +5156,8 @@ const ACT={
   csvclear:()=>{ui.imp=null;render()}
 };
 const CHG={
+  logo:async t=>{const f=t.files&&t.files[0],h=t.parentNode.querySelector('[name=logo]');if(!f||!h)return;
+    try{const bm=await createImageBitmap(f),k=Math.min(1,320/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);h.value=c.toDataURL('image/webp',.85);toast('लोगो लग गया। अब सेव करें')}catch(e){toast('यह फ़ोटो नहीं खुली')}},
   showpw:async t=>{const i=t.closest('form').querySelector('#lpw');if(i)i.type=t.checked?'text':'password'},
   planpick:async t=>{const f=t.closest('form');if(!f)return;const v=PLAN[t.value]||0;f.elements.total.value=v;f.elements.paid.value=v},
   assign:async t=>{must(await sb.from('members').update({trainer_id:t.value||null}).eq('id',t.dataset.id).select());await refresh();toast('ट्रेनर अपडेट हुआ')},
@@ -5155,13 +5186,17 @@ const FORMS={
     if(S.role!=='owner')return;
     ui.welcome={code:r.code};render();
     try{must(await sb.rpc('set_my_email',{p_email:email}))}catch(e){}
-    try{must(await sb.rpc('set_login_email',{p_email:email}))}catch(e){}},
+    try{must(await sb.rpc('set_login_email',{p_email:email}))}catch(e){}
+    try{must(await sb.rpc('set_listing',{p_listed:true,p_city:g('city'),p_area:v.address.slice(0,60),p_fee:Math.round(Number(g('fee'))||0),p_daypass:0,p_timing:g('timing'),p_about:'',p_lat:null,p_lng:null}));must(await sb.rpc('signup_show'))}catch(e){}
+    if(Number(g('plan')))try{must(await sb.rpc('owner_plan_request',{p_price:Number(g('plan'))}))}catch(e){}
+    try{await refresh()}catch(e){}},
   visit:async f=>{const d=new FormData(f),n=String(d.get('name')).trim(),ph=String(d.get('phone')).trim(),c=String(d.get('city')||'').trim();
     lsSet('sp360-vn',n);lsSet('sp360-vp',ph);ui.find.city=c;ui.find.skip=true;if(document.activeElement)document.activeElement.blur();render();
     try{must(await sb.rpc('visitor_add',{p_name:n,p_phone:ph,p_city:c}))}catch(e){}},
   leadadd:async f=>{const d=new FormData(f);const r=must(await sb.rpc('lead_add',{p_gym:f.dataset.id,p_name:String(d.get('name')).trim(),p_phone:String(d.get('phone')).trim()}));
     if(String(r).startsWith('SP-')){ui.find.code=r;ui.find.sel='';render();window.scrollTo(0,0)}else toast(r==='duplicate'?'इस जिम को आपकी रिक्वेस्ट पहले से गई है':r==='busy'?'अभी बहुत अनुरोध हैं, कुछ देर बाद कोशिश करें':'जानकारी सही भरें')},
   listing:async f=>{const d=new FormData(f),g=k=>String(d.get(k)||'').trim();must(await sb.rpc('set_listing',{p_listed:d.get('listed')==='on',p_city:g('city'),p_lat:g('lat')===''?null:Number(g('lat')),p_lng:g('lng')===''?null:Number(g('lng')),p_area:g('area'),p_fee:Math.round(Number(g('fee'))||0),p_daypass:Math.round(Number(g('daypass'))||0),p_timing:g('timing'),p_about:g('about')}));
+    if(g('logo'))try{must(await sb.rpc('set_gym_logo',{p_logo:g('logo')}))}catch(e){toast('लोगो सेव नहीं हुआ')}
     if(document.activeElement)document.activeElement.blur();await refresh();toast('सेव हो गया')},
   loginemail:async f=>{const d=new FormData(f),em=String(d.get('email')).trim(),pw=String(d.get('pass'));let r;
     try{r=must(await sb.rpc('email_login',{p_email:em,p_pass:pw}))}catch(e){ui.err='ईमेल लॉगिन अभी चालू नहीं है।';render();return}
@@ -5385,7 +5420,7 @@ function render(){
   loc($('.top'));
   if(ui.fatal){app.innerHTML='<section class="panel"><p class="err">'+esc(ui.fatal)+'</p></section>';loc(app);return}
   if(ui.loading){app.innerHTML='<p class="muted">लोड हो रहा है…</p>';loc(app);return}
-  app.innerHTML=(r==='gate'?'':installBar())+(ui.demo?demoBar():'')+credPop()+welcomePop()+idChip(r)+pwBanner(r)+buddyHTML(r)+(ui.priv?vPrivacy():ROUTES[r]())+'<p class="muted sm pver" style="margin-top:32px">Powered by ShinePro360 · Gym Support &amp; Service · '+VER+' · <button type="button" class="lnk" data-act="priv">गोपनीयता नीति</button></p>';loc(app);mountBook();
+  app.innerHTML=(r==='gate'?'':installBar())+(ui.demo?demoBar():'')+credPop()+welcomePop()+idChip(r)+pwBanner(r)+showGymPrompt(r)+buddyHTML(r)+(ui.priv?vPrivacy():ROUTES[r]())+'<p class="muted sm pver" style="margin-top:32px">Powered by ShinePro360 · Gym Support &amp; Service · '+VER+' · <button type="button" class="lnk" data-act="priv">गोपनीयता नीति</button></p>';loc(app);mountBook();
   if(r==='gate')drawQR();navMark();
   const aqb=$('#aqr');if(aqb&&ui.admQr)paintQR(aqb,ui.admQr.tok,{code:ui.admQr.code});
   document.querySelectorAll('[data-jqr]').forEach(b=>{if(b.dataset.done!==b.dataset.jqr){b.dataset.done=b.dataset.jqr;gqDraw(b,b.dataset.jqr)}});
@@ -5416,7 +5451,7 @@ setInterval(async()=>{
   ui.pollN=(ui.pollN||0)+1;
   try{await loadAll(ui.pollN%20!==0)}catch(e){if(S.role==='admin'){ui.srvOk=false;if(ui.atab==='live')render()}return}
   const sel=window.getSelection&&String(window.getSelection()||'');
-  if(sel||(r!=='gate'&&document.querySelector('.odash details[open],main details[open]'))||ui.newPin||ui.newGym||ui.newVen||ui.spinning||ui.sub==='book'||ui.cpDirty||ui.vDirty||ui.shipFor||ui.priv||(ui.imp&&(ui.imp.run||ui.imp.done.length)))return;
+  if(sel||(r!=='gate'&&document.querySelector('.odash details[open],main details[open]'))||[...document.querySelectorAll('form[data-form=listing] input')].some(i=>i.value!==i.defaultValue||i.checked!==i.defaultChecked)||ui.newPin||ui.newGym||ui.newVen||ui.spinning||ui.sub==='book'||ui.cpDirty||ui.vDirty||ui.shipFor||ui.priv||(ui.imp&&(ui.imp.run||ui.imp.done.length)))return;
   if(r==='gate'){const c=$('#gcount');if(c)c.textContent=insideOf(S.sess).length}else render();
 },15000);
 async function checkUpdate(){
