@@ -180,6 +180,9 @@ body{margin:0}
 .tick button{font:inherit;font-size:14px;font-weight:700;margin-right:8px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
 @keyframes tk{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.tick{overflow-x:auto}.tick>div{animation:none}}
+.mktop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.mktop .mkeye{margin-top:6px}
+.mkside{display:flex;flex-direction:column;gap:6px;flex:none}.mkside button{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+.qjoin{width:100%;margin-top:12px;font-size:19px;letter-spacing:.08em}
 .cpop{position:fixed;inset:0;z-index:900;background:rgba(10,20,45,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 .cpop>div{width:100%;max-width:460px;max-height:92vh;overflow:auto}.cpop .panel{margin:0}
 label.chk{display:flex;gap:8px;align-items:center}label.chk input{width:auto;flex:none}
@@ -2202,6 +2205,7 @@ Object.assign(DICT,{"पासवर्ड दिखाएँ":"Show password"})
 Object.assign(DICT,{"मेरा जिम \"जिम ढूँढें\" सूची में दिखाओ": "Show my gym in the \"Find a gym\" list", "शहर (लिखें और चुनें)": "City (type and pick)", "जिम का लोगो (ऑप्शनल)": "Gym logo (optional)", "📣 शो माय जिम": "📣 Show my gym", "एक बार भरें, आपका जिम सर्च सूची में आ जाएगा।": "Fill once and your gym appears in search.", "शो माय जिम": "Show my gym", "फ़ॉर्म और जॉइन रिक्वेस्ट": "Form and join requests", "प्लान": "Plan", "अभी बिना प्लान (पहला महीना मुफ़्त)": "No plan for now (first month free)", "लोगो सेव नहीं हुआ": "Logo not saved", "लोगो लग गया। अब सेव करें": "Logo added. Now save", "यह फ़ोटो नहीं खुली": "This photo did not open", "इस शहर में अभी कोई जिम नहीं है।": "No gym in this city yet.", "‹ QR स्क्रीन पर लौटें": "‹ Back to QR screen", "⛶ पूरी स्क्रीन": "⛶ Full screen", "⚙️ सेटिंग और प्रिंट": "⚙️ Settings and print", "इस फ़ोन में पूरी स्क्रीन नहीं होती": "Full screen is not available on this phone"});
 Object.assign(DICT,{"सोम–शनि": "Mon–Sat", "रोज़ (सातों दिन)": "Every day", "सोम–शुक्र": "Mon–Fri", "जिम खुलने का समय": "Gym opens at", "बंद होने का समय": "Closes at", "हफ़्ते में कब खुला": "Open days", "महीने की फ़ीस: कितने ₹ से शुरू": "Monthly fee: starts from ₹", "सिर्फ़ 1 दिन आने की फ़ीस (ऑप्शनल)": "Fee for a single day visit (optional)", "पासवर्ड (कम से कम 8)": "Password (at least 8)", "पासवर्ड दोबारा लिखें": "Type password again", "से": "onwards", "ट्रेनर के लिए": "For trainers", "🏋️ किसी जिम में": "🏋️ Become a trainer", "ट्रेनर बनें": "at a gym", "जिम से जिम ID लें": "Get the Gym ID from the gym", "नीचे अपनी जानकारी भेजें": "Send your details below", "जिम ओनर मंज़ूर करेगा": "The gym owner approves", "ट्रेनर रिक्वेस्ट भेजें": "Send trainer request", "जिम जॉइन करें": "Join a gym", "🤝 जिम जॉइन करें": "🤝 Join a gym", "▲ सेवाएँ छिपाएँ": "▲ Hide services", "▼ हमारी सेवाएँ: सफ़ाई बुकिंग, स्टोर": "▼ Our services: cleaning booking, store", "नए हैं? जिम जॉइन करें": "New here? Join a gym", "📺 लाइव स्क्रीन QR": "📺 Live screen QR", "🖨️ छपा QR": "🖨️ Printed QR", "⚙️ सेटिंग": "⚙️ Settings", "सेटिंग": "Settings", "यह QR अभी बंद है। चालू करने पर दोनों QR काम करेंगे। पुराना छपा QR हो तो नया प्रिंट करना होगा।": "This QR is off. Turning it on makes both work. If you printed one before, print it again.", "चालू करें": "Turn on", "जिम की लोकेशन ⚙️ सेटिंग में सेट होनी चाहिए।": "Gym location must be set in ⚙️ Settings."});
 Object.assign(DICT,{"जिम मैनेजमेंट · भारत": "Gym management · India", "ऐप डेमो": "App demo", "🔑 जिम लॉगिन": "🔑 Gym login", "✕ सेवाएँ बंद करें": "✕ Close services", "हमारी सेवाएँ": "Our services", "🔴 लाइव भीड़": "🔴 Live crowd", "🚪 QR गेट": "🚪 QR gate", "✅ हाज़िरी": "✅ Attendance", "💰 फ़ीस": "💰 Fees", "🧹 जिम सफ़ाई": "🧹 Gym cleaning", "🛍️ जिम स्टोर": "🛍️ Gym store", "🥗 डाइट": "🥗 Diet", "🤝 जिम जॉइन": "🤝 Join a gym"});
+Object.assign(DICT,{"👀 ऐप डेमो": "👀 App demo", "📤 शेयर": "📤 Share", "लॉगिन के लिए ऊपर अपना रोल दबाएँ": "Tap your role above to log in", "ShinePro360: आपका पूरा जिम एक ऐप में। जिम ढूँढें, या अपना जिम मुफ़्त जोड़ें।": "ShinePro360: your whole gym in one app. Find a gym, or add your gym free."});
 const DN={};Object.keys(DICT).forEach(k=>{DN[k.normalize('NFC')]=DICT[k]});
 const DCH='[\\u0900-\\u0963\\u0966-\\u097f]',DRE=new RegExp(DCH);
 const RE=new RegExp(Object.keys(DN).sort((a,b)=>b.length-a.length).map(k=>(DRE.test(k[0])?'(?<!'+DCH+')':'')+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(DRE.test(k[k.length-1])?'(?!'+DCH+')':'')).join('|'),'g');
@@ -2405,7 +2409,7 @@ function vOwner(){
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v83';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v84';
 const DEV_TEST=false;
 let sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -4177,15 +4181,15 @@ function vLogin0(){
   }
   const sg=ui.scanGym?'<div class="hintbox scanjoin" role="status"><span aria-hidden="true">👋</span><div><b>जिम का QR स्कैन किया?</b><p class="sm">अगर आप इस जिम के मेंबर नहीं हैं, तो यहीं से जुड़ने का अनुरोध भेजें। ओनर मंज़ूर करेगा।</p><p class="row"><button type="button" class="btn gold sm" data-act="joinhere">🙋 जुड़ने का अनुरोध भेजें</button></p></div></div>':'';
   const showL=!!(ui.showLogin||ui.err||ui.scanGym||ui.offerPub||pending);
-  const top='<div class="mkhead"><p class="mkeye">जिम मैनेजमेंट · भारत</p><h2>आपका पूरा जिम,<br><em>एक ऐप में</em></h2>'
-    +'<div class="qnav">'+[['findopen','🤝','जिम जॉइन करें',''],['demo','👀','ऐप डेमो','owner'],['planopen','💳','प्लान','']].map(x=>'<button type="button" data-act="'+x[0]+'"'+(x[3]?' data-v="'+x[3]+'"':'')+'><span aria-hidden="true">'+x[1]+'</span><b>'+x[2]+'</b></button>').join('')+'</div>'
-    +'<button type="button" class="btn gold wide qlogin" data-act="openlogin" aria-expanded="'+showL+'">🔑 जिम लॉगिन '+(showL?'▲':'▼')+'</button></div>'
+  const top='<div class="mkhead"><div class="mktop"><p class="mkeye">जिम मैनेजमेंट · भारत</p><div class="mkside"><button type="button" data-act="demo" data-v="owner">👀 ऐप डेमो</button><button type="button" data-act="shareapp">📤 शेयर</button></div></div><h2>आपका पूरा जिम,<br><em>एक ऐप में</em></h2>'
+    +'<button type="button" class="btn gold wide qjoin" data-act="findopen">🤝 JOIN A GYM</button></div>'
     +svcTicker();
-  return '<div class="lgrid mk"><div class="lc lc1">'+(ui.offerPub?offerHero():'')+sg+top+(showL?'<div class="panel lp" id="loginbox" style="max-width:460px">'+'<div class="roles" role="group" aria-label="लॉगिन का प्रकार">'+tabs.map(t=>'<button type="button" class="rc rc-'+t[0]+'" data-act="lmode" data-v="'+t[0]+'" aria-pressed="'+(m===t[0])+'"><span class="ri">'+ROLEIC[t[0]]+'</span><span class="rt">'+t[1]+'</span><small class="rs">'+t[2]+'</small></button>').join('')+'</div>'
+  return '<div class="lgrid mk"><div class="lc lc1">'+(ui.offerPub?offerHero():'')+sg+top+'<div class="panel lp" id="loginbox" style="max-width:460px">'+'<div class="roles" role="group" aria-label="लॉगिन का प्रकार">'+tabs.map(t=>'<button type="button" class="rc rc-'+t[0]+'" data-act="lmode" data-v="'+t[0]+'" aria-pressed="'+(showL&&m===t[0])+'"><span class="ri">'+ROLEIC[t[0]]+'</span><span class="rt">'+t[1]+'</span><small class="rs">'+t[2]+'</small></button>').join('')+'</div>'
+   +(!showL?'<p class="lhint" style="text-align:center;margin:12px 0 0">लॉगिन के लिए ऊपर अपना रोल दबाएँ</p>':'')+(showL?''
    +'<h1 class="lh">लॉगिन करें</h1>'
    +'<p class="lhint">'+hint+'</p>'
-   +'<form data-form="'+(byMail?'loginemail':'login-'+m)+'" class="frm">'+f+(ui.err?'<p class="err full" role="alert">'+esc(ui.err)+'</p>':'')+'<div class="full"><button class="btn" type="submit">लॉगिन</button></div><div class="full"><label class="chk"><input type="checkbox" data-chg="showpw"> <span>पासवर्ड दिखाएँ</span></label></div></form>'+(m!=='admin'?'<p style="margin-top:8px"><button type="button" class="lnk" data-act="emode">'+(byMail?'ID से लॉगिन करें':'ईमेल से लॉगिन करें')+'</button></p>':'')+forgotHTML(m)+'<div class="orline"><span>या</span></div><button class="btn alt wide" type="button" data-act="'+(m==='member'?'findopen':'jopen')+'">'+(m==='member'?'नए हैं? जिम जॉइन करें':'पहली बार? नया खाता बनाएँ')+'</button>'+(m==='member'?'<p class="sm muted" style="margin-top:12px">किसी जिम के मेंबर नहीं हैं? <button type="button" class="lnk" data-act="bkpub0">क्लीनिंग बुक करें</button></p>':'')+'</div>'
-   +'</div>':'')
+   +'<form data-form="'+(byMail?'loginemail':'login-'+m)+'" class="frm">'+f+(ui.err?'<p class="err full" role="alert">'+esc(ui.err)+'</p>':'')+'<div class="full"><button class="btn" type="submit">लॉगिन</button></div><div class="full"><label class="chk"><input type="checkbox" data-chg="showpw"> <span>पासवर्ड दिखाएँ</span></label></div></form>'+(m!=='admin'?'<p style="margin-top:8px"><button type="button" class="lnk" data-act="emode">'+(byMail?'ID से लॉगिन करें':'ईमेल से लॉगिन करें')+'</button></p>':'')+forgotHTML(m)+'<div class="orline"><span>या</span></div><button class="btn alt wide" type="button" data-act="'+(m==='member'?'findopen':'jopen')+'">'+(m==='member'?'नए हैं? जिम जॉइन करें':'पहली बार? नया खाता बनाएँ')+'</button>'+(m==='member'?'<p class="sm muted" style="margin-top:12px">किसी जिम के मेंबर नहीं हैं? <button type="button" class="lnk" data-act="bkpub0">क्लीनिंग बुक करें</button></p>':'')+'</div>'+(m==='owner'?'<button type="button" class="btn alt wide" style="margin-top:10px" data-act="planopen">💳 प्लान</button>':''):'')
+   +'</div>'
    +'</div>'+(ui.svc?'<div class="lc lc2" id="svcbox"><button type="button" class="btn alt wide" data-act="svc">✕ सेवाएँ बंद करें</button>'+heroHTML()+showcasePanel()+'</div>':'')+'</div>';
 }
 function svcTicker(){
@@ -4959,6 +4963,9 @@ const ACT={
   smlater:()=>{ui.smLater=true;render()},
   qv:b=>{ui.qv=b.dataset.v;render()},
   svc:()=>{ui.svc=!ui.svc;render()},
+  shareapp:async()=>{const u=appUrl(),t='ShinePro360: आपका पूरा जिम एक ऐप में। जिम ढूँढें, या अपना जिम मुफ़्त जोड़ें।';
+    try{if(navigator.share){await navigator.share({title:'ShinePro360',text:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}
+    window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank','noopener')},
   svcgo:b=>{ui.svc=true;ui.feat=b.dataset.v;render();const e=$('#svcbox');if(e)e.scrollIntoView({block:'start',behavior:'smooth'})},
   openlogin:()=>{ui.showLogin=!ui.showLogin;if(!ui.showLogin){ui.err='';ui.scanGym='';ui.offerPub=0;pending=''}render();if(ui.showLogin){const e=$('#loginbox');if(e)e.scrollIntoView({block:'start',behavior:'smooth'})}},
   closegym:()=>{ui.newGym=null;render()},
@@ -5158,7 +5165,7 @@ const ACT={
   jrej:async b=>{if(!ask('इस अनुरोध को ठुकराएँ?'))return;must(await sb.rpc('join_finish',{p_id:b.dataset.id,p_ok:false}));await refresh();toast('अनुरोध ठुकरा दिया')},
   reqopen:b=>{ui.reqOpen=!ui.reqOpen;render();if(ui.reqOpen){const i=$('#rq1');if(i)i.focus()}},
   fgo:b=>{const v=b.dataset.v;if(v==='book'){ui.bookPub=1;render();window.scrollTo(0,0);return}if(v==='vwa'){window.open(wa('8318360447','नमस्ते, मैं ShinePro360 जिम स्टोर पर वेंडर बनना चाहता/चाहती हूँ।'),'_blank','noopener');return}if(v==='live'){const i=$('#pg');if(i){i.scrollIntoView({block:'center',behavior:'smooth'});i.focus()}return}ui.forgot=null;ui.forgotDone=null;ui.lmode=v;ui.err='';lsSet('sp360-mode',v);render();window.scrollTo({top:0,behavior:'smooth'})},
-  lmode:b=>{ui.forgot=null;ui.forgotDone=null;ui.lmode=b.dataset.v;ui.err='';ui.feat=null;lsSet('sp360-mode',ui.lmode);render()},
+  lmode:b=>{ui.forgot=null;ui.forgotDone=null;ui.lmode=b.dataset.v;ui.err='';ui.feat=null;lsSet('sp360-mode',ui.lmode);ui.showLogin=true;render();const e=$('#loginbox');if(e)e.scrollIntoView({block:'start',behavior:'smooth'})},
   copy:b=>{const t=b.dataset.t;const fb=()=>{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();toast(ok?'कॉपी हो गया':t)};
     if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>toast('कॉपी हो गया'),fb);else fb()},
   forceout:async b=>{const id=b.dataset.id;must(await sb.from('attendance').update({checked_out_at:new Date().toISOString()}).eq('member_id',id).is('checked_out_at',null).select());await refresh();toast('मेंबर को बाहर दर्ज कर दिया')},
