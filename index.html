@@ -2221,7 +2221,7 @@ Object.assign(DICT,{"सोम–शनि": "Mon–Sat", "रोज़ (सा�
 Object.assign(DICT,{"जिम मैनेजमेंट · भारत": "Gym management · India", "ऐप डेमो": "App demo", "🔑 जिम लॉगिन": "🔑 Gym login", "✕ सेवाएँ बंद करें": "✕ Close services", "हमारी सेवाएँ": "Our services", "🔴 लाइव भीड़": "🔴 Live crowd", "🚪 QR गेट": "🚪 QR gate", "✅ हाज़िरी": "✅ Attendance", "💰 फ़ीस": "💰 Fees", "🧹 जिम सफ़ाई": "🧹 Gym cleaning", "🛍️ जिम स्टोर": "🛍️ Gym store", "🥗 डाइट": "🥗 Diet", "🤝 जिम जॉइन": "🤝 Join a gym"});
 Object.assign(DICT,{"👀 ऐप डेमो": "👀 App demo", "📤 शेयर": "📤 Share", "लॉगिन के लिए ऊपर अपना रोल दबाएँ": "Tap your role above to log in", "ShinePro360: आपका पूरा जिम एक ऐप में। जिम ढूँढें, या अपना जिम मुफ़्त जोड़ें।": "ShinePro360: your whole gym in one app. Find a gym, or add your gym free."});
 Object.assign(DICT,{"💼 जिम ओनर? सॉफ़्टवेयर सिर्फ़ ₹99 से · प्लान देखें ›":"💼 Gym owner? Software from just ₹99 · See plans ›","WhatsApp पर बात करें":"Chat on WhatsApp"});
-Object.assign(DICT,{"💼 जिम ओनर? सॉफ़्टवेयर सिर्फ़ ₹99 से ›":"💼 Gym owner? Software from just ₹99 ›","🔐 लॉगिन करें":"🔐 Log in","अपने टैब पर टैप करें 👇":"Tap your tab 👇"});
+Object.assign(DICT,{"💼 जिम मैनेजमेंट और सपोर्ट सॉफ़्टवेयर सिर्फ़ ₹99 से ›":"💼 Gym management and support software from just ₹99 ›","🔐 लॉगिन करें":"🔐 Log in","अपने टैब पर टैप करें 👇":"Tap your tab 👇"});
 Object.assign(DICT,{"🔍 अपने शहर का जिम खोजें":"🔍 Search gyms in your city","पास के लोकल जिम देखें और जॉइन करें 👉":"See local gyms nearby and join 👉"});
 const DN={};Object.keys(DICT).forEach(k=>{DN[k.normalize('NFC')]=DICT[k]});
 const DCH='[\\u0900-\\u0963\\u0966-\\u097f]',DRE=new RegExp(DCH);
@@ -2426,7 +2426,7 @@ function vOwner(){
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v90';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v91';
 const DEV_TEST=false;
 let sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -4201,7 +4201,7 @@ function vLogin0(){
   const showL=!!(ui.showLogin||ui.err||ui.scanGym||ui.offerPub||pending);
   const top='<div class="mkhead"><div class="mktop"><p class="mkeye">जिम मैनेजमेंट · भारत</p><div class="mkside"><button type="button" data-act="demo" data-v="owner">👀 ऐप डेमो</button><button type="button" data-act="shareapp">📤 शेयर</button></div></div>'
     +'<h2>आपका पूरा जिम, <em>एक ऐप में</em></h2><div class="mkmid"><p class="mkfind"><b>🔍 अपने शहर का जिम खोजें</b><span>पास के लोकल जिम देखें और जॉइन करें 👉</span></p><button type="button" class="btn qjoin" data-act="findopen">JOIN<br>GYM</button></div>'
-    +'<button type="button" class="planbar" data-act="planopen">💼 जिम ओनर? सॉफ़्टवेयर सिर्फ़ ₹99 से ›</button></div>'
+    +'<button type="button" class="planbar" data-act="planopen">💼 जिम मैनेजमेंट और सपोर्ट सॉफ़्टवेयर सिर्फ़ ₹99 से ›</button></div>'
     +svcTicker();
   return '<div class="lgrid mk"><div class="lc lc1">'+(ui.offerPub?offerHero():'')+sg+top+'<div class="panel lp" id="loginbox" style="max-width:460px">'+'<div class="loghead"><b>🔐 लॉगिन करें</b><span>अपने टैब पर टैप करें 👇</span></div><div class="roles" role="group" aria-label="लॉगिन का प्रकार">'+tabs.map(t=>'<button type="button" class="rc rc-'+t[0]+'" data-act="lmode" data-v="'+t[0]+'" aria-pressed="'+(showL&&m===t[0])+'"><span class="ri">'+ROLEIC[t[0]]+'</span><span class="rt">'+t[1]+'</span><small class="rs">'+t[2]+'</small></button>').join('')+'</div>'
    +(showL?''
