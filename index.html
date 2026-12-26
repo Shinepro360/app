@@ -2409,7 +2409,7 @@ function vOwner(){
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v84';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v85';
 const DEV_TEST=false;
 let sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -4094,7 +4094,7 @@ function findList(){
 }
 function vFind(){
   const f=ui.find,back='<p style="margin-top:16px"><button class="lnk" type="button" data-act="findback">‹ लॉगिन पेज पर जाएँ</button></p>';
-  if(!lsGet('sp360-vp')&&!f.skip)return '<section class="panel" style="max-width:560px;margin:0 auto"><h2>फ़्री में जिम देखें</h2><p class="muted sm">कोई पासवर्ड नहीं, कोई पैसा नहीं।</p><form data-form="visit" class="frm one"><div><label for="vn">आपका नाम</label><input id="vn" name="name" maxlength="80" required></div><div><label for="vp">मोबाइल नंबर</label><input id="vp" name="phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></div><div><label for="vc">आपका शहर</label><input id="vc" name="city" maxlength="60" value="Kanpur"></div><label class="chk"><input type="checkbox" required> <span>ShinePro360 मुझसे संपर्क कर सकता है</span></label><div><button class="btn gold" type="submit">जिम देखें</button></div></form><p style="margin-top:12px"><button type="button" class="lnk" data-act="findskip">बिना नाम बताए देखें</button></p>'+back+'</section>';
+  if(!f.skip)return '<section class="panel" style="max-width:560px;margin:0 auto"><h2>फ़्री में जिम देखें</h2><p class="muted sm">कोई पासवर्ड नहीं, कोई पैसा नहीं।</p><form data-form="visit" class="frm one"><div><label for="vn">आपका नाम</label><input id="vn" name="name" maxlength="80" value="'+esc(lsGet('sp360-vn')||'')+'" required></div><div><label for="vp">मोबाइल नंबर</label><input id="vp" name="phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" value="'+esc(lsGet('sp360-vp')||'')+'" required></div><div><label for="vc">आपका शहर</label><input id="vc" name="city" maxlength="60" value="Kanpur"></div><label class="chk"><input type="checkbox" required> <span>ShinePro360 मुझसे संपर्क कर सकता है</span></label><div><button class="btn gold" type="submit">जिम देखें</button></div></form><p style="margin-top:12px"><button type="button" class="lnk" data-act="findskip">बिना नाम बताए देखें</button></p>'+back+'</section>';
   return '<section class="panel" style="max-width:560px;margin:0 auto"><h2>🤝 जिम जॉइन करें</h2>'
    +(f.code?'<div class="hintbox" role="status"><b>रिक्वेस्ट भेज दी ✅</b><br><span>आपका कोड:</span> <b class="num">'+esc(f.code)+'</b><br><span>जिम पर यह कोड दिखाएँ।</span></div>':'')
    +findList()+back+'</section>';
