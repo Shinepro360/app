@@ -2409,7 +2409,7 @@ function vOwner(){
 /* ================= ShinePro360 real app: core (everything that talks to Supabase) ================= */
 const SB_URL='https://nlztthivztrcnvklbllk.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senR0aGl2enRyY252a2xibGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MzAyNzUsImV4cCI6MjExMDQwNjI3NX0.c4I62I4c4zZMXZK-Ya1WYY2TFF36WrtBcjZMEr30N1A'; /* anon key: public by design, protected by Row Level Security */
-const FN='rapid-worker',FN2='shinepro-admin',VER='v85';
+const FN='rapid-worker',FN2='shinepro-admin',VER='v86';
 const DEV_TEST=false;
 let sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sp360-auth'}}):null;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -4094,10 +4094,10 @@ function findList(){
 }
 function vFind(){
   const f=ui.find,back='<p style="margin-top:16px"><button class="lnk" type="button" data-act="findback">‹ लॉगिन पेज पर जाएँ</button></p>';
-  if(!f.skip)return '<section class="panel" style="max-width:560px;margin:0 auto"><h2>फ़्री में जिम देखें</h2><p class="muted sm">कोई पासवर्ड नहीं, कोई पैसा नहीं।</p><form data-form="visit" class="frm one"><div><label for="vn">आपका नाम</label><input id="vn" name="name" maxlength="80" value="'+esc(lsGet('sp360-vn')||'')+'" required></div><div><label for="vp">मोबाइल नंबर</label><input id="vp" name="phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" value="'+esc(lsGet('sp360-vp')||'')+'" required></div><div><label for="vc">आपका शहर</label><input id="vc" name="city" maxlength="60" value="Kanpur"></div><label class="chk"><input type="checkbox" required> <span>ShinePro360 मुझसे संपर्क कर सकता है</span></label><div><button class="btn gold" type="submit">जिम देखें</button></div></form><p style="margin-top:12px"><button type="button" class="lnk" data-act="findskip">बिना नाम बताए देखें</button></p>'+back+'</section>';
+  if(!f.skip&&(f.edit||!lsGet('sp360-vp')))return '<section class="panel" style="max-width:560px;margin:0 auto"><h2>फ़्री में जिम देखें</h2><p class="muted sm">कोई पासवर्ड नहीं, कोई पैसा नहीं।</p><form data-form="visit" class="frm one"><div><label for="vn">आपका नाम</label><input id="vn" name="name" maxlength="80" value="'+esc(lsGet('sp360-vn')||'')+'" required></div><div><label for="vp">मोबाइल नंबर</label><input id="vp" name="phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" value="'+esc(lsGet('sp360-vp')||'')+'" required></div><div><label for="vc">आपका शहर</label><input id="vc" name="city" maxlength="60" value="Kanpur"></div><label class="chk"><input type="checkbox" required> <span>ShinePro360 मुझसे संपर्क कर सकता है</span></label><div><button class="btn gold" type="submit">जिम देखें</button></div></form><p style="margin-top:12px"><button type="button" class="lnk" data-act="findskip">बिना नाम बताए देखें</button></p>'+back+'</section>';
   return '<section class="panel" style="max-width:560px;margin:0 auto"><h2>🤝 जिम जॉइन करें</h2>'
    +(f.code?'<div class="hintbox" role="status"><b>रिक्वेस्ट भेज दी ✅</b><br><span>आपका कोड:</span> <b class="num">'+esc(f.code)+'</b><br><span>जिम पर यह कोड दिखाएँ।</span></div>':'')
-   +findList()+back+'</section>';
+   +findList()+'<p style="margin-top:12px"><button class="btn alt" type="button" data-act="findedit">✏️ '+(lsGet('sp360-vp')?'मेरी जानकारी बदलें':'अपनी जानकारी भरें')+'</button></p>'+back+'</section>';
 }
 const CITIES={"Uttar Pradesh": "Kanpur,Lucknow,Agra,Varanasi,Prayagraj,Noida,Greater Noida,Ghaziabad,Meerut,Bareilly,Aligarh,Moradabad,Gorakhpur,Jhansi,Mathura,Ayodhya,Unnao,Fatehpur,Etawah,Firozabad,Saharanpur,Muzaffarnagar,Shahjahanpur,Rae Bareli,Sultanpur,Mirzapur,Azamgarh,Sitapur,Hardoi,Orai,Banda", "Delhi": "Delhi,New Delhi", "Maharashtra": "Mumbai,Pune,Nagpur,Nashik,Thane,Navi Mumbai,Aurangabad,Solapur,Kolhapur,Amravati", "Karnataka": "Bengaluru,Mysuru,Mangaluru,Hubballi,Belagavi", "Tamil Nadu": "Chennai,Coimbatore,Madurai,Tiruchirappalli,Salem,Tirunelveli", "Telangana": "Hyderabad,Warangal,Nizamabad,Karimnagar", "Andhra Pradesh": "Visakhapatnam,Vijayawada,Guntur,Nellore,Tirupati,Kurnool", "West Bengal": "Kolkata,Howrah,Durgapur,Asansol,Siliguri", "Gujarat": "Ahmedabad,Surat,Vadodara,Rajkot,Gandhinagar,Bhavnagar,Jamnagar", "Rajasthan": "Jaipur,Jodhpur,Udaipur,Kota,Ajmer,Bikaner,Alwar,Bhilwara,Sikar", "Madhya Pradesh": "Indore,Bhopal,Gwalior,Jabalpur,Ujjain,Sagar,Satna,Rewa,Ratlam", "Bihar": "Patna,Gaya,Bhagalpur,Muzaffarpur,Darbhanga,Purnia,Arrah", "Jharkhand": "Ranchi,Jamshedpur,Dhanbad,Bokaro,Deoghar", "Haryana": "Gurugram,Faridabad,Panipat,Ambala,Karnal,Hisar,Rohtak,Sonipat", "Punjab": "Ludhiana,Amritsar,Jalandhar,Patiala,Bathinda,Mohali", "Chandigarh": "Chandigarh", "Uttarakhand": "Dehradun,Haridwar,Haldwani,Roorkee,Rudrapur,Rishikesh", "Himachal Pradesh": "Shimla,Solan,Mandi,Dharamshala", "Jammu and Kashmir": "Srinagar,Jammu", "Ladakh": "Leh,Kargil", "Chhattisgarh": "Raipur,Bhilai,Bilaspur,Korba,Durg", "Odisha": "Bhubaneswar,Cuttack,Rourkela,Sambalpur,Puri", "Kerala": "Kochi,Thiruvananthapuram,Kozhikode,Thrissur,Kollam,Kannur", "Assam": "Guwahati,Silchar,Dibrugarh,Jorhat", "Goa": "Panaji,Margao,Vasco da Gama", "Tripura": "Agartala", "Meghalaya": "Shillong", "Manipur": "Imphal", "Mizoram": "Aizawl", "Nagaland": "Kohima,Dimapur", "Arunachal Pradesh": "Itanagar", "Sikkim": "Gangtok", "Puducherry": "Puducherry", "Andaman and Nicobar": "Port Blair", "Dadra Nagar Haveli and Daman Diu": "Daman,Silvassa", "Lakshadweep": "Kavaratti"};
 function cityList(extra){
@@ -4977,7 +4977,8 @@ const ACT={
     await refresh()},
   findopen:async()=>{ui.find={};render();window.scrollTo(0,0);try{ui.find.list=must(await sb.rpc('find_gyms'))||[]}catch(e){ui.find.list=null}render()},
   findback:()=>{ui.find=null;render();window.scrollTo(0,0)},
-  findskip:()=>{ui.find.skip=true;render()},
+  findskip:()=>{ui.find.skip=true;ui.find.edit=false;render()},
+  findedit:()=>{ui.find.skip=false;ui.find.edit=true;render();window.scrollTo(0,0)},
   findmax:b=>{ui.find.max=Number(b.dataset.v);render()},
   findnear:()=>{if(!navigator.geolocation){toast('इस फ़ोन में लोकेशन नहीं मिल रही');return}navigator.geolocation.getCurrentPosition(x=>{if(ui.find){ui.find.pos={lat:x.coords.latitude,lng:x.coords.longitude};render()}},()=>toast('लोकेशन की अनुमति दें'),{timeout:10000})},
   listloc:()=>{if(!navigator.geolocation){toast('इस फ़ोन में लोकेशन नहीं मिल रही');return}navigator.geolocation.getCurrentPosition(x=>{const f=$('form[data-form=listing]');if(!f)return;f.lat.value=x.coords.latitude;f.lng.value=x.coords.longitude;toast('लोकेशन मिल गई। अब सेव करें')},()=>toast('लोकेशन की अनुमति दें'),{enableHighAccuracy:true,timeout:10000})},
@@ -5248,7 +5249,7 @@ const FORMS={
     if(Number(g('plan')))try{must(await sb.rpc('owner_plan_request',{p_price:Number(g('plan'))}))}catch(e){}
     try{await refresh()}catch(e){}},
   visit:async f=>{const d=new FormData(f),n=String(d.get('name')).trim(),ph=String(d.get('phone')).trim(),c=String(d.get('city')||'').trim();
-    lsSet('sp360-vn',n);lsSet('sp360-vp',ph);ui.find.city=c;ui.find.skip=true;if(document.activeElement)document.activeElement.blur();render();
+    lsSet('sp360-vn',n);lsSet('sp360-vp',ph);ui.find.city=c;ui.find.skip=true;ui.find.edit=false;if(document.activeElement)document.activeElement.blur();render();
     try{must(await sb.rpc('visitor_add',{p_name:n,p_phone:ph,p_city:c}))}catch(e){}},
   leadadd:async f=>{const d=new FormData(f);const r=must(await sb.rpc('lead_add',{p_gym:f.dataset.id,p_name:String(d.get('name')).trim(),p_phone:String(d.get('phone')).trim()}));
     if(String(r).startsWith('SP-')){ui.find.code=r;ui.find.sel='';render();window.scrollTo(0,0)}else toast(r==='duplicate'?'इस जिम को आपकी रिक्वेस्ट पहले से गई है':r==='busy'?'अभी बहुत अनुरोध हैं, कुछ देर बाद कोशिश करें':'जानकारी सही भरें')},
